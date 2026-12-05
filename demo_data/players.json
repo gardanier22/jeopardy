@@ -1,0 +1,28 @@
+{
+  "players": [
+    {
+      "display_name": "Captain Trivia",
+      "color": "#F5C518"
+    },
+    {
+      "display_name": "Quiz Whiz",
+      "color": "#5BE39B"
+    },
+    {
+      "display_name": "Buzzer Beater",
+      "color": "#FF6B6B"
+    },
+    {
+      "display_name": "The Professor",
+      "color": "#7FB2FF"
+    },
+    {
+      "display_name": "Lucky Guess",
+      "color": "#C792EA"
+    },
+    {
+      "display_name": "Double Dee",
+      "color": "#FFA94D"
+    }
+  ]
+}

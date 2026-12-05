@@ -1,0 +1,358 @@
+{
+  "title": "Demo Night: General Knowledge",
+  "description": "A full traditional game: 6 categories, 5 clues each, 1 Daily Double in Jeopardy and 2 in Double Jeopardy.",
+  "tags": [
+    "General Knowledge",
+    "Demo"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "World Capitals",
+          "clues": [
+            {
+              "clue": "This city on the Seine is the capital of France.",
+              "response": "What is Paris?"
+            },
+            {
+              "clue": "Canberra, not Sydney, is the capital of this country.",
+              "response": "What is Australia?"
+            },
+            {
+              "clue": "Ottawa is the capital of this country.",
+              "response": "What is Canada?"
+            },
+            {
+              "clue": "This Andean capital, about 2,850 meters above sea level, is Ecuador's seat of government.",
+              "response": "What is Quito?"
+            },
+            {
+              "clue": "This capital of Kenya takes its name from a Maasai phrase meaning 'cool water.'",
+              "response": "What is Nairobi?"
+            }
+          ]
+        },
+        {
+          "title": "Animal Kingdom",
+          "clues": [
+            {
+              "clue": "This largest living land animal has a trunk with tens of thousands of muscles.",
+              "response": "What is the elephant?"
+            },
+            {
+              "clue": "A group of these birds is called a parliament.",
+              "response": "What are owls?"
+            },
+            {
+              "clue": "This marsupial carries its young, called a joey, in a pouch.",
+              "response": "What is a kangaroo?"
+            },
+            {
+              "clue": "The only mammal capable of true sustained flight.",
+              "response": "What is the bat?"
+            },
+            {
+              "clue": "No two of these animals have exactly the same black-and-white stripe pattern.",
+              "response": "What is the zebra?"
+            }
+          ]
+        },
+        {
+          "title": "Food & Drink",
+          "clues": [
+            {
+              "clue": "Guacamole is made mainly from this green fruit.",
+              "response": "What is the avocado?"
+            },
+            {
+              "clue": "This pasta's name comes from the Italian for 'little twine.'",
+              "response": "What is spaghetti?"
+            },
+            {
+              "clue": "Kimchi is a fermented staple dish from this country.",
+              "response": "What is Korea?"
+            },
+            {
+              "clue": "Harvested from crocus flowers, this is the world's most expensive spice by weight.",
+              "response": "What is saffron?"
+            },
+            {
+              "clue": "This French sauce of egg yolks, butter and lemon tops eggs Benedict.",
+              "response": "What is hollandaise?"
+            }
+          ]
+        },
+        {
+          "title": "Science",
+          "clues": [
+            {
+              "clue": "H2O is the chemical formula for this.",
+              "response": "What is water?"
+            },
+            {
+              "clue": "This planet is known as the Red Planet.",
+              "response": "What is Mars?"
+            },
+            {
+              "clue": "The dense center of an atom.",
+              "response": "What is the nucleus?"
+            },
+            {
+              "clue": "This gas makes up about 78 percent of Earth's atmosphere.",
+              "response": "What is nitrogen?",
+              "daily_double": true
+            },
+            {
+              "clue": "In 1687 this scientist published his three laws of motion.",
+              "response": "Who is Isaac Newton?"
+            }
+          ]
+        },
+        {
+          "title": "Sports",
+          "clues": [
+            {
+              "clue": "The number of players each side has on the field in soccer.",
+              "response": "What is 11?"
+            },
+            {
+              "clue": "A perfect score in one game of ten-pin bowling.",
+              "response": "What is 300?"
+            },
+            {
+              "clue": "Wimbledon is one of this sport's four Grand Slam tournaments.",
+              "response": "What is tennis?"
+            },
+            {
+              "clue": "In golf, one stroke under par on a hole.",
+              "response": "What is a birdie?"
+            },
+            {
+              "clue": "This city hosted the first modern Olympic Games in 1896.",
+              "response": "What is Athens?"
+            }
+          ]
+        },
+        {
+          "title": "Words & Phrases",
+          "clues": [
+            {
+              "clue": "The opposite of an antonym.",
+              "response": "What is a synonym?"
+            },
+            {
+              "clue": "A word that reads the same backward and forward, like 'racecar.'",
+              "response": "What is a palindrome?"
+            },
+            {
+              "clue": "To 'break' this is to ease tension when meeting new people.",
+              "response": "What is the ice?"
+            },
+            {
+              "clue": "This punctuation mark can join two independent clauses without a conjunction.",
+              "response": "What is a semicolon?"
+            },
+            {
+              "clue": "A word formed by rearranging another's letters, like 'listen' and 'silent.'",
+              "response": "What is an anagram?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "U.S. Geography",
+          "clues": [
+            {
+              "clue": "The largest U.S. state by area.",
+              "response": "What is Alaska?"
+            },
+            {
+              "clue": "This river forms much of the border between Texas and Mexico.",
+              "response": "What is the Rio Grande?"
+            },
+            {
+              "clue": "Mount Rushmore is in this state.",
+              "response": "What is South Dakota?"
+            },
+            {
+              "clue": "The only U.S. state made up entirely of islands.",
+              "response": "What is Hawaii?"
+            },
+            {
+              "clue": "Lake Tahoe straddles California and this state.",
+              "response": "What is Nevada?"
+            }
+          ]
+        },
+        {
+          "title": "Inventions & Discoveries",
+          "clues": [
+            {
+              "clue": "Alexander Graham Bell patented this device in 1876.",
+              "response": "What is the telephone?"
+            },
+            {
+              "clue": "The Wright brothers' first powered flight took place near this North Carolina town.",
+              "response": "What is Kitty Hawk?"
+            },
+            {
+              "clue": "Johannes Gutenberg developed this around 1440.",
+              "response": "What is the (movable-type) printing press?"
+            },
+            {
+              "clue": "This Scottish scientist discovered penicillin in 1928.",
+              "response": "Who is Alexander Fleming?"
+            },
+            {
+              "clue": "Tim Berners-Lee invented this in 1989.",
+              "response": "What is the World Wide Web?"
+            }
+          ]
+        },
+        {
+          "title": "Literature",
+          "clues": [
+            {
+              "clue": "Jane Austen novel featuring Elizabeth Bennet and Mr. Darcy.",
+              "response": "What is 'Pride and Prejudice'?"
+            },
+            {
+              "clue": "Herman Melville's novel about a hunt for a white whale.",
+              "response": "What is 'Moby-Dick'?"
+            },
+            {
+              "clue": "Homer's epic about this hero's ten-year journey home is the 'Odyssey.'",
+              "response": "Who is Odysseus?"
+            },
+            {
+              "clue": "He wrote 'The Old Man and the Sea.'",
+              "response": "Who is Ernest Hemingway?"
+            },
+            {
+              "clue": "This Russian author wrote 'War and Peace.'",
+              "response": "Who is Leo Tolstoy?"
+            }
+          ]
+        },
+        {
+          "title": "Space",
+          "clues": [
+            {
+              "clue": "The closest star to Earth.",
+              "response": "What is the Sun?"
+            },
+            {
+              "clue": "The first person to walk on the Moon.",
+              "response": "Who is Neil Armstrong?"
+            },
+            {
+              "clue": "The largest planet in our solar system.",
+              "response": "What is Jupiter?"
+            },
+            {
+              "clue": "Saturn's largest moon.",
+              "response": "What is Titan?",
+              "daily_double": true
+            },
+            {
+              "clue": "Our nearest large galactic neighbor, on a collision course with the Milky Way.",
+              "response": "What is the Andromeda Galaxy?"
+            }
+          ]
+        },
+        {
+          "title": "Music",
+          "clues": [
+            {
+              "clue": "The number of keys on a standard piano.",
+              "response": "What is 88?"
+            },
+            {
+              "clue": "A standard violin has this many strings.",
+              "response": "What is four?"
+            },
+            {
+              "clue": "This composer completed his Ninth Symphony after losing his hearing.",
+              "response": "Who is Beethoven?"
+            },
+            {
+              "clue": "This Liverpool band released 'Abbey Road' in 1969.",
+              "response": "Who are the Beatles?"
+            },
+            {
+              "clue": "The Italian musical term for gradually getting louder.",
+              "response": "What is crescendo?"
+            }
+          ]
+        },
+        {
+          "title": "History",
+          "clues": [
+            {
+              "clue": "The year Columbus first reached the Americas.",
+              "response": "What is 1492?"
+            },
+            {
+              "clue": "The only one of the Seven Wonders of the Ancient World still standing.",
+              "response": "What is the Great Pyramid of Giza?"
+            },
+            {
+              "clue": "The Magna Carta was sealed in this country in 1215.",
+              "response": "What is England?"
+            },
+            {
+              "clue": "The Berlin Wall fell in this year.",
+              "response": "What is 1989?"
+            },
+            {
+              "clue": "The last active ruler of Ptolemaic Egypt.",
+              "response": "Who is Cleopatra?",
+              "daily_double": true
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Famous Landmarks",
+      "clue": "Built as the entrance to the 1889 World's Fair, this structure was meant to stand for only 20 years.",
+      "response": "What is the Eiffel Tower?"
+    },
+    "SD": [
+      {
+        "clue": "The smallest prime number.",
+        "response": "What is 2?"
+      },
+      {
+        "clue": "A hexagon has this many sides.",
+        "response": "What is six?"
+      }
+    ]
+  }
+}

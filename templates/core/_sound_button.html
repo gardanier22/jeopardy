@@ -1,0 +1,23 @@
+{% comment %}
+  Small, discreet speaker button (top-right). Plays the active SoundClip that the
+  host uploaded on the Settings page. No audio ships with the project.
+{% endcomment %}
+{% if active_sound %}
+<div class="sound" x-data="{
+    playing: false,
+    toggle() {
+      const a = this.$refs.audio;
+      if (this.playing) { a.pause(); a.currentTime = 0; this.playing = false; }
+      else { a.play().then(() => this.playing = true).catch(() => this.playing = false); }
+    }
+  }">
+  <audio x-ref="audio" src="{{ active_sound.file.url }}" preload="none" @ended="playing = false"></audio>
+  <button type="button" class="sound-btn" :class="{ 'is-playing': playing }" @click="toggle()"
+          :title="playing ? 'Stop: {{ active_sound.name|escapejs }}' : 'Play: {{ active_sound.name|escapejs }}'"
+          aria-label="Play or stop sound">
+    <span x-show="!playing"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></span><span x-show="playing" x-cloak><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></span>
+  </button>
+</div>
+{% else %}
+<button type="button" class="sound-btn" disabled title="No sound yet. Add one in Settings." aria-label="No sound uploaded"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>
+{% endif %}

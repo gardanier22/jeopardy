@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home · Family Jeopardy!{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">This is… <span>Family Jeopardy!</span></h1>
+  <p class="hero-sub">Pick a game, pick your players, and let the trash talk begin.</p>
+  <div class="hero-actions">
+    <a class="btn btn-gold btn-lg" href="{% url 'play:setup' %}">▶ Start a game</a>
+    <a class="btn btn-outline btn-lg" href="{% url 'games:create' %}">＋ Create a game</a>
+  </div>
+</section>
+
+{% if resume_sessions %}
+<section class="panel panel-alert">
+  <h2>Game in progress</h2>
+  <ul class="list">
+    {% for s in resume_sessions %}
+      <li><strong>{{ s.title }}</strong> · {{ s.get_status_display }} · {{ s.get_stage_display }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="stat-row">
+  <div class="stat"><span class="stat-num">{{ player_count }}</span><span class="stat-label">Players</span></div>
+  <div class="stat"><span class="stat-num">{{ playable_game_count }}</span><span class="stat-label">Ready-to-play games</span></div>
+  <div class="stat"><span class="stat-num">{{ completed_count }}</span><span class="stat-label">Games completed</span></div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Leaderboard</h2>
+    {% if completed_count %}
+      <p><a href="{% url 'core:leaderboard' %}">View full standings →</a></p>
+    {% else %}
+      <p class="muted">Standings appear after your first completed game.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Recent games</h2>
+    {% if recent_sessions %}
+      <ul class="list">
+        {% for s in recent_sessions %}
+          <li>
+            <strong>{{ s.title }}</strong> · {{ s.ended_at|date:"M j, Y" }}
+            <span class="muted">–
+              {% for seat in s.seats.all %}{% if seat.is_winner %}🏆 {{ seat.player }} {% endif %}{% endfor %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No completed games yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

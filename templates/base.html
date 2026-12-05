@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Family Jeopardy!{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {% if DEMO_MODE %}
+    <div class="demo-banner">Public demo – read only. Sample players and games.</div>
+  {% endif %}
+
+  <header class="topbar">
+    <a class="brand" href="{% url 'core:dashboard' %}">Family <span>Jeopardy!</span></a>
+    {% if user.is_authenticated or DEMO_MODE %}
+    <nav class="nav" x-data="{ open: false }">
+      <button class="nav-toggle" @click="open = !open" :aria-expanded="open" aria-label="Menu">☰</button>
+      <ul :class="{ 'is-open': open }">
+        {% url 'core:dashboard' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Home</a></li>
+        {% url 'play:setup' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Play</a></li>
+        {% url 'games:create' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Create</a></li>
+        {% url 'games:library' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Library</a></li>
+        {% url 'players:list' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Players</a></li>
+        {% url 'core:leaderboard' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Leaderboard</a></li>
+        {% url 'core:history' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>History</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-right">
+      {% include "core/_sound_button.html" %}
+      {% if not DEMO_MODE %}
+        <a class="icon-link" href="{% url 'core:settings' %}" title="Settings" aria-label="Settings">⚙</a>
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}
+          <button class="link-button" type="submit">Sign out</button>
+        </form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+
+  <main class="page">
+    {% if messages %}
+      <ul class="messages">{% for m in messages %}<li class="msg-{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

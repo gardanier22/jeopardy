@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ section }} · Family Jeopardy!{% endblock %}
+{% block content %}
+<section class="panel center">
+  <h1 class="section-title">{{ section }}</h1>
+  <p class="muted">This section is built in Phase {{ phase }}.</p>
+  <a class="btn btn-outline" href="{% url 'core:dashboard' %}">Back to home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,151 @@
+{
+  "title": "Demo: Quick Winter Game",
+  "description": "A short custom game: 3 categories \u00d7 3 clues per round, no negative scores, 15-second display timer.",
+  "tags": [
+    "Christmas",
+    "Demo"
+  ],
+  "rules": {
+    "allow_negative_scores": false,
+    "allow_skip": true,
+    "timer_seconds": 15,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Winter Treats",
+          "clues": [
+            {
+              "clue": "Hot cocoa is made from this tree's beans.",
+              "response": "What is cacao?"
+            },
+            {
+              "clue": "Candy canes are traditionally flavored with this.",
+              "response": "What is peppermint?"
+            },
+            {
+              "clue": "This spiced cookie is often built into little houses.",
+              "response": "What is gingerbread?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Snow Science",
+          "clues": [
+            {
+              "clue": "Six-sided ice crystals that fall from clouds.",
+              "response": "What are snowflakes?"
+            },
+            {
+              "clue": "Water freezes at this temperature in degrees Fahrenheit.",
+              "response": "What is 32?"
+            },
+            {
+              "clue": "A severe snowstorm with strong winds and very low visibility.",
+              "response": "What is a blizzard?"
+            }
+          ]
+        },
+        {
+          "title": "Winter Sports",
+          "clues": [
+            {
+              "clue": "This sport is played on ice with sticks and a puck.",
+              "response": "What is hockey?"
+            },
+            {
+              "clue": "Players slide granite stones toward a target called the house.",
+              "response": "What is curling?"
+            },
+            {
+              "clue": "This Winter Olympic event combines cross-country skiing and rifle shooting.",
+              "response": "What is the biathlon?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Cold Places",
+          "clues": [
+            {
+              "clue": "The continent that contains the South Pole.",
+              "response": "What is Antarctica?"
+            },
+            {
+              "clue": "The city of Fairbanks is in this U.S. state.",
+              "response": "What is Alaska?"
+            },
+            {
+              "clue": "Reykjavik, the world's northernmost national capital, is in this country.",
+              "response": "What is Iceland?"
+            }
+          ]
+        },
+        {
+          "title": "Decorations",
+          "clues": [
+            {
+              "clue": "Hanging this plant overhead is a cue for a kiss.",
+              "response": "What is mistletoe?"
+            },
+            {
+              "clue": "Thin, shiny metallic strips draped on a tree.",
+              "response": "What is tinsel?"
+            },
+            {
+              "clue": "The decorated Christmas tree tradition is widely traced to this country.",
+              "response": "What is Germany?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Winter Words",
+          "clues": [
+            {
+              "clue": "The shortest day of the year in the Northern Hemisphere.",
+              "response": "What is the winter solstice?"
+            },
+            {
+              "clue": "Animals that sleep through winter do this.",
+              "response": "What is hibernate?"
+            },
+            {
+              "clue": "This word for a mountain cabin comes from Swiss French.",
+              "response": "What is a chalet?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Holiday Traditions",
+      "clue": "This eight-night festival of lights commemorates the rededication of the Second Temple in Jerusalem.",
+      "response": "What is Hanukkah?"
+    },
+    "SD": [
+      {
+        "clue": "The number of days in a leap year.",
+        "response": "What is 366?"
+      }
+    ]
+  }
+}
