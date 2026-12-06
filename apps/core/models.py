@@ -1,41 +1,26 @@
-from django.db import models, transaction
-from django.db.models import Q
+from django.db import models
 
 from .validators import validate_sound_file
 
 
 class SoundClip(models.Model):
     """
-    An audio file the host uploads (e.g. thinking music). The active clip plays
-    from the small speaker button in the top-right corner of the game screens.
-    No copyrighted audio ships with the project; every clip is user-supplied.
+    An audio file the host uploads (intro song, outro song, thinking music...).
+    Every clip marked "in menu" appears in the speaker button's menu in the
+    top-right corner, so the host can pick which one to play. No audio ships
+    with the project; every clip is user-supplied.
     """
 
     name = models.CharField(max_length=80)
     file = models.FileField(upload_to="sounds/", validators=[validate_sound_file])
-    is_active = models.BooleanField(
-        default=False, help_text="The clip played by the speaker button."
-    )
+    in_menu = models.BooleanField(default=True, help_text="Show in the speaker button's menu.")
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["-is_active", "name"]
-        constraints = [
-            models.UniqueConstraint(
-                fields=["is_active"], condition=Q(is_active=True), name="one_active_sound"
-            ),
-        ]
+        ordering = ["uploaded_at", "pk"]
 
     def __str__(self) -> str:
         return self.name
-
-    @classmethod
-    @transaction.atomic
-    def set_active(cls, clip: "SoundClip | None") -> None:
-        """Make `clip` the speaker-button sound (or turn the button off with None)."""
-        cls.objects.filter(is_active=True).update(is_active=False)
-        if clip is not None:
-            cls.objects.filter(pk=clip.pk).update(is_active=True)
 
     def delete(self, *args, **kwargs):
         storage, path = self.file.storage, self.file.name

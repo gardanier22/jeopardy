@@ -156,3 +156,42 @@ def test_play_rules_reject_bad_values(bad):
 def test_old_saved_rules_still_load():
     # A session saved before a new rule existed should fall back to defaults.
     assert PlayRules.from_dict({"allow_negative_scores": False}).allow_skip is True
+
+
+# --- Game packs / import_game command ---------------------------------------
+
+
+def test_dune_pack_imports_and_is_complete():
+    from django.core.management import call_command
+
+    from apps.games.models import GameTemplate
+
+    call_command("import_game", "game_packs/dune-part-one.json")
+    version = GameTemplate.objects.get(title="Dune: Part One").versions.get()
+    assert version.is_locked and validate_version(version).ok
+    j = version.rounds.get(kind="J")
+    assert (j.categories.count(), len(j.values)) == (5, 5)
+    assert Clue.objects.filter(category__round__version=version, is_daily_double=True).count() == 3
+
+
+def test_import_game_refuses_duplicate_title_and_allows_rename():
+    from django.core.management import CommandError, call_command
+
+    from apps.games.models import GameTemplate
+
+    call_command("import_game", "game_packs/dune-part-one.json")
+    with pytest.raises(CommandError, match="already in your library"):
+        call_command("import_game", "game_packs/dune-part-one.json")
+    call_command("import_game", "game_packs/dune-part-one.json", "--title", "Dune Night 2", "--draft")
+    assert GameTemplate.objects.get(title="Dune Night 2").draft is not None
+
+
+def test_import_game_reports_bad_files(tmp_path):
+    from django.core.management import CommandError, call_command
+
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not json")
+    with pytest.raises(CommandError, match="valid JSON"):
+        call_command("import_game", str(bad))
+    with pytest.raises(CommandError, match="not found"):
+        call_command("import_game", str(tmp_path / "missing.json"))

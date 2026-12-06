@@ -98,7 +98,7 @@ family-jeopardy/
 │  │   ├─ builder.py    saves the whole builder page in one transaction
 │  │   └─ importers.py  load a game from JSON
 │  └─ play/           live + historical sessions, score ledger
-│      ├─ services.py   create / start a session (2–6 player checks, snapshot)
+│      ├─ services.py   create / start a session (2–7 player checks, snapshot)
 │      ├─ engine.py     every host action: clues, judging, Daily Doubles, undo,
 │      │                rounds, Final Jeopardy, Sudden Death, pause/end, results
 │      └─ presenters.py turns a session into what the host and TV screens show
@@ -189,7 +189,7 @@ version raises `LockedContentError`; played versions are also `PROTECT`ed in the
 older sessions keep loading.
 
 ### Players
-* 2–6 players per game, no duplicates, no archived players – checked in
+* 2–7 players per game, no duplicates, no archived players – checked in
   `play.services.create_session` **and** by database constraints.
 * Host picks who answered; no buzzer hardware in v1.
 
@@ -296,9 +296,12 @@ so a double-tap can't score twice. Each scoring action shows a short toast (e.g.
 
 ## 9. Audio
 
-* A small speaker button in the top-right of every screen plays the **active** sound clip.
-* Clips are uploaded and managed on the Settings page (Phase 3): MP3/OGG/WAV/M4A, ≤25 MB,
-  exactly one active clip (database constraint). Deleting a clip deletes its file.
+* A small speaker button in the top-right of every screen (host and TV) opens a menu of the
+  host's clips (e.g. Intro song, Outro song). Tapping one plays it; tapping it again stops it;
+  starting another stops the first. The button lives outside the host panel that re-renders, so
+  music keeps playing while the host scores clues.
+* Clips are managed on the Settings page: upload (MP3/OGG/WAV/M4A, ≤25 MB), rename, show/hide in
+  the menu, delete (which also deletes the file).
 * **No copyrighted Jeopardy! audio is included in the repository**, and `media/` is git-ignored
   so personal uploads are never committed.
 
@@ -325,6 +328,7 @@ so a double-tap can't score twice. Each scoring action shows a short toast (e.g.
 | QR Final Jeopardy | `FinalEntry` is per-seat and independent of the laptop flow; a phone page would create the same record. |
 | New game modes | `Round.Kind` + `GameSession.Stage` are enums; the snapshot format is versioned (`schema`). |
 | More rules | Add a field to `PlayRules` with a default. |
+| Shareable games | `game_packs/*.json` + `manage.py import_game` (same format as the demo games). |
 | More stats | Stats are queries over results; no stored totals to migrate. |
 | Cloud file storage | Change `STORAGES["default"]`. |
 

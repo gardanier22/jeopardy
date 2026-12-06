@@ -49,11 +49,11 @@ def test_start_game_in_seating_order_with_rules(host_client, published_version, 
     assert session.rules["allow_negative_scores"] is True and session.rules["timer_seconds"] == 20
 
 
-@pytest.mark.parametrize("count", [1, 7])
+@pytest.mark.parametrize("count", [1, 8])
 def test_setup_rejects_wrong_player_count(host_client, published_version, make_players, count):
     response = host_client.post(reverse("play:setup"), _setup_post(published_version, make_players(count)))
     assert response.status_code == 200 and not GameSession.objects.exists()
-    assert "between 2 and 6 players" in response.content.decode()
+    assert "between 2 and 7 players" in response.content.decode()
 
 
 def test_setup_rejects_duplicate_player_ids(host_client, published_version, make_players):

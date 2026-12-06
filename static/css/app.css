@@ -510,3 +510,14 @@ a.lb-player:hover { color: var(--gold); }
 .tv-open-more p { margin: 0 0 .5rem; }
 code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .85em; background: rgba(0,0,0,.3); padding: .1rem .35rem; border-radius: 4px; }
 code.copy { display: block; padding: .5rem .7rem; margin-bottom: .5rem; color: var(--gold-soft); user-select: all; word-break: break-all; }
+
+/* Speaker menu (several sounds) */
+.sound { position: relative; }
+.sound-menu { position: absolute; top: calc(100% + .45rem); right: 0; z-index: 50; min-width: 200px; padding: .35rem; border-radius: 10px; background: var(--navy-900); border: 1px solid rgba(245,197,24,.45); box-shadow: var(--shadow); display: grid; gap: .15rem; }
+.sound-item { display: flex; align-items: center; gap: .55rem; width: 100%; padding: .5rem .7rem; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; white-space: nowrap; }
+.sound-item:hover { background: rgba(255,255,255,.08); }
+.sound-item.is-playing { background: rgba(245,197,24,.15); color: var(--gold); }
+.sound-icon { width: 1.1rem; color: var(--gold); text-align: center; }
+.sound-stop { color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); border-radius: 0 0 7px 7px; }
+.rename-form { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 0; }
+.rename-input { padding: .3rem .5rem !important; }

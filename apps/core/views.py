@@ -44,8 +44,6 @@ def settings_page(request):
         form = SoundClipForm(request.POST, request.FILES)
         if form.is_valid():
             clip = form.save()
-            if form.cleaned_data["make_active"]:
-                SoundClip.set_active(clip)
             messages.success(request, f"Uploaded “{clip.name}”.")
             return redirect("core:settings")
     return render(
@@ -56,14 +54,23 @@ def settings_page(request):
 
 
 @require_POST
-def sound_activate(request, pk):
+def sound_toggle_menu(request, pk):
     clip = get_object_or_404(SoundClip, pk=pk)
-    if clip.is_active:
-        SoundClip.set_active(None)
-        messages.success(request, "Speaker button turned off.")
-    else:
-        SoundClip.set_active(clip)
-        messages.success(request, f"The speaker button now plays “{clip.name}”.")
+    clip.in_menu = not clip.in_menu
+    clip.save(update_fields=["in_menu"])
+    where = "added to" if clip.in_menu else "removed from"
+    messages.success(request, f"“{clip.name}” {where} the speaker menu.")
+    return redirect("core:settings")
+
+
+@require_POST
+def sound_rename(request, pk):
+    clip = get_object_or_404(SoundClip, pk=pk)
+    name = " ".join(request.POST.get("name", "").split())[:80]
+    if name:
+        clip.name = name
+        clip.save(update_fields=["name"])
+        messages.success(request, f"Renamed to “{name}”.")
     return redirect("core:settings")
 
 

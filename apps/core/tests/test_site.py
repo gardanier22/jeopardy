@@ -1,7 +1,6 @@
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import CommandError, call_command
-from django.db import IntegrityError, transaction
 from django.test import RequestFactory
 from django.urls import reverse
 
@@ -69,30 +68,19 @@ def test_demo_mode_allows_reads():
 def test_sound_button_disabled_without_upload(client, host):
     client.force_login(host)
     html = client.get(reverse("core:dashboard")).content.decode()
-    assert "No sound yet" in html and "<audio" not in html
+    assert "No sounds yet" in html and "<audio" not in html
 
 
-def test_sound_button_plays_active_clip(client, host, settings, tmp_path):
+def test_sound_menu_lists_every_menu_clip(client, host, settings, tmp_path):
     settings.MEDIA_ROOT = tmp_path
-    SoundClip.objects.create(
-        name="Think music",
-        file=SimpleUploadedFile("think.mp3", b"ID3fake", content_type="audio/mpeg"),
-        is_active=True,
-    )
+    SoundClip.objects.create(name="Intro song", file=SimpleUploadedFile("intro.mp3", b"ID3"))
+    SoundClip.objects.create(name="Outro song", file=SimpleUploadedFile("outro.mp3", b"ID3"))
+    SoundClip.objects.create(name="Hidden clip", file=SimpleUploadedFile("x.mp3", b"ID3"), in_menu=False)
     client.force_login(host)
     html = client.get(reverse("core:dashboard")).content.decode()
-    assert '<audio x-ref="audio" src="/media/sounds/think' in html
-
-
-def test_only_one_active_sound(settings, tmp_path):
-    settings.MEDIA_ROOT = tmp_path
-    for name in ("a", "b"):
-        f = SimpleUploadedFile(f"{name}.mp3", b"x")
-        if name == "a":
-            SoundClip.objects.create(name=name, file=f, is_active=True)
-        else:
-            with pytest.raises(IntegrityError), transaction.atomic():
-                SoundClip.objects.create(name=name, file=f, is_active=True)
+    assert "Intro song" in html and "Outro song" in html and "Hidden clip" not in html
+    assert html.index("Intro song") < html.index("Outro song")  # upload order
+    assert "/media/sounds/intro" in html and 'role="menu"' in html
 
 
 def test_deleting_sound_removes_file(settings, tmp_path):
@@ -132,22 +120,22 @@ def host_client(client, host, settings, tmp_path):
     return client
 
 
-def _upload(client, name, make_active=True, filename="a.mp3"):
+def _upload(client, name, in_menu=True, filename="a.mp3"):
     data = {"name": name, "file": SimpleUploadedFile(filename, b"ID3data")}
-    if make_active:
-        data["make_active"] = "on"
+    if in_menu:
+        data["in_menu"] = "on"
     return client.post(reverse("core:settings"), data)
 
 
-def test_upload_sound_and_make_active(host_client):
-    assert _upload(host_client, "Think").status_code == 302
-    assert SoundClip.objects.get().is_active
+def test_upload_several_sounds_all_in_menu(host_client):
+    assert _upload(host_client, "Intro song").status_code == 302
+    _upload(host_client, "Outro song")
+    assert list(SoundClip.objects.filter(in_menu=True).values_list("name", flat=True)) == ["Intro song", "Outro song"]
 
 
-def test_new_active_sound_replaces_old(host_client):
-    _upload(host_client, "One")
-    _upload(host_client, "Two")
-    assert list(SoundClip.objects.filter(is_active=True).values_list("name", flat=True)) == ["Two"]
+def test_upload_hidden_sound(host_client):
+    _upload(host_client, "Spare", in_menu=False)
+    assert not SoundClip.objects.get().in_menu
 
 
 def test_upload_rejects_non_audio(host_client):
@@ -155,12 +143,15 @@ def test_upload_rejects_non_audio(host_client):
     assert response.status_code == 200 and not SoundClip.objects.exists()
 
 
-def test_toggle_and_delete_sound(host_client):
+def test_toggle_rename_and_delete_sound(host_client):
     _upload(host_client, "Think")
     clip = SoundClip.objects.get()
-    host_client.post(reverse("core:sound_activate", args=[clip.pk]))  # turn off
+    host_client.post(reverse("core:sound_toggle_menu", args=[clip.pk]))
     clip.refresh_from_db()
-    assert not clip.is_active
+    assert not clip.in_menu
+    host_client.post(reverse("core:sound_rename", args=[clip.pk]), {"name": "  Thinking   music "})
+    clip.refresh_from_db()
+    assert clip.name == "Thinking music"
     host_client.post(reverse("core:sound_delete", args=[clip.pk]))
     assert not SoundClip.objects.exists()
 

@@ -6,5 +6,5 @@ from .models import SoundClip
 def site(request):
     return {
         "DEMO_MODE": settings.DEMO_MODE,
-        "active_sound": SoundClip.objects.filter(is_active=True).first(),
+        "menu_sounds": list(SoundClip.objects.filter(in_menu=True)),
     }

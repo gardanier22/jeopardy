@@ -1,23 +1,39 @@
 {% comment %}
-  Small, discreet speaker button (top-right). Plays the active SoundClip that the
-  host uploaded on the Settings page. No audio ships with the project.
+  Discreet speaker button (top-right). Opens a small menu of the host's uploaded
+  sounds (e.g. Intro song, Outro song). Tap one to play, tap again to stop.
+  Only one plays at a time. No audio ships with the project.
 {% endcomment %}
-{% if active_sound %}
+{% if menu_sounds %}
 <div class="sound" x-data="{
-    playing: false,
-    toggle() {
+    open: false,
+    playing: null,
+    toggle(id, url) {
       const a = this.$refs.audio;
-      if (this.playing) { a.pause(); a.currentTime = 0; this.playing = false; }
-      else { a.play().then(() => this.playing = true).catch(() => this.playing = false); }
-    }
-  }">
-  <audio x-ref="audio" src="{{ active_sound.file.url }}" preload="none" @ended="playing = false"></audio>
-  <button type="button" class="sound-btn" :class="{ 'is-playing': playing }" @click="toggle()"
-          :title="playing ? 'Stop: {{ active_sound.name|escapejs }}' : 'Play: {{ active_sound.name|escapejs }}'"
-          aria-label="Play or stop sound">
-    <span x-show="!playing"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></span><span x-show="playing" x-cloak><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></span>
+      if (this.playing === id) { a.pause(); a.currentTime = 0; this.playing = null; return; }
+      a.pause();
+      a.src = url;
+      a.currentTime = 0;
+      a.play().then(() => { this.playing = id; }).catch(() => { this.playing = null; });
+      this.open = false;
+    },
+    stop() { const a = this.$refs.audio; a.pause(); a.currentTime = 0; this.playing = null; }
+  }" @keydown.escape.window="open = false" @click.outside="open = false">
+  <audio x-ref="audio" preload="none" @ended="playing = null"></audio>
+  <button type="button" class="sound-btn" :class="{ 'is-playing': playing }" @click="open = !open"
+          :aria-expanded="open" aria-haspopup="menu" title="Sounds" aria-label="Sounds menu">
+    <span x-show="!playing"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></span>
+    <span x-show="playing" x-cloak><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></span>
   </button>
+  <div class="sound-menu" x-show="open" x-cloak role="menu">
+    {% for clip in menu_sounds %}
+      <button type="button" role="menuitem" class="sound-item" :class="{ 'is-playing': playing === {{ clip.pk }} }"
+              @click="toggle({{ clip.pk }}, '{{ clip.file.url|escapejs }}')">
+        <span class="sound-icon" x-text="playing === {{ clip.pk }} ? '⏹' : '▶'"></span>{{ clip.name }}
+      </button>
+    {% endfor %}
+    <button type="button" class="sound-item sound-stop" x-show="playing" @click="stop(); open = false">Stop all</button>
+  </div>
 </div>
 {% else %}
-<button type="button" class="sound-btn" disabled title="No sound yet. Add one in Settings." aria-label="No sound uploaded"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>
+<button type="button" class="sound-btn" disabled title="No sounds yet. Add them in Settings." aria-label="No sounds uploaded"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></svg></button>
 {% endif %}

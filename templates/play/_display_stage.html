@@ -98,11 +98,11 @@
   {% if session.status == "paused" %}<div class="tv-paused">Paused</div>{% endif %}
 
   {% if session.status != "abandoned" %}
-  <div class="tv-scores" style="--n: {{ seats|length }}">
+  <div class="tv-scores{% if seats|length > 5 %} many{% endif %}" style="--n: {{ seats|length }}">
     {% for s in seats %}
       <div class="tv-podium{% if s.is_leader %} is-leader{% endif %}{% if s.is_winner %} is-winner{% endif %}" style="--ring: {{ s.player.color }}">
         <span class="tv-podium-score{% if s.score < 0 %} neg{% endif %}" data-anim="score-{{ s.pk }}" data-anim-value="{{ s.score }}" data-anim-num>{{ s.score|money }}</span>
-        <span class="tv-podium-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
+        <span class="tv-podium-name">{% include "players/_avatar.html" with player=s.player size="sm" %}<span class="tv-podium-label">{{ s.player }}</span></span>
       </div>
     {% endfor %}
   </div>

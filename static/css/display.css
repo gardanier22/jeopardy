@@ -111,3 +111,10 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
   .tv-cell { font-size: clamp(1.2rem, 6vw, 4rem); }
   .tv-cat span { font-size: clamp(.8rem, 2.8vw, 1.6rem); }
 }
+
+/* Up to 7 players: keep names on one line */
+.tv-podium { min-width: 0; }
+.tv-podium-name { max-width: 100%; }
+.tv-podium-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tv-scores.many .tv-podium-name { font-size: clamp(.7rem, 1.2vw, 1.5rem); }
+.tv-scores.many .tv-podium-score { font-size: clamp(1.1rem, 2.6vw, 3.2rem); }

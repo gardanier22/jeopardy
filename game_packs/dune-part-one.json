@@ -1,0 +1,308 @@
+{
+  "title": "Dune: Part One",
+  "description": "Trivia based on Denis Villeneuve's 2021 film. 5 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Movies",
+    "Dune"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "House Atreides",
+          "clues": [
+            {
+              "clue": "Played by Timothée Chalamet, this young heir has prophetic dreams of a Fremen girl.",
+              "response": "Who is Paul Atreides?"
+            },
+            {
+              "clue": "This actor plays Paul's father, Duke Leto Atreides.",
+              "response": "Who is Oscar Isaac?"
+            },
+            {
+              "clue": "Paul's mother, Lady Jessica, belongs to this secretive all-female order.",
+              "response": "What is the Bene Gesserit?"
+            },
+            {
+              "clue": "Jason Momoa plays this loyal Atreides swordmaster, sent ahead to make contact with the Fremen.",
+              "response": "Who is Duncan Idaho?"
+            },
+            {
+              "clue": "Josh Brolin plays this Atreides weapons master, who spars with Paul using shields early in the film.",
+              "response": "Who is Gurney Halleck?"
+            }
+          ]
+        },
+        {
+          "title": "Arrakis",
+          "clues": [
+            {
+              "clue": "The desert planet Arrakis is also known by this one-word name, which is the film's title.",
+              "response": "What is Dune?"
+            },
+            {
+              "clue": "This valuable substance, found only on Arrakis, extends life and makes space travel possible.",
+              "response": "What is the spice (melange)?"
+            },
+            {
+              "clue": "This is the name of the native people of Arrakis who live in the deep desert.",
+              "response": "Who are the Fremen?"
+            },
+            {
+              "clue": "House Atreides moves into the Residency in this capital city of Arrakis.",
+              "response": "What is Arrakeen?"
+            },
+            {
+              "clue": "Fremen wear these full-body suits, which recycle the body's moisture.",
+              "response": "What are stillsuits?"
+            }
+          ]
+        },
+        {
+          "title": "Sandworms & the Desert",
+          "clues": [
+            {
+              "clue": "These giant desert creatures are drawn to rhythmic vibrations on the sand.",
+              "response": "What are sandworms?"
+            },
+            {
+              "clue": "The Fremen's reverent name for the giant sandworm.",
+              "response": "What is Shai-Hulud?"
+            },
+            {
+              "clue": "Duke Leto rescues a crew from one of these huge machines just before a worm swallows it.",
+              "response": "What is a spice harvester (crawler)?"
+            },
+            {
+              "clue": "To avoid drawing a worm, you must walk across open sand this way.",
+              "response": "What is without rhythm (the sandwalk)?"
+            },
+            {
+              "clue": "Dr. Liet Kynes, who shows the Duke the spice fields, is the Emperor's 'Judge of the Change' and also holds this scientific title.",
+              "response": "What is planetologist (imperial ecologist)?"
+            }
+          ]
+        },
+        {
+          "title": "Villains",
+          "clues": [
+            {
+              "clue": "Played by Stellan Skarsgård, this floating head of House Harkonnen schemes against the Atreides.",
+              "response": "Who is Baron Vladimir Harkonnen?"
+            },
+            {
+              "clue": "Dave Bautista plays this brutal Harkonnen, nephew of the Baron.",
+              "response": "Who is Glossu Rabban (the Beast)?"
+            },
+            {
+              "clue": "The Emperor's feared elite soldiers who secretly join the Harkonnen attack.",
+              "response": "Who are the Sardaukar?"
+            },
+            {
+              "clue": "Played by Chang Chen, this Atreides doctor betrays the Duke.",
+              "response": "Who is Dr. Wellington Yueh?",
+              "daily_double": true
+            },
+            {
+              "clue": "House Harkonnen's home planet.",
+              "response": "What is Giedi Prime?"
+            }
+          ]
+        },
+        {
+          "title": "Bene Gesserit Ways",
+          "clues": [
+            {
+              "clue": "This commanding tone compels others to obey; Jessica trains Paul to use it.",
+              "response": "What is the Voice?"
+            },
+            {
+              "clue": "In the Reverend Mother's test, Paul must keep his hand in this, despite agonizing pain.",
+              "response": "What is the box?"
+            },
+            {
+              "clue": "The poison needle held at Paul's neck during that test.",
+              "response": "What is the gom jabbar?"
+            },
+            {
+              "clue": "Paul recites this Bene Gesserit litany, beginning 'I must not fear,' to stay calm.",
+              "response": "What is the Litany Against Fear?"
+            },
+            {
+              "clue": "The Bene Gesserit have spent generations breeding toward this prophesied male figure.",
+              "response": "What is the Kwisatz Haderach?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Behind the Camera",
+          "clues": [
+            {
+              "clue": "He directed Dune (2021), and earlier, Arrival and Blade Runner 2049.",
+              "response": "Who is Denis Villeneuve?"
+            },
+            {
+              "clue": "This composer, who also scored Gladiator and Interstellar, wrote the film's score.",
+              "response": "Who is Hans Zimmer?"
+            },
+            {
+              "clue": "He wrote the 1965 novel the film is based on.",
+              "response": "Who is Frank Herbert?"
+            },
+            {
+              "clue": "Dune won this many Oscars at the 94th Academy Awards, the most of any film that night.",
+              "response": "What is six?"
+            },
+            {
+              "clue": "Many desert scenes were filmed in Wadi Rum in this Middle Eastern country.",
+              "response": "What is Jordan?"
+            }
+          ]
+        },
+        {
+          "title": "Who's Who",
+          "clues": [
+            {
+              "clue": "Zendaya plays this Fremen woman from Paul's visions.",
+              "response": "Who is Chani?"
+            },
+            {
+              "clue": "Javier Bardem plays this Fremen leader, who meets with Duke Leto at Arrakeen.",
+              "response": "Who is Stilgar?"
+            },
+            {
+              "clue": "Charlotte Rampling plays this Reverend Mother, the Emperor's Truthsayer.",
+              "response": "Who is Gaius Helen Mohiam?"
+            },
+            {
+              "clue": "Stephen McKinley Henderson plays this Atreides Mentat, a human computer.",
+              "response": "Who is Thufir Hawat?"
+            },
+            {
+              "clue": "The Fremen who challenges Paul, and whom Paul kills in a knife duel near the end of the film.",
+              "response": "Who is Jamis?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "The Known Universe",
+          "clues": [
+            {
+              "clue": "The Atreides' ocean home planet, which they leave for Arrakis.",
+              "response": "What is Caladan?"
+            },
+            {
+              "clue": "The Padishah Emperor who hands Arrakis to House Atreides is the fourth to bear this name.",
+              "response": "What is Shaddam (Shaddam IV)?"
+            },
+            {
+              "clue": "This tiny floating assassination device attacks Paul in his room at Arrakeen.",
+              "response": "What is a hunter-seeker?"
+            },
+            {
+              "clue": "Before the Atreides arrived, this House ruled Arrakis for 80 years.",
+              "response": "What is House Harkonnen?"
+            },
+            {
+              "clue": "Its Heighliners carry whole armies between planets, and its navigators need spice to fold space.",
+              "response": "What is the Spacing Guild?"
+            }
+          ]
+        },
+        {
+          "title": "Battles & Betrayals",
+          "clues": [
+            {
+              "clue": "To let the Harkonnens in, Dr. Yueh disables these protective fields around the Residency.",
+              "response": "What are the shields?"
+            },
+            {
+              "clue": "Dr. Yueh gives the captured Duke this, hidden in his mouth, to use against the Baron.",
+              "response": "What is a poison (gas) tooth?"
+            },
+            {
+              "clue": "Duncan Idaho makes his last stand against the Sardaukar at this kind of station, set up by Kynes.",
+              "response": "What is an ecological testing station?"
+            },
+            {
+              "clue": "Paul and Jessica escape by flying one of these into a massive sandstorm.",
+              "response": "What is an ornithopter?"
+            },
+            {
+              "clue": "The Emperor feared Leto's growing popularity in this assembly of the Great Houses.",
+              "response": "What is the Landsraad?"
+            }
+          ]
+        },
+        {
+          "title": "Fremen Ways",
+          "clues": [
+            {
+              "clue": "The Fremen word for a hidden cave community.",
+              "response": "What is a sietch?"
+            },
+            {
+              "clue": "On Arrakis, the Fremen reclaim this from the bodies of the dead.",
+              "response": "What is water?"
+            },
+            {
+              "clue": "Long exposure to spice turns the Fremen's eyes this color.",
+              "response": "What is blue?"
+            },
+            {
+              "clue": "Stilgar's community is called Sietch this.",
+              "response": "What is Tabr?",
+              "daily_double": true
+            },
+            {
+              "clue": "The Fremen housekeeper Shadout Mapes presents Jessica with this sacred blade, made from a sandworm's tooth.",
+              "response": "What is a crysknife?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Fremen Names",
+      "clue": "Paul takes this Fremen name, after a hardy desert mouse, at the end of the film.",
+      "response": "What is Muad'Dib?"
+    },
+    "SD": [
+      {
+        "clue": "This actor plays Paul Atreides.",
+        "response": "Who is Timothée Chalamet?"
+      },
+      {
+        "clue": "Besides Jordan, the desert scenes were filmed near Abu Dhabi in this country.",
+        "response": "What is the United Arab Emirates?"
+      }
+    ]
+  }
+}

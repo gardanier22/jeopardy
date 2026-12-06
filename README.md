@@ -18,8 +18,9 @@ permanent all-time leaderboard.
   optional Sudden Death questions, live checklist of what's left before publishing
 - **Game library:** search, tags, duplicate, archive, version history, read-only board preview
 - **Reuse content:** copy any category from a published game into a new one
-- **Settings:** upload, preview, switch and delete sound clips for the speaker button
-- **Game setup:** pick a game, tap 2–6 players in seating order, add a new player on the spot,
+- **Sound menu:** upload your own clips (e.g. intro and outro songs); the speaker button in the
+  top-right opens a menu to play any of them – one at a time, keeps playing while you host
+- **Game setup:** pick a game, tap 2–7 players in seating order, add a new player on the spot,
   adjust rules for tonight
 - **Host screen:** click a clue, mark each player right or wrong, Daily Double wagers, skip,
   one-click undo, quick score adjustments, pause/resume, end & save, abandon
@@ -43,12 +44,12 @@ permanent all-time leaderboard.
 - Game versioning: published games are locked; edits create a new version so history never changes
 - Customizable board shapes (1–8 categories × 1–8 clues), point values, and Daily Double counts
 - Configurable play rules: negative scores or $0 floor, skipping, display timer, Daily Double wager rule
-- Server- and database-enforced setup rules: 2–6 players, no duplicates
+- Server- and database-enforced setup rules: 2–7 players, no duplicates
 - Append-only score ledger with corrections
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 160 automated tests; GitHub Actions CI on PostgreSQL
+- 163 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.
@@ -200,6 +201,21 @@ python manage.py backup --keep 10    # same, but only keeps the newest 10
 
 If `pg_dump` isn't found, add `--pg-dump "C:\Program Files\PostgreSQL\17\bin\pg_dump.exe"`.
 Each backup folder contains a `README.txt` with the exact restore command.
+
+### Ready-made games (game packs)
+
+`game_packs/` holds complete games as JSON files. Add one to your library with:
+
+```powershell
+python manage.py import_game game_packs\dune-part-one.json
+```
+
+It arrives published and ready to play; edit it in the builder like any other game (edits create
+a new version). Use `--draft` to import it unpublished, or `--title "New name"` for a second copy.
+
+| Pack | Board | Notes |
+|---|---|---|
+| `dune-part-one.json` | 5 × 5, both rounds | Trivia from the 2021 film; 3 Daily Doubles, Final Jeopardy!, 2 Sudden Death questions |
 
 ### Demo data with history
 

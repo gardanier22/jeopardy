@@ -31,7 +31,7 @@ MIN_CATEGORIES, MAX_CATEGORIES = 1, 8
 MIN_CLUES, MAX_CLUES = 1, 8
 MAX_CLUE_VALUE = 100_000
 
-MIN_PLAYERS, MAX_PLAYERS = 2, 6
+MIN_PLAYERS, MAX_PLAYERS = 2, 7
 
 
 # --- Play rules -------------------------------------------------------------

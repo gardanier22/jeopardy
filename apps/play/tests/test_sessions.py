@@ -39,9 +39,9 @@ def test_invalid_rule_override_is_rejected(published_version, make_players):
     assert not GameSession.objects.exists()
 
 
-@pytest.mark.parametrize("count", [0, 1, 7])
-def test_player_count_must_be_two_to_six(published_version, make_players, count):
-    with pytest.raises(ValidationError, match="between 2 and 6"):
+@pytest.mark.parametrize("count", [0, 1, 8])
+def test_player_count_must_be_two_to_seven(published_version, make_players, count):
+    with pytest.raises(ValidationError, match="between 2 and 7"):
         create_session(published_version, make_players(count))
     assert not GameSession.objects.exists()
 
@@ -66,14 +66,19 @@ def test_drafts_cannot_be_played(published_version, make_players):
         create_session(draft, make_players(2))
 
 
-def test_database_refuses_seventh_seat_and_duplicate_player(published_version, make_players):
-    """Even code that skips the service layer can't break the 6-player / no-duplicate rules."""
-    players = make_players(7)
-    session = create_session(published_version, players[:6])
+def test_seven_players_allowed(published_version, make_players):
+    session = create_session(published_version, make_players(7))
+    assert session.seats.count() == 7
+
+
+def test_database_refuses_eighth_seat_and_duplicate_player(published_version, make_players):
+    """Even code that skips the service layer can't break the 7-player / no-duplicate rules."""
+    players = make_players(8)
+    session = create_session(published_version, players[:7])
     with pytest.raises(IntegrityError), transaction.atomic():
-        SessionPlayer.objects.create(session=session, player=players[6], seat=7)
+        SessionPlayer.objects.create(session=session, player=players[7], seat=8)
     with pytest.raises(IntegrityError), transaction.atomic():
-        SessionPlayer.objects.create(session=session, player=players[0], seat=6)
+        SessionPlayer.objects.create(session=session, player=players[0], seat=7)
 
 
 def test_history_survives_later_edits(published_version, make_players):
