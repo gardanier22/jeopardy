@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     "apps.players",
     "apps.games",
     "apps.play",
+    "apps.stats",
 ]
 
 MIDDLEWARE = [

@@ -249,5 +249,19 @@ def results(request, pk):
             "seats": seats,
             "winners": [s for s in seats if s.is_winner],
             "events": session.score_events.select_related("seat__player").order_by("created_at", "id"),
+            "corrected": session.score_events.filter(note__startswith="After game").exists(),
         },
     )
+
+
+@require_POST
+def correct_results(request, pk):
+    """Fix a finished game's score; results and all stats recalculate."""
+    session = _session(pk)
+    try:
+        engine.correct_completed_game(session, request.POST.get("seat"), request.POST.get("delta"), request.POST.get("note", ""))
+    except engine.GameError as exc:
+        messages.error(request, str(exc))
+    else:
+        messages.success(request, "Correction saved. Standings and stats have been recalculated.")
+    return redirect("play:results", pk=pk)

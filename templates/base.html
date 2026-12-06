@@ -26,8 +26,8 @@
         {% url 'games:create' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Create</a></li>
         {% url 'games:library' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Library</a></li>
         {% url 'players:list' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Players</a></li>
-        {% url 'core:leaderboard' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Leaderboard</a></li>
-        {% url 'core:history' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>History</a></li>
+        {% url 'stats:leaderboard' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>Leaderboard</a></li>
+        {% url 'stats:history' as u %}<li><a href="{{ u }}" {% if request.path == u %}aria-current="page"{% endif %}>History</a></li>
       </ul>
     </nav>
     <div class="topbar-right">

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load jeopardy %}
+{% block title %}Leaderboard · Family Jeopardy!{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="section-title">All-time leaderboard</h1>
+    <p class="muted small">{{ total_games }} completed game{{ total_games|pluralize }} · ranked by {{ sort_label|lower }}</p>
+  </div>
+  <a class="link-small" href="?sort={{ sort }}{% if not include_archived %}&archived=1{% endif %}">{% if include_archived %}Hide archived players{% else %}Include archived players{% endif %}</a>
+</div>
+
+{% if rows %}
+  {% with champ=rows.0 %}
+  {% if sort == "wins" and champ.wins %}
+  <section class="champion-banner">
+    <span class="champion-label">👑 All-time champion{% if leaders|length > 1 %}s{% endif %}</span>
+    <div class="champion-names">
+      {% for s in rows %}{% if s.player.pk in leaders %}
+        <a class="champion" href="{% url 'stats:player' s.player.pk %}" style="--ring: {{ s.player.color }}">
+          {% include "players/_avatar.html" with player=s.player size="lg" %}
+          <strong>{{ s.player }}</strong>
+          <span class="muted">{{ s.wins }} win{{ s.wins|pluralize }} in {{ s.games }} game{{ s.games|pluralize }}</span>
+        </a>
+      {% endif %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endwith %}
+
+  <nav class="chips" aria-label="Sort by">
+    {% for key, label in sorts %}
+      <a class="chip {% if key == sort %}is-active{% endif %}" href="?sort={{ key }}{% if include_archived %}&archived=1{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="table-wrap panel">
+    <table class="table leaderboard">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Player</th>
+          <th class="num {% if sort == 'wins' %}is-sorted{% endif %}">Wins</th>
+          <th class="num {% if sort == 'games' %}is-sorted{% endif %}">Games</th>
+          <th class="num {% if sort == 'win_pct' %}is-sorted{% endif %}">Win %</th>
+          <th class="num hide-sm {% if sort == 'points' %}is-sorted{% endif %}">Total pts</th>
+          <th class="num hide-sm {% if sort == 'average' %}is-sorted{% endif %}">Avg</th>
+          <th class="num hide-sm {% if sort == 'high' %}is-sorted{% endif %}">Best</th>
+          <th class="num hide-sm {% if sort == 'streak' %}is-sorted{% endif %}">Streak</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in rows %}
+        <tr class="{% if s.player.pk in leaders and sort == 'wins' %}is-leader{% endif %}{% if s.player.is_archived %} is-archived{% endif %}">
+          <td class="num rank">{{ s.rank }}</td>
+          <td><a class="lb-player" href="{% url 'stats:player' s.player.pk %}">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</a></td>
+          <td class="num strong">{{ s.wins }}</td>
+          <td class="num">{{ s.games }}</td>
+          <td class="num">{{ s.win_pct|pct }}</td>
+          <td class="num hide-sm {% if s.points < 0 %}neg{% endif %}">{{ s.points|money }}</td>
+          <td class="num hide-sm">{{ s.average|floatformat:0|money }}</td>
+          <td class="num hide-sm">{{ s.high|money }}</td>
+          <td class="num hide-sm">{{ s.longest_streak }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Ties for first all count as wins. Total points add up each player's final score per game. Streak = most wins in a row in games they played. Click a player for their full stats.</p>
+
+  {% if matrix %}
+  <section class="panel">
+    <h2>Head-to-head</h2>
+    <p class="muted small">Read across: the row player's record against each column player (wins–losses–ties) in games they both played.</p>
+    <div class="table-wrap">
+      <table class="table h2h">
+        <thead><tr><th></th>{% for p in grid_players %}<th class="center" title="{{ p }}">{% include "players/_avatar.html" with player=p size="sm" %}<span class="h2h-name">{{ p }}</span></th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in matrix %}
+          <tr>
+            <th class="lb-player">{% include "players/_avatar.html" with player=row.player size="sm" %} {{ row.player }}</th>
+            {% for cell in row.cells %}
+              {% if cell is None %}<td class="h2h-self"></td>
+              {% elif cell.games %}<td class="center {% if cell.wins > cell.losses %}ahead{% elif cell.wins < cell.losses %}behind{% endif %}">{{ cell.wins }}–{{ cell.losses }}{% if cell.ties %}–{{ cell.ties }}{% endif %}</td>
+              {% else %}<td class="center muted">–</td>{% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+{% else %}
+  <p class="panel muted center">No completed games yet. Finish a game and the standings start here.</p>
+{% endif %}
+{% endblock %}

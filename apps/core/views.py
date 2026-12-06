@@ -10,6 +10,7 @@ from .models import SoundClip
 from apps.games.models import GameTemplate, GameVersion
 from apps.play.models import GameSession
 from apps.players.models import Player
+from apps.stats.services import leaderboard
 
 
 def dashboard(request):
@@ -27,12 +28,9 @@ def dashboard(request):
         .distinct()
         .count(),
         "completed_count": sessions.filter(status=GameSession.Status.COMPLETED).count(),
+        "top_players": leaderboard()[:3],
     }
     return render(request, "core/dashboard.html", context)
-
-
-def coming_soon(request, section: str, phase: int):
-    return render(request, "core/coming_soon.html", {"section": section, "phase": phase})
 
 
 def serve_media(request, path):

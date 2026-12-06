@@ -76,8 +76,11 @@ database.
   login.
 * The public demo will use no uploads (avatars fall back to colored initials).
 
-### Backups (Phase 4)
-A PowerShell script will run `pg_dump` + copy `media\` into a dated `backups\` folder.
+### Backups
+`python manage.py backup` runs `pg_dump` (custom format) and copies `media\` into
+`backups\<date-time>\`, with a README containing the restore command. `--keep N` prunes old
+backups. It's a Python command rather than a PowerShell script so it's tested in CI and works on
+any OS; on Windows it finds `pg_dump` under `C:\Program Files\PostgreSQL\*\bin` automatically.
 
 ---
 
@@ -235,9 +238,17 @@ statistics recalculate automatically.
 
 ---
 
-## 7. Statistics (Phase 4)
+## 7. Statistics
 
-All computed from completed sessions (`SessionPlayer` results); nothing entered by hand.
+All computed on demand in `apps/stats/services.py` from completed sessions (`SessionPlayer`
+results); nothing is stored or entered by hand, so corrections show up immediately.
+At family scale (hundreds of games) this is fast; if it ever isn't, the same functions can be
+cached without changing any page.
+
+* Archived players are hidden from the leaderboard by default (toggle to include them), but their
+  games still count for everyone else's head-to-head and history.
+* Post-game corrections add a `correction` score event (note required, prefixed "After game") and
+  re-run `engine.compute_results`; a Sudden Death winner stays the winner.
 
 | Stat | Definition |
 |---|---|
@@ -314,6 +325,6 @@ winner, the player who answered correctly (rank 1); others ranked by score. `no_
 | 2 | Project setup: settings, models, constraints, migrations, admin, login, demo mode, dashboard shell, sound button, demo data, tests, CI | ✅ Done |
 | 3a | Players UI, game builder + library + versions + category reuse, settings/sounds | ✅ Done |
 | 3b | Game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | ✅ Done |
-| 4 | Leaderboard, stats, head-to-head, history pages, post-game corrections, backup script | Next |
-| 5 | Visual polish, animations, TV mode, sync from other devices, mobile, full playtest | |
+| 4 | Leaderboard, stats, head-to-head, history pages, post-game corrections, backup command | ✅ Done |
+| 5 | Visual polish, animations, sync from other devices, mobile, full playtest | Next |
 | 6 | Docs, screenshots, production settings, optional public demo | |

@@ -16,12 +16,19 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument(
+            "--history",
+            type=int,
+            default=0,
+            metavar="N",
+            help="Also play N complete demo games so the leaderboard and history have data.",
+        )
+        parser.add_argument(
             "--force",
             action="store_true",
             help="Load demo data even if the database already has non-demo players.",
         )
 
-    def handle(self, *args, force: bool = False, **options):
+    def handle(self, *args, force: bool = False, history: int = 0, **options):
         players = json.loads((DEMO_DIR / "players.json").read_text(encoding="utf-8"))["players"]
 
         # Guard: don't sprinkle demo players into a real family database by accident.
@@ -51,8 +58,18 @@ class Command(BaseCommand):
             for w in report.warnings if report else []:
                 self.stdout.write(self.style.WARNING(f"        warning: {w}"))
 
+        played = 0
+        if history:
+            from apps.core.demo_history import generate
+            from apps.games.models import GameVersion
+
+            demo_players = list(Player.objects.filter(display_name__in=[p["display_name"] for p in players]))
+            versions = list(GameVersion.objects.filter(status="published", template__tags__name="Demo").distinct())
+            played = generate(history, demo_players, versions)
+
         self.stdout.write(
             self.style.SUCCESS(
-                f"Demo data ready: {created_players} new player(s), {created_games} new game(s)."
+                f"Demo data ready: {created_players} new player(s), {created_games} new game(s)"
+                + (f", {played} finished game(s) of history." if played else ".")
             )
         )

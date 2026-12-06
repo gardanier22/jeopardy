@@ -12,4 +12,5 @@ urlpatterns = [
     path("<int:pk>/display/", views.display, name="display"),
     path("<int:pk>/display/stage/", views.display_fragment, name="display_fragment"),
     path("<int:pk>/results/", views.results, name="results"),
+    path("<int:pk>/results/correct/", views.correct_results, name="correct"),
 ]

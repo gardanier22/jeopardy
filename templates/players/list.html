@@ -27,7 +27,7 @@
   <article class="player-card" style="--ring: {{ p.color }}">
     {% include "players/_avatar.html" with player=p size="lg" %}
     <h2 class="player-name">{{ p.display_name }}</h2>
-    <p class="muted small">{{ p.games_played }} game{{ p.games_played|pluralize }} played</p>
+    <p class="muted small"><a href="{% url 'stats:player' p.pk %}">{{ p.games_played }} game{{ p.games_played|pluralize }} played</a></p>
     {% if not DEMO_MODE %}
     <div class="card-actions">
       <a class="btn btn-sm btn-outline" href="{% url 'players:edit' p.pk %}">Edit</a>

@@ -621,3 +621,31 @@ def _complete(s: GameSession, outcome: str, winner_id: int | None = None) -> Gam
     _save(s, "status", "stage", "outcome", "ended_at")
     compute_results(s, winner_id=winner_id)
     return s
+
+
+# --- After the game ---------------------------------------------------------
+
+
+@transaction.atomic
+def correct_completed_game(session: GameSession, seat_id, delta, note: str = "") -> GameSession:
+    """
+    Fix a finished game's score. Adds a correction entry (nothing is overwritten)
+    and recalculates final scores, ranks and winners – stats update automatically.
+    A Sudden Death winner stays the winner; a no-winner game stays no-winner.
+    """
+    s = _lock(session)
+    if s.status != Status.COMPLETED:
+        raise GameError("Only finished games can be corrected here.")
+    seat = _seat(s, seat_id)
+    try:
+        delta = int(delta)
+    except (TypeError, ValueError):
+        raise GameError("Enter the correction as a whole number.")
+    if delta == 0 or abs(delta) > MAX_ADJUSTMENT:
+        raise GameError(f"Corrections must be between 1 and {MAX_ADJUSTMENT:,} points.")
+    note = (note or "").strip()
+    if not note:
+        raise GameError("Add a short note explaining the correction.")
+    ScoreEvent.objects.create(session=s, seat=seat, kind=Kind.CORRECTION, delta=delta, note=f"After game: {note}"[:200])
+    compute_results(s)
+    return _save(s)

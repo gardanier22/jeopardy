@@ -4,7 +4,8 @@ A self-hosted Jeopardy!-style game show for family game nights. Build your own g
 a library of them, run live games from a laptop with the board on the TV, and keep a
 permanent all-time leaderboard.
 
-> **Status:** Phase 3 of 6 complete – the full game is playable. Leaderboard and statistics are next.
+> **Status:** Phase 4 of 6 complete – full gameplay plus permanent history and statistics.
+> Visual polish is next.
 > See the [roadmap](docs/ARCHITECTURE.md#12-development-roadmap).
 
 ![CI](https://github.com/OWNER/family-jeopardy/actions/workflows/ci.yml/badge.svg)
@@ -27,6 +28,14 @@ permanent all-time leaderboard.
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
   responses; dramatic one-by-one reveals
 - **Sudden Death:** if everyone finishes at $0 or below – exactly one winner, or no winner
+- **All-time leaderboard:** ranked by wins with games played and win % alongside; sort by
+  win %, total points, average, best game or longest streak; all-time champion banner
+- **Head-to-head:** every pair's win–loss–tie record in games they both played
+- **Player pages:** wins, games, win %, points, average, best game, longest and current streak,
+  recent games
+- **Game history:** every finished game with final standings, searchable and filterable by player
+- **Post-game corrections:** fix a score after the game with a note; standings and stats recalculate
+- **Backups:** `python manage.py backup` saves the database and uploads to a dated folder
 - Complete data model for games, versions, rounds, categories, clues, players, sessions and scores
 - Game versioning: published games are locked; edits create a new version so history never changes
 - Customizable board shapes (1–8 categories × 1–8 clues), point values, and Daily Double counts
@@ -36,10 +45,10 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 132 automated tests; GitHub Actions CI on PostgreSQL
+- 156 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
-All-time leaderboard, player statistics, head-to-head records, game history, post-game corrections.
+Visual polish and animation pass, mobile refinements, screenshots, then optional public demo.
 
 ## Screenshots
 
@@ -149,6 +158,29 @@ Stop the server with `Ctrl+C`. Your data stays in PostgreSQL between runs and re
 3. Drag that window onto the TV and click **⛶ Full screen** in its corner.
 4. Run the game from the host screen on the laptop. The TV updates by itself.
 
+### Backups
+
+Your family's games live in PostgreSQL on this computer. Back them up now and then
+(for example after each game night) and copy the `backups` folder somewhere safe
+(OneDrive, a USB drive):
+
+```powershell
+python manage.py backup              # creates backups\<date-time>\
+python manage.py backup --keep 10    # same, but only keeps the newest 10
+```
+
+If `pg_dump` isn't found, add `--pg-dump "C:\Program Files\PostgreSQL\17\bin\pg_dump.exe"`.
+Each backup folder contains a `README.txt` with the exact restore command.
+
+### Demo data with history
+
+For a demo or screenshots, a **separate** database can be filled with sample players, games
+and simulated finished games (never run this against your family database):
+
+```powershell
+python manage.py seed_demo --history 20
+```
+
 ---
 
 ## Project structure
@@ -158,7 +190,8 @@ config/        settings (env-driven) and root URLs
 apps/core/     dashboard, settings & sounds, demo-mode middleware, seed command
 apps/players/  player profiles
 apps/games/    game library, versions, rules, validation, snapshots, JSON import
-apps/play/     game sessions, seats, score ledger, Final Jeopardy entries
+apps/play/     game sessions, game engine, host + TV screens, results
+apps/stats/    leaderboard, player stats, head-to-head, history (calculated, never stored)
 templates/     page templates
 static/        CSS, bundled htmx/Alpine and fonts (works offline)
 demo_data/     sample players and games (JSON)

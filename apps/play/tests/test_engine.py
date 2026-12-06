@@ -351,3 +351,36 @@ def test_results_can_be_recomputed(game):
     ScoreEvent.objects.create(session=s, seat=b, kind="correction", delta=500, note="late fix")
     engine.compute_results(s)
     assert s.seats.get(pk=b.pk).is_winner and not s.seats.get(pk=a.pk).is_winner
+
+
+# --- Post-game corrections --------------------------------------------------
+
+
+def test_post_game_correction_recalculates_winner(game):
+    s, (a, b, c) = game()
+    engine.adjust_score(s, a.pk, 500)
+    engine.adjust_score(s, b.pk, 400)
+    engine.end_early(s)
+    with pytest.raises(GameError, match="short note"):
+        engine.correct_completed_game(s, b.pk, 200, "")
+    engine.correct_completed_game(s, b.pk, 200, "Missed a correct answer")
+    s = refresh(s)
+    results = {seat.pk: (seat.final_score, seat.rank, seat.is_winner) for seat in s.seats.all()}
+    assert results == {a.pk: (500, 2, False), b.pk: (600, 1, True), c.pk: (0, 3, False)}
+    assert ScoreEvent.objects.filter(kind="correction", note__startswith="After game").count() == 1
+
+
+def test_post_game_correction_keeps_sudden_death_winner(game):
+    s, (a, b, c) = game()
+    s = _to_final(s, (a, b, c), (0, 0, 0))
+    engine.sudden_death_winner(s, c.pk)
+    engine.correct_completed_game(s, a.pk, 1000, "Typo")
+    s = refresh(s)
+    assert s.seats.get(pk=c.pk).is_winner and not s.seats.get(pk=a.pk).is_winner
+    assert s.seats.get(pk=a.pk).rank == 2
+
+
+def test_post_game_correction_only_for_finished_games(game):
+    s, (a, _, _) = game()
+    with pytest.raises(GameError, match="Only finished games"):
+        engine.correct_completed_game(s, a.pk, 100, "x")

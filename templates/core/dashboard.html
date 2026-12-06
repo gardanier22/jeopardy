@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load jeopardy %}
 {% block title %}Home · Family Jeopardy!{% endblock %}
 {% block content %}
 <section class="hero">
@@ -30,8 +31,18 @@
 <div class="grid-2">
   <section class="panel">
     <h2>Leaderboard</h2>
-    {% if completed_count %}
-      <p><a href="{% url 'core:leaderboard' %}">View full standings →</a></p>
+    {% if top_players %}
+      <ol class="mini-board">
+        {% for s in top_players %}
+          <li style="--ring: {{ s.player.color }}">
+            <span class="mini-rank">{{ s.rank }}</span>
+            {% include "players/_avatar.html" with player=s.player size="sm" %}
+            <a href="{% url 'stats:player' s.player.pk %}" class="mini-name">{{ s.player }}</a>
+            <span class="muted small">{{ s.wins }} W · {{ s.games }} GP · {{ s.win_pct|pct }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+      <p><a href="{% url 'stats:leaderboard' %}">Full standings →</a></p>
     {% else %}
       <p class="muted">Standings appear after your first completed game.</p>
     {% endif %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load jeopardy %}
+{% block title %}{{ player }} · Stats{% endblock %}
+{% block content %}
+<p><a href="{% url 'stats:leaderboard' %}">← Leaderboard</a></p>
+<div class="edit-head">
+  {% include "players/_avatar.html" with player=player size="lg" %}
+  <div>
+    <h1 class="section-title">{{ player }}</h1>
+    <p class="muted">{% if stats.games %}Last played {{ stats.last_played|date:"M j, Y" }}{% else %}No completed games yet{% endif %}{% if player.is_archived %} · Archived{% endif %}</p>
+  </div>
+  {% if not DEMO_MODE %}<a class="btn btn-sm btn-ghost push-right" href="{% url 'players:edit' player.pk %}">Edit player</a>{% endif %}
+</div>
+
+<section class="stat-row stat-row-wide">
+  <div class="stat"><span class="stat-num">{{ stats.wins }}</span><span class="stat-label">Wins</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.games }}</span><span class="stat-label">Games played</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.win_pct|pct }}</span><span class="stat-label">Win rate</span></div>
+  <div class="stat"><span class="stat-num{% if stats.points < 0 %} neg{% endif %}">{{ stats.points|money }}</span><span class="stat-label">Total points</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.average|floatformat:0|money }}</span><span class="stat-label">Average score</span></div>
+  <div class="stat"><span class="stat-num">{% if stats.high is not None %}{{ stats.high|money }}{% else %}–{% endif %}</span><span class="stat-label">Best game</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.longest_streak }}</span><span class="stat-label">Longest win streak</span></div>
+  <div class="stat"><span class="stat-num">{{ stats.current_streak }}</span><span class="stat-label">Current streak</span></div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Head-to-head</h2>
+    {% if opponents %}
+    <table class="table">
+      <thead><tr><th>Against</th><th class="num">W</th><th class="num">L</th><th class="num">T</th><th class="num">Games</th></tr></thead>
+      <tbody>
+      {% for o in opponents %}
+        <tr>
+          <td><a class="lb-player" href="{% url 'stats:player' o.player.pk %}">{% include "players/_avatar.html" with player=o.player size="sm" %} {{ o.player }}</a></td>
+          <td class="num {% if o.record.wins > o.record.losses %}pos{% endif %}">{{ o.record.wins }}</td>
+          <td class="num {% if o.record.losses > o.record.wins %}neg{% endif %}">{{ o.record.losses }}</td>
+          <td class="num">{{ o.record.ties }}</td>
+          <td class="num muted">{{ o.record.games }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted small">Win = finished ahead of that player in a game you both played.</p>
+    {% else %}<p class="muted">No games against anyone yet.</p>{% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Recent games</h2>
+    {% if recent %}
+    <ul class="list plain">
+      {% for r in recent %}
+        <li><a href="{% url 'play:results' r.session_id %}">{{ r.session.title }}</a>
+          <span class="muted small">· {{ r.session.ended_at|date:"M j" }} · #{{ r.rank }} · </span>
+          <span class="{% if r.final_score < 0 %}neg{% endif %}">{{ r.final_score|money }}</span>{% if r.is_winner %} 🏆{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <p><a class="small" href="{% url 'stats:history' %}?player={{ player.pk }}">All of {{ player }}'s games →</a></p>
+    {% else %}<p class="muted">No completed games yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

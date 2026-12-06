@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load jeopardy %}
+{% block title %}Game History · Family Jeopardy!{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="section-title">Game history</h1>
+  <span class="muted small">{{ page.paginator.count }} completed game{{ page.paginator.count|pluralize }}</span>
+</div>
+
+<form method="get" class="filter-bar">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by game title…" aria-label="Search games">
+  <select name="player" aria-label="Filter by player" onchange="this.form.submit()">
+    <option value="">All players</option>
+    {% for p in players %}<option value="{{ p.pk }}" {% if player_id == p.pk|stringformat:"d" %}selected{% endif %}>{{ p }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-outline" type="submit">Filter</button>
+</form>
+
+{% if page.object_list %}
+<ul class="history-list">
+  {% for s in page %}
+  <li>
+    <a class="history-card" href="{% url 'play:results' s.pk %}">
+      <div class="history-top">
+        <strong class="history-title">{{ s.title }}</strong>
+        <span class="muted small">{{ s.ended_at|date:"D, M j, Y" }}</span>
+      </div>
+      <div class="history-seats">
+        {% for seat in s.seats.all %}
+          <span class="history-seat{% if seat.is_winner %} is-winner{% endif %}" style="--ring: {{ seat.player.color }}">
+            {% if seat.is_winner %}🏆 {% endif %}{{ seat.player }} <span class="{% if seat.final_score < 0 %}neg{% else %}muted{% endif %}">{{ seat.final_score|money }}</span>
+          </span>
+        {% endfor %}
+      </div>
+      <span class="badge {% if s.outcome == 'final' %}badge-ok{% else %}badge-draft{% endif %}">{{ s.get_outcome_display }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% if page.has_other_pages %}
+<nav class="pager">
+  {% if page.has_previous %}<a class="btn btn-sm btn-outline" href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}&player={{ player_id }}">← Newer</a>{% endif %}
+  <span class="muted small">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-sm btn-outline" href="?page={{ page.next_page_number }}&q={{ q|urlencode }}&player={{ player_id }}">Older →</a>{% endif %}
+</nav>
+{% endif %}
+{% else %}
+  <p class="panel muted center">{% if q or player_id %}No games match that filter.{% else %}No completed games yet.{% endif %}</p>
+{% endif %}
+{% endblock %}

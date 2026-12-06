@@ -10,7 +10,7 @@
     <p class="tv-kicker">{% if winners|length > 1 %}Shared victory{% else %}Champion{% endif %}</p>
     <h1 class="hero-title">🏆 {% for w in winners %}<span>{{ w.player }}</span>{% if not forloop.last %} &amp; {% endif %}{% endfor %}</h1>
   {% endif %}
-  <p class="muted">{{ session.title }} · {{ session.ended_at|date:"M j, Y g:i A" }} · {{ session.get_outcome_display }}</p>
+  <p class="muted">{{ session.title }} · {{ session.ended_at|date:"M j, Y g:i A" }} · {{ session.get_outcome_display }}{% if corrected %} · <span class="warn">corrected after the game</span>{% endif %}</p>
 </section>
 
 <section class="panel narrow center-block">
@@ -36,6 +36,26 @@
     {% endfor %}
   </ol>
 </details>
+
+{% if not DEMO_MODE %}
+<details class="panel narrow center-block" {% if messages %}open{% endif %}>
+  <summary><strong>Correct a score</strong> <span class="muted small">(fix a mistake after the game)</span></summary>
+  <form method="post" action="{% url 'play:correct' session.pk %}" class="correct-form">
+    {% csrf_token %}
+    <label>Player
+      <select name="seat" required>{% for s in seats %}<option value="{{ s.pk }}">{{ s.player }} ({{ s.final_score|money }})</option>{% endfor %}</select>
+    </label>
+    <label>Points (+ or −)
+      <input type="number" name="delta" required placeholder="e.g. 400 or -200">
+    </label>
+    <label class="grow">Reason
+      <input type="text" name="note" required maxlength="150" placeholder="e.g. Should have been marked correct">
+    </label>
+    <button class="btn btn-gold" type="submit">Save correction</button>
+  </form>
+  <p class="muted small">The original scoring stays in the history; the correction is added on top. Rankings, winners and all-time stats update automatically. A Sudden Death winner stays the winner.</p>
+</details>
+{% endif %}
 
 <div class="row center-row">
   <a class="btn btn-gold btn-lg" href="{% url 'play:setup' %}">▶ Play again</a>

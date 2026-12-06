@@ -11,6 +11,7 @@ urlpatterns = [
     path("players/", include("apps.players.urls")),
     path("games/", include("apps.games.urls")),
     path("play/", include("apps.play.urls")),
+    path("", include("apps.stats.urls")),
     # Uploaded files are served through a view so the login rule applies to them too.
     re_path(r"^media/(?P<path>.+)$", serve_media, name="media"),
 ]

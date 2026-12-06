@@ -11,3 +11,12 @@ def money(value) -> str:
     except (TypeError, ValueError):
         return ""
     return f"-${abs(value):,}" if value < 0 else f"${value:,}"
+
+
+@register.filter
+def pct(value) -> str:
+    """0.6667 -> "67%"."""
+    try:
+        return f"{round(float(value) * 100)}%"
+    except (TypeError, ValueError):
+        return ""
