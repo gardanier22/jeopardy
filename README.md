@@ -4,8 +4,8 @@ A self-hosted Jeopardy!-style game show for family game nights. Build your own g
 a library of them, run live games from a laptop with the board on the TV, and keep a
 permanent all-time leaderboard.
 
-> **Status:** Phase 4 of 6 complete – full gameplay plus permanent history and statistics.
-> Visual polish is next.
+> **Status:** Phase 5 of 6 complete – polished, fully playable, with permanent history and
+> statistics. Deployment and the optional public demo are last.
 > See the [roadmap](docs/ARCHITECTURE.md#12-development-roadmap).
 
 ![CI](https://github.com/OWNER/family-jeopardy/actions/workflows/ci.yml/badge.svg)
@@ -25,6 +25,9 @@ permanent all-time leaderboard.
   one-click undo, quick score adjustments, pause/resume, end & save, abandon
 - **TV display:** full-screen board, clue reveals, Daily Double splash, countdown timer,
   live scoreboard with the leader highlighted, winner screen – stays in sync automatically
+- **Game-show animations:** clues zoom out of the square that was picked, round-title splash
+  and board fill-in at the start of each round, scores flash green/red when they change,
+  Final Jeopardy! answers flip in one by one, confetti for the winner
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
   responses; dramatic one-by-one reveals
 - **Sudden Death:** if everyone finishes at $0 or below – exactly one winner, or no winner
@@ -45,16 +48,30 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 156 automated tests; GitHub Actions CI on PostgreSQL
+- 160 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
-Visual polish and animation pass, mobile refinements, screenshots, then optional public demo.
+Production settings and an optional free public read-only demo.
 
 ## Screenshots
 
-![Dashboard](docs/screenshots/dashboard.png)
+**On the TV**
 
-_Game board, host controls and leaderboard screenshots will be added as those screens are built._
+| Game board | Clue with answer revealed |
+|---|---|
+| ![Game board on the TV](docs/screenshots/tv-board.jpg) | ![Clue on the TV](docs/screenshots/tv-clue.jpg) |
+| **Daily Double** | **Final Jeopardy! reveals** |
+| ![Daily Double splash](docs/screenshots/tv-daily-double.jpg) | ![Final Jeopardy reveals](docs/screenshots/tv-final-reveal.jpg) |
+
+**On the host laptop**
+
+| Host controls | Game setup |
+|---|---|
+| ![Host controls](docs/screenshots/host.jpg) | ![Game setup](docs/screenshots/setup.jpg) |
+| **Game builder** | **All-time leaderboard** |
+| ![Game builder](docs/screenshots/builder.jpg) | ![Leaderboard](docs/screenshots/leaderboard.jpg) |
+| **Player stats** | **Winner screen** |
+| ![Player stats](docs/screenshots/player-stats.jpg) | ![Winner screen](docs/screenshots/tv-winner.jpg) |
 
 ## Tech stack
 
@@ -157,6 +174,18 @@ Stop the server with `Ctrl+C`. Your data stays in PostgreSQL between runs and re
 2. Start a game, then click **📺 Open TV display** on the host screen.
 3. Drag that window onto the TV and click **⛶ Full screen** in its corner.
 4. Run the game from the host screen on the laptop. The TV updates by itself.
+
+### TV on another device (smart TV browser, tablet, second computer)
+
+The display can also run on any device on the same Wi-Fi:
+
+1. In `.env`, set `DJANGO_ALLOWED_HOSTS=*` (fine on a home network; the host login still protects everything).
+2. Start the server so other devices can reach it: `python manage.py runserver 0.0.0.0:8000`
+   (allow it if Windows Firewall asks, on **Private** networks only).
+3. On the host screen, click **other device?** next to **📺 Open TV display** for the address to type
+   into the other device's browser, then sign in there.
+
+The display checks for changes every second, so it stays in sync without anything extra.
 
 ### Backups
 

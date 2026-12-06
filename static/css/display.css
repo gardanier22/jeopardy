@@ -41,7 +41,6 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
 .tv-reveal-wager { font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 3rem); }
 .tv-reveal.is-right .tv-reveal-wager { color: var(--success); }
 .tv-reveal.is-wrong .tv-reveal-wager { color: var(--danger); }
-.tv-reveal.is-revealed { animation: flipIn .6s ease both; }
 
 /* Winner + messages */
 .tv-winner, .tv-message { display: grid; place-content: center; justify-items: center; text-align: center; height: 100%; gap: 2vh;
@@ -62,17 +61,51 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
 .tv-podium-name { display: flex; align-items: center; gap: .5vw; font-weight: 800; color: var(--gold-soft); font-size: clamp(.8rem, 1.5vw, 1.8rem); }
 .tv-podium-name .avatar-sm { width: 3.2vh; height: 3.2vh; font-size: 1.4vh; }
 
-/* Entrance animations (only when the screen changes) */
-.enter .tv-clue, .enter.tv-screen > .tv-clue { animation: zoomIn .45s cubic-bezier(.2,.8,.2,1) both; }
-.enter .tv-dd span:first-child { animation: ddIn .7s cubic-bezier(.2,1.4,.4,1) both; }
-.enter .tv-dd span:last-child { animation: ddIn .7s .15s cubic-bezier(.2,1.4,.4,1) both; }
-.enter .tv-board { animation: fadeIn .4s ease both; }
-.enter .tv-final, .enter .tv-winner { animation: zoomIn .6s ease both; }
-.enter .tv-champ { animation: ddIn .9s .2s cubic-bezier(.2,1.4,.4,1) both; }
+/* --- Animations (triggered by game.js only when that part changes) ------ */
+.tv-screen { overflow: hidden; }
+.tv-screen.enter > .tv-clue { animation: zoomFromCell .5s cubic-bezier(.2,.8,.2,1) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.tv-screen.enter > .tv-sudden, .tv-screen.enter > .tv-final { animation: zoomIn .55s cubic-bezier(.2,.8,.2,1) both; }
+.tv-screen.enter > .tv-dd span:first-child { animation: ddIn .7s cubic-bezier(.2,1.4,.4,1) both; }
+.tv-screen.enter > .tv-dd span:last-child { animation: ddIn .7s .15s cubic-bezier(.2,1.4,.4,1) both; }
+.tv-screen.enter > .tv-board { animation: fadeIn .35s ease both; }
+.tv-response.enter { animation: riseIn .45s cubic-bezier(.2,1.2,.4,1) both; }
+
+/* New round: cells pop in on a diagonal sweep, then the round title flashes over the board. */
+.tv-board.enter .tv-cat, .tv-board.enter .tv-cell { animation: cellIn .45s calc(var(--i) * 70ms + 150ms) cubic-bezier(.2,1.2,.4,1) both; }
+.tv-round-splash { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(44,58,196,.92), rgba(4,10,58,.96)); }
+.tv-round-splash span { display: block; font-family: var(--font-display); color: var(--gold); text-transform: uppercase; font-size: clamp(3rem, 12vw, 14rem); line-height: .95; text-shadow: .5vw .5vw 0 #000; }
+.tv-round-splash span:empty { display: none; }
+.tv-round-splash.enter { animation: splash 2.6s ease both; }
+.tv-round-splash.enter span { animation: ddIn .8s cubic-bezier(.2,1.4,.4,1) both; }
+
+/* Score changes flash green (up) or red (down). */
+.tv-podium-score.enter.up { animation: scoreUp 1.1s ease; }
+.tv-podium-score.enter.down { animation: scoreDown 1.1s ease; }
+
+.tv-reveal.enter.is-revealed { animation: flipIn .6s ease both; }
+.tv-winner.enter { animation: zoomIn .6s ease both; }
+.tv-winner.enter .tv-champ { animation: ddIn .9s .25s cubic-bezier(.2,1.4,.4,1) both; }
+.tv-kicker-big { font-size: clamp(1.4rem, 3.5vw, 4rem) !important; color: var(--gold) !important; }
+.tv-pulse { animation: pulseText 1.8s ease-in-out infinite; }
+
+/* Confetti */
+.tv-winner { position: relative; overflow: hidden; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -4vh; width: .9vw; height: 1.6vh; border-radius: 2px; animation-name: fall; animation-timing-function: linear; animation-fill-mode: both; }
+
+@keyframes zoomFromCell { from { transform: scale(.08); opacity: .4; } to { transform: scale(1); opacity: 1; } }
 @keyframes zoomIn { from { transform: scale(.25); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes ddIn { from { transform: scale(.2) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { transform: translateY(2vh) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cellIn { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes flipIn { from { transform: rotateX(90deg); opacity: 0; } to { transform: rotateX(0); opacity: 1; } }
+@keyframes splash { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes scoreUp { 0% { color: var(--success); transform: scale(1.25); text-shadow: 0 0 2vw rgba(91,227,155,.8); } 100% { transform: scale(1); } }
+@keyframes scoreDown { 0% { color: var(--danger); transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes pulseText { 50% { opacity: .45; } }
+@keyframes fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(110vh) rotate(720deg); opacity: .9; } }
 
 @media (max-aspect-ratio: 4/3) {
   .tv-cell { font-size: clamp(1.2rem, 6vw, 4rem); }

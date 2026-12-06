@@ -29,13 +29,49 @@ function countdown(started, seconds, serverNow) {
   };
 }
 
-// Replay entrance animations only when the screen actually changes
-// (not on every score update).
-function animateOnChange(root) {
-  const el = root.querySelector("[data-screen]") || root;
-  const key = el.dataset.screen;
-  if (key && key !== window.__lastScreen) {
-    el.classList.add("enter");
-    window.__lastScreen = key;
+/*
+ * Change-driven animations for the TV.
+ *
+ * The display re-renders whenever anything changes (even a score), so animations
+ * must only play when *their* part changed. Elements opt in with:
+ *   data-anim="name" data-anim-value="..."   -> gets .enter when the value changes
+ *   data-anim-num                            -> numeric; also gets .up / .down, and
+ *                                               doesn't animate on first page load
+ */
+const __anim = {};
+
+function animateChanges(root) {
+  (root || document).querySelectorAll("[data-anim]").forEach((el) => {
+    const name = el.dataset.anim;
+    const value = el.dataset.animValue ?? "";
+    const prev = __anim[name];
+    const numeric = el.hasAttribute("data-anim-num");
+    if (prev === undefined) {
+      if (!numeric) el.classList.add("enter");
+    } else if (prev !== value) {
+      el.classList.add("enter");
+      if (numeric) el.classList.add(Number(value) > Number(prev) ? "up" : "down");
+    }
+    __anim[name] = value;
+  });
+  const winner = (root || document).querySelector(".tv-winner.enter");
+  if (winner) confetti(winner);
+}
+
+// Lightweight CSS confetti (no library). Respects reduced-motion settings.
+function confetti(container) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#f5c518", "#ffffff", "#5be39b", "#7fb2ff", "#ff6b6b", "#c792ea"];
+  const layer = document.createElement("div");
+  layer.className = "confetti";
+  for (let i = 0; i < 120; i++) {
+    const piece = document.createElement("i");
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = `${Math.random() * 1.5}s`;
+    piece.style.animationDuration = `${2.8 + Math.random() * 2.5}s`;
+    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+    layer.appendChild(piece);
   }
+  container.appendChild(layer);
 }

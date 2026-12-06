@@ -276,6 +276,19 @@ winner, the player who answered correctly (rank 1); others ranked by score. `no_
   `session.revision` changed; the server answers `204 No Content` when nothing changed, so it's cheap.
   No WebSockets, Redis or paid services.
 * Both screens render from `presenters.context()`, so they always agree.
+
+### TV animations
+The display re-renders whenever *anything* changes (even one score), so animations can't simply
+run on every render. Elements opt in with `data-anim="name" data-anim-value="…"`; `game.js` keeps
+the last value per name and adds `.enter` only when that value changes (`data-anim-num` also adds
+`.up`/`.down` for score flashes). This gives: clue zoom from its board square (transform-origin
+computed in the presenter), one-time round splash and board fill-in, answer reveal, per-player
+Final Jeopardy flips, score flashes and confetti – all CSS, no animation library, and all disabled
+under the OS "reduce motion" setting.
+
+### Host safety
+While a host action is in flight the panel ignores further clicks (`hx-indicator` + `hx-sync drop`),
+so a double-tap can't score twice. Each scoring action shows a short toast (e.g. "+$400 Sam").
 * Upgrade path: swap polling for Server-Sent Events or WebSockets later without changing the
   data model, because every change already increments `revision`.
 
@@ -326,5 +339,5 @@ winner, the player who answered correctly (rank 1); others ranked by score. `no_
 | 3a | Players UI, game builder + library + versions + category reuse, settings/sounds | ✅ Done |
 | 3b | Game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | ✅ Done |
 | 4 | Leaderboard, stats, head-to-head, history pages, post-game corrections, backup command | ✅ Done |
-| 5 | Visual polish, animations, sync from other devices, mobile, full playtest | Next |
-| 6 | Docs, screenshots, production settings, optional public demo | |
+| 5 | Visual polish, animations, sync from other devices, mobile, full playtest | ✅ Done |
+| 6 | Production settings, optional free public demo, final docs | Next |

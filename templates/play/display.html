@@ -21,10 +21,10 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      animateOnChange(document);
+      animateChanges(document);
       const channel = gameChannel({{ session.pk }});
       if (channel) channel.onmessage = () => htmx.trigger(document.body, "refresh");
-      document.body.addEventListener("htmx:afterSwap", (e) => animateOnChange(e.detail.elt.parentElement || document));
+      document.body.addEventListener("htmx:afterSettle", () => animateChanges(document));
     });
   </script>
 </body>

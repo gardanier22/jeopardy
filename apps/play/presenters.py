@@ -3,6 +3,8 @@ Turns a session into plain data for templates. Both the host view and the TV
 display use this, so they always agree about what's on screen.
 """
 
+import zlib
+
 from django.utils import timezone
 
 from . import engine
@@ -52,11 +54,16 @@ def open_clue(session: GameSession, seats: list) -> dict | None:
     state = session.live_state.get("clue")
     if not state:
         return None
-    _, cat, clue = engine.find_clue(session, state["key"])
+    rnd, cat, clue = engine.find_clue(session, state["key"])
     by_id = {s.pk: s for s in seats}
     dd_seat = by_id.get(state.get("dd_seat"))
+    # Where the clue sits on the board, so the TV can zoom it out of that square.
+    cols = len(rnd["categories"])
+    rows = max(len(c["clues"]) for c in rnd["categories"]) + 1  # + category row
     return {
         **state,
+        "origin_x": round((cat["position"] + 0.5) / cols * 100, 1),
+        "origin_y": round((clue["position"] + 1.5) / rows * 100, 1),
         "category": cat["title"],
         "value": clue["value"],
         "clue": clue["clue"],
@@ -142,11 +149,12 @@ def _screen_key(session: GameSession) -> str:
         return "paused"
     if "clue" in state:
         c = state["clue"]
-        return f"clue:{c['key']}:{c['phase']}:{int(bool(c.get('show_response')))}"
+        return f"clue:{c['key']}:{c['phase']}"
     if "final" in state:
         f = state["final"]
         return f"final:{f['phase']}:{len(f.get('revealed', []))}"
     if "sudden" in state:
         sd = state["sudden"]
-        return f"sudden:{sd.get('index')}:{bool(sd.get('custom'))}:{int(bool(sd.get('show_response')))}"
+        custom = (sd.get("custom") or {}).get("clue", "")
+        return f"sudden:{sd.get('index')}:{zlib.crc32(custom.encode())}"
     return f"board:{session.stage}"

@@ -1,5 +1,6 @@
 {% load jeopardy %}{% url 'play:action' session.pk as act %}
-<div id="host-panel" class="host" hx-target="#host-panel" hx-swap="outerHTML">
+<div id="host-panel" class="host" hx-target="#host-panel" hx-swap="outerHTML"
+     hx-indicator="#host-panel" hx-sync="#host-panel:drop">
 
   <header class="host-head">
     <div>
@@ -8,7 +9,22 @@
         · {% if session.rules.allow_negative_scores %}negative scores on{% else %}$0 minimum{% endif %}{% if session.rules.timer_seconds %} · {{ session.rules.timer_seconds }}s timer{% endif %}</p>
     </div>
     <div class="row">
-      <button type="button" class="btn btn-sm btn-gold" onclick="openDisplay()">📺 Open TV display</button>
+      <div class="tv-open" x-data="{ more: false }">
+        <button type="button" class="btn btn-sm btn-gold" onclick="openDisplay()">📺 Open TV display</button>
+        <button type="button" class="link-small" @click="more = !more">other device?</button>
+        <div class="tv-open-more" x-show="more" x-cloak @click.outside="more = false">
+          <p><strong>Show the board on a smart TV, tablet or another computer</strong></p>
+          {% if display_lan_url %}
+            <p>Open this address in that device's browser and sign in:</p>
+            <code class="copy">{{ display_lan_url }}</code>
+            <p class="muted small">Only works if the server was started with <code>python manage.py runserver 0.0.0.0:8000</code>
+              and your <code>.env</code> allows it (see README → “TV on another device”). Same Wi-Fi only.</p>
+          {% else %}
+            <p>Open this address in that device's browser and sign in:</p>
+            <code class="copy">{{ display_url }}</code>
+          {% endif %}
+        </div>
+      </div>
       {% if session.status == "paused" %}
         <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "resume"}'>▶ Resume</button>
       {% else %}
@@ -22,6 +38,11 @@
   </header>
 
   {% if error %}<div class="host-error" role="alert">{{ error }}</div>{% endif %}
+  {% if toasts %}
+    <div class="toasts" aria-live="polite">
+      {% for e in toasts %}<span class="toast {% if e.delta < 0 %}is-down{% else %}is-up{% endif %}">{% if e.delta >= 0 %}+{% endif %}{{ e.delta|money }} {{ e.seat.player }}{% if e.kind == "correction" %} (undo){% endif %}</span>{% endfor %}
+    </div>
+  {% endif %}
 
   <div class="host-main">
     <section class="host-stage{% if session.status == 'paused' %} is-paused{% endif %}">

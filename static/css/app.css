@@ -214,7 +214,7 @@ a.chip:hover { border-color: var(--gold); color: var(--gold); }
 .quick-add .form-errors { flex-basis: 100%; }
 .color-field { display: grid; gap: 0.3rem; }
 
-.player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+.player-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
 .player-card { --ring: var(--gold); text-align: center; padding: 1.4rem 1rem 1rem; border-radius: var(--radius); background: linear-gradient(180deg, rgba(26,38,160,.55), rgba(10,20,120,.55)); border: 1px solid rgba(255,255,255,.08); border-top: 4px solid var(--ring); box-shadow: var(--shadow); }
 .player-name { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--white); text-transform: none; letter-spacing: .01em; margin: 0.7rem 0 0.1rem; }
 .player-card .muted { margin: 0 0 0.8rem; }
@@ -414,7 +414,7 @@ a.chip:hover { border-color: var(--gold); color: var(--gold); }
 .hs-score { font-family: var(--font-display); font-size: 1.35rem; color: var(--white); }
 .hs-adjust { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem; }
 .custom-adjust { flex-basis: 100%; margin-top: .2rem; }
-.undo-btn { width: 100%; justify-content: center; margin-bottom: .8rem; }
+.undo-btn { display: block; width: 100%; text-align: center; margin-bottom: .8rem; line-height: 1.35; }
 .event-log { list-style: none; margin: 0; padding: 0; font-size: .85rem; display: grid; gap: .2rem; }
 .event-log li.is-correction { font-style: italic; opacity: .75; }
 .event-log span:first-child { display: inline-block; min-width: 3.5rem; font-weight: 800; }
@@ -490,3 +490,23 @@ a.lb-player:hover { color: var(--gold); }
 }
 .h2h tbody th { text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--text); border-bottom: 1px solid rgba(255,255,255,.06); }
 .filter-bar { margin-bottom: 1rem; }
+
+/* =========================================================================
+   Phase 5 – polish
+   ========================================================================= */
+/* While a host action is in flight, ignore further clicks (prevents double scoring). */
+.host.htmx-request { cursor: progress; }
+.host.htmx-request .host-main, .host.htmx-request .host-head { pointer-events: none; }
+.host.htmx-request .host-stage { opacity: .85; transition: opacity .15s .1s; }
+
+.toasts { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; gap: .5rem; pointer-events: none; }
+.toast { padding: .5rem 1rem; border-radius: 999px; font-weight: 800; box-shadow: var(--shadow); animation: toast 2.2s ease both; }
+.toast.is-up { background: var(--success); color: #053019; }
+.toast.is-down { background: var(--danger); color: #3a0606; }
+@keyframes toast { 0% { opacity: 0; transform: translateY(-8px); } 10%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+.tv-open { position: relative; display: flex; align-items: center; gap: .5rem; }
+.tv-open-more { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 20; width: min(420px, 90vw); padding: 1rem; border-radius: var(--radius); background: var(--navy-900); border: 1px solid rgba(245,197,24,.4); box-shadow: var(--shadow); font-size: .9rem; }
+.tv-open-more p { margin: 0 0 .5rem; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .85em; background: rgba(0,0,0,.3); padding: .1rem .35rem; border-radius: 4px; }
+code.copy { display: block; padding: .5rem .7rem; margin-bottom: .5rem; color: var(--gold-soft); user-select: all; word-break: break-all; }

@@ -11,6 +11,8 @@ from apps.games.rules import MAX_PLAYERS, MIN_PLAYERS, WagerRule
 from apps.players.forms import QuickPlayerForm
 from apps.players.models import Player
 
+from apps.core.network import lan_ip
+
 from . import engine, presenters
 from .models import GameSession, ScoreEvent
 from .services import create_session, start_session
@@ -130,11 +132,19 @@ def host(request, pk):
     if session.status == GameSession.Status.ABANDONED:
         messages.info(request, "That game was abandoned.")
         return redirect("play:setup")
-    return render(request, "play/host.html", _host_context(session))
+    return render(request, "play/host.html", _host_context(session, request))
 
 
-def _host_context(session: GameSession) -> dict:
+def _host_context(session: GameSession, request=None) -> dict:
     ctx = presenters.context(session)
+    if request is not None:
+        path = reverse("play:display", args=[session.pk])
+        host = request.get_host()
+        ctx["display_url"] = request.build_absolute_uri(path)
+        ip = lan_ip()
+        if ip and host.split(":")[0] in ("localhost", "127.0.0.1"):
+            port = host.split(":")[1] if ":" in host else "80"
+            ctx["display_lan_url"] = f"http://{ip}:{port}{path}"
     ctx["recent_events"] = (
         session.score_events.select_related("seat__player").order_by("-created_at", "-id")[:8]
     )
@@ -185,6 +195,7 @@ def action(request, pk):
     name = request.POST.get("action", "")
     handler = ACTIONS.get(name)
     error = None
+    last_event_id = session.score_events.order_by("-id").values_list("id", flat=True).first() or 0
     if handler is None:
         error = "Unknown action."
     else:
@@ -201,8 +212,12 @@ def action(request, pk):
             target = "play:results" if session.status == GameSession.Status.COMPLETED else "play:setup"
             response["HX-Redirect"] = reverse(target, args=[pk] if target == "play:results" else [])
             return response
-        ctx = _host_context(session)
+        ctx = _host_context(session, request)
         ctx["error"] = error
+        # Brief confirmation of what just changed, e.g. "+$400 Grandma".
+        ctx["toasts"] = list(
+            session.score_events.filter(id__gt=last_event_id).select_related("seat__player").order_by("id")
+        )
         return render(request, "play/_host_panel.html", ctx)
 
     # Plain form fallback (no JavaScript)

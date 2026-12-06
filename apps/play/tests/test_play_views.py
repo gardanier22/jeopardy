@@ -132,3 +132,33 @@ def test_display_hides_daily_double_location_and_responses(host_client, live):
 
 def test_display_requires_login(client, live):
     assert client.get(reverse("play:display", args=[live.pk])).status_code == 302
+
+
+# --- Phase 5 polish ---------------------------------------------------------
+
+
+def test_scoring_action_returns_toast(host_client, live):
+    url = reverse("play:action", args=[live.pk])
+    host_client.post(url, {"action": "open_clue", "key": "J-1-1"}, HTTP_HX_REQUEST="true")
+    seat = live.seats.order_by("seat").first()
+    html = host_client.post(url, {"action": "judge", "seat": seat.pk, "correct": "1"}, HTTP_HX_REQUEST="true").content.decode()
+    assert 'class="toast is-up"' in html and "+$200" in html
+
+
+def test_clue_zooms_from_its_board_square(live):
+    from apps.play import engine, presenters
+
+    engine.open_clue(live, "J-2-0")  # third column, top row of a 3x3 board
+    live.refresh_from_db()
+    clue = presenters.context(live)["clue"]
+    assert (clue["origin_x"], clue["origin_y"]) == (83.3, 37.5)
+
+
+def test_display_marks_animated_parts(host_client, live):
+    html = host_client.get(reverse("play:display", args=[live.pk])).content.decode()
+    assert 'data-anim="round"' in html and 'data-anim="screen"' in html and "data-anim-num" in html
+
+
+def test_host_shows_display_link(host_client, live):
+    html = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
+    assert f"/play/{live.pk}/display/" in html and "other device?" in html

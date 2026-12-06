@@ -2,10 +2,10 @@
 <div id="tv-stage" class="tv-stage"
      hx-get="{% url 'play:display_fragment' session.pk %}?rev={{ session.revision }}"
      hx-trigger="every 1s, refresh from:body" hx-swap="outerHTML">
-  <div class="tv-screen" data-screen="{{ screen_key }}">
+  <div class="tv-screen" data-anim="screen" data-anim-value="{{ screen_key }}">
 
   {% if session.status == "completed" %}
-    <div class="tv-winner">
+    <div class="tv-winner" data-anim="winner" data-anim-value="{{ session.pk }}">
       {% if session.outcome == "no_winner" %}
         <p class="tv-kicker">Sudden Death</p>
         <h1 class="tv-big">No winner tonight!</h1>
@@ -31,37 +31,41 @@
     {% if clue and clue.phase == "wager" %}
       <div class="tv-dd"><span>DAILY</span><span>DOUBLE!</span></div>
     {% elif clue %}
-      <div class="tv-clue">
+      <div class="tv-clue" style="--ox: {{ clue.origin_x }}%; --oy: {{ clue.origin_y }}%">
         <p class="tv-clue-meta">{{ clue.category }} · {% if clue.dd %}Daily Double · {{ clue.dd_player }} wagers {{ clue.wager|money }}{% else %}{{ clue.value|money }}{% endif %}</p>
         <p class="tv-clue-text">{{ clue.clue }}</p>
-        {% if clue.show_response %}<p class="tv-response">{{ clue.response }}</p>{% endif %}
+        {% if clue.show_response %}<p class="tv-response" data-anim="response" data-anim-value="{{ clue.key }}">{{ clue.response }}</p>{% endif %}
         {% if timer %}{% include "play/_timer.html" %}{% endif %}
       </div>
     {% else %}
-      <div class="tv-board" style="--cols: {{ board.cols }}">
-        {% for title in board.categories %}<div class="tv-cat"><span>{{ title }}</span></div>{% endfor %}
-        {% for row in board.rows %}{% for cell in row %}
-          <div class="tv-cell{% if not cell or cell.played %} is-played{% endif %}">{% if cell and not cell.played %}{{ cell.value|money }}{% endif %}</div>
-        {% endfor %}{% endfor %}
+      <div class="tv-board" style="--cols: {{ board.cols }}" data-anim="board-round" data-anim-value="{{ session.pk }}-{{ stage }}">
+        {% for title in board.categories %}<div class="tv-cat" style="--i: {{ forloop.counter0 }}"><span>{{ title }}</span></div>{% endfor %}
+        {% for row in board.rows %}{% with r=forloop.counter %}{% for cell in row %}
+          <div class="tv-cell{% if not cell or cell.played %} is-played{% endif %}" style="--i: {{ r|add:forloop.counter0 }}">{% if cell and not cell.played %}{{ cell.value|money }}{% endif %}</div>
+        {% endfor %}{% endwith %}{% endfor %}
+      </div>
+      <div class="tv-round-splash" data-anim="round" data-anim-value="{{ session.pk }}-{{ stage }}" aria-hidden="true">
+        <span>{% if stage == "DJ" %}Double{% endif %}</span><span>Jeopardy!</span>
       </div>
     {% endif %}
 
   {% elif final %}
     <div class="tv-final">
       {% if final.phase == "wagers" %}
-        <p class="tv-kicker">Final Jeopardy!</p>
+        <p class="tv-kicker tv-kicker-big">Final Jeopardy!</p>
         <h1 class="tv-category">{{ final.category }}</h1>
         <p class="tv-note">Players are making their wagers…</p>
       {% elif final.phase == "clue" or final.phase == "responses" %}
         <p class="tv-clue-meta">Final Jeopardy! · {{ final.category }}</p>
         <p class="tv-clue-text">{{ final.clue }}</p>
         {% if final.phase == "clue" and timer %}{% include "play/_timer.html" %}{% endif %}
-        {% if final.phase == "responses" %}<p class="tv-note">Players are writing their responses…</p>{% endif %}
+        {% if final.phase == "responses" %}<p class="tv-note tv-pulse">Players are writing their responses…</p>{% endif %}
       {% else %}
         <p class="tv-clue-meta">Final Jeopardy! · {{ final.category }}</p>
         <div class="tv-reveals">
           {% for s in final.eligible_seats %}
-            <div class="tv-reveal{% if s.revealed %} is-revealed {% if s.entry.is_correct %}is-right{% else %}is-wrong{% endif %}{% endif %}" style="--ring: {{ s.player.color }}">
+            <div class="tv-reveal{% if s.revealed %} is-revealed {% if s.entry.is_correct %}is-right{% else %}is-wrong{% endif %}{% endif %}"
+                 style="--ring: {{ s.player.color }}" data-anim="reveal-{{ s.pk }}" data-anim-value="{{ s.revealed|yesno:'1,0' }}">
               <p class="tv-reveal-name">{{ s.player }}</p>
               {% if s.revealed %}
                 <p class="tv-reveal-answer">{{ s.entry.response }}</p>
@@ -72,16 +76,16 @@
             </div>
           {% endfor %}
         </div>
-        {% if final.all_judged %}<p class="tv-response">{{ final.response }}</p>{% endif %}
+        {% if final.all_judged %}<p class="tv-response" data-anim="final-response" data-anim-value="shown">{{ final.response }}</p>{% endif %}
       {% endif %}
     </div>
 
   {% elif sudden %}
     <div class="tv-clue tv-sudden">
-      <p class="tv-kicker">Sudden Death</p>
+      <p class="tv-kicker tv-kicker-big">Sudden Death</p>
       {% if sudden.question %}
         <p class="tv-clue-text">{{ sudden.question.clue }}</p>
-        {% if sudden.show_response %}<p class="tv-response">{{ sudden.question.response }}</p>{% endif %}
+        {% if sudden.show_response %}<p class="tv-response" data-anim="response" data-anim-value="sd-{{ sudden.number }}">{{ sudden.question.response }}</p>{% endif %}
         {% if timer %}{% include "play/_timer.html" %}{% endif %}
       {% else %}
         <p class="tv-note">Get ready…</p>
@@ -97,7 +101,7 @@
   <div class="tv-scores" style="--n: {{ seats|length }}">
     {% for s in seats %}
       <div class="tv-podium{% if s.is_leader %} is-leader{% endif %}{% if s.is_winner %} is-winner{% endif %}" style="--ring: {{ s.player.color }}">
-        <span class="tv-podium-score{% if s.score < 0 %} neg{% endif %}">{{ s.score|money }}</span>
+        <span class="tv-podium-score{% if s.score < 0 %} neg{% endif %}" data-anim="score-{{ s.pk }}" data-anim-value="{{ s.score }}" data-anim-num>{{ s.score|money }}</span>
         <span class="tv-podium-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
       </div>
     {% endfor %}
