@@ -1,9 +1,12 @@
 from django.urls import path
 
-from apps.core.views import coming_soon
+from . import views
 
 app_name = "players"
 
 urlpatterns = [
-    path("", coming_soon, {"section": "Players", "phase": 3}, name="list"),
+    path("", views.player_list, name="list"),
+    path("<int:pk>/", views.player_edit, name="edit"),
+    path("<int:pk>/archive/", views.player_archive, name="archive"),
+    path("<int:pk>/delete/", views.player_delete, name="delete"),
 ]

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Settings · Family Jeopardy!{% endblock %}
+{% block content %}
+<h1 class="section-title">Settings</h1>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Sounds</h2>
+    <p class="muted small">The small speaker button in the top-right corner plays the active sound. Upload your own thinking music or sound effects. No copyrighted show music is included.</p>
+    {% if clips %}
+    <ul class="sound-list">
+      {% for clip in clips %}
+      <li class="{% if clip.is_active %}is-active{% endif %}">
+        <div class="sound-info">
+          <div><strong>{{ clip.name }}</strong>{% if clip.is_active %} <span class="badge badge-ok">Active</span>{% endif %}</div>
+          <audio controls preload="none" src="{{ clip.file.url }}"></audio>
+        </div>
+        <div class="row">
+          <form method="post" action="{% url 'core:sound_activate' clip.pk %}">{% csrf_token %}
+            <button class="btn btn-sm {% if clip.is_active %}btn-ghost{% else %}btn-outline{% endif %}" type="submit">{% if clip.is_active %}Turn off{% else %}Use for button{% endif %}</button>
+          </form>
+          <form method="post" action="{% url 'core:sound_delete' clip.pk %}" x-data
+                @submit="if (!confirm('Delete {{ clip.name|escapejs }}?')) $event.preventDefault()">{% csrf_token %}
+            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="muted">No sounds uploaded yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Upload a sound</h2>
+    <form method="post" enctype="multipart/form-data" class="stack">
+      {% csrf_token %}
+      {% include "core/_form_fields.html" %}
+      <button class="btn btn-gold" type="submit">Upload</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

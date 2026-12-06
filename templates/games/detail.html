@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ template.title }} · Family Jeopardy!{% endblock %}
+{% block content %}
+<p><a href="{% url 'games:library' %}">← Library</a></p>
+
+<div class="page-head">
+  <div>
+    <h1 class="section-title">{{ template.title }}</h1>
+    {% if template.description %}<p class="muted">{{ template.description }}</p>{% endif %}
+    <div class="chips small">{% for t in template.tags.all %}<span class="chip">{{ t.name }}</span>{% endfor %}</div>
+  </div>
+  {% if not DEMO_MODE %}
+  <div class="row">
+    {% if draft %}
+      <a class="btn btn-gold" href="{% url 'games:builder' draft.pk %}">Continue editing draft</a>
+    {% else %}
+      <form method="post" action="{% url 'games:edit' template.pk %}">{% csrf_token %}
+        <button class="btn btn-gold" type="submit" title="Creates a new version; past games keep the old one">Edit (new version)</button>
+      </form>
+    {% endif %}
+    <form method="post" action="{% url 'games:duplicate' template.pk %}">{% csrf_token %}
+      <button class="btn btn-outline" type="submit">Duplicate</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% if template.is_archived %}<p class="panel panel-alert">This game is archived. It's hidden from the library and game setup.</p>{% endif %}
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Versions</h2>
+    <table class="table">
+      <thead><tr><th>Version</th><th>Status</th><th>Played</th><th>Date</th><th></th></tr></thead>
+      <tbody>
+      {% for v in versions %}
+        <tr>
+          <td>v{{ v.number }}{% if v.based_on %} <span class="muted small">from v{{ v.based_on.number }}</span>{% endif %}</td>
+          <td>{% if v.is_locked %}<span class="badge badge-ok">Published</span>{% else %}<span class="badge badge-draft">Draft</span>{% endif %}</td>
+          <td>{{ v.times_played }}×</td>
+          <td>{% if v.published_at %}{{ v.published_at|date:"M j, Y" }}{% else %}{{ v.updated_at|date:"M j, Y" }}{% endif %}</td>
+          <td class="right">
+            {% if v.is_locked %}<a href="{% url 'games:version' v.pk %}">View</a>
+            {% elif not DEMO_MODE %}<a href="{% url 'games:builder' v.pk %}">Edit</a>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="muted small">Published versions are locked. Editing creates a new version, so games you've already played always show the exact questions used.</p>
+  </section>
+
+  {% if not DEMO_MODE %}
+  <section class="panel">
+    <h2>Details</h2>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      {% include "core/_form_fields.html" %}
+      <div class="row">
+        <button class="btn btn-outline" type="submit">Save details</button>
+      </div>
+    </form>
+    <hr class="divider">
+    <form method="post" action="{% url 'games:archive' template.pk %}">{% csrf_token %}
+      <button class="btn btn-ghost" type="submit">{% if template.is_archived %}Restore game{% else %}Archive game{% endif %}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

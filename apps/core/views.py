@@ -1,6 +1,11 @@
 from django.conf import settings
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 from django.views.static import serve
+
+from .forms import SoundClipForm
+from .models import SoundClip
 
 from apps.games.models import GameTemplate, GameVersion
 from apps.play.models import GameSession
@@ -33,3 +38,41 @@ def coming_soon(request, section: str, phase: int):
 def serve_media(request, path):
     """Serve uploaded files. In the private app this sits behind the host login."""
     return serve(request, path, document_root=settings.MEDIA_ROOT)
+
+
+def settings_page(request):
+    form = SoundClipForm()
+    if request.method == "POST":
+        form = SoundClipForm(request.POST, request.FILES)
+        if form.is_valid():
+            clip = form.save()
+            if form.cleaned_data["make_active"]:
+                SoundClip.set_active(clip)
+            messages.success(request, f"Uploaded “{clip.name}”.")
+            return redirect("core:settings")
+    return render(
+        request,
+        "core/settings.html",
+        {"form": form, "clips": SoundClip.objects.all()},
+    )
+
+
+@require_POST
+def sound_activate(request, pk):
+    clip = get_object_or_404(SoundClip, pk=pk)
+    if clip.is_active:
+        SoundClip.set_active(None)
+        messages.success(request, "Speaker button turned off.")
+    else:
+        SoundClip.set_active(clip)
+        messages.success(request, f"The speaker button now plays “{clip.name}”.")
+    return redirect("core:settings")
+
+
+@require_POST
+def sound_delete(request, pk):
+    clip = get_object_or_404(SoundClip, pk=pk)
+    name = clip.name
+    clip.delete()
+    messages.success(request, f"Deleted “{name}”.")
+    return redirect("core:settings")

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Players · Family Jeopardy!{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="section-title">Players</h1>
+  <div class="segmented">
+    <a href="{% url 'players:list' %}" {% if not show_archived %}aria-current="page"{% endif %}>Active</a>
+    <a href="?archived=1" {% if show_archived %}aria-current="page"{% endif %}>Archived ({{ archived_count }})</a>
+  </div>
+</div>
+
+{% if not DEMO_MODE and not show_archived %}
+<form method="post" class="panel quick-add" novalidate>
+  {% csrf_token %}
+  <label class="grow">Add a player
+    {{ form.display_name }}
+  </label>
+  <label class="color-field">Color {{ form.color }}</label>
+  <button class="btn btn-gold" type="submit">＋ Add</button>
+  {% if form.errors %}<div class="form-errors">{% for e in form.display_name.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>{% endif %}
+</form>
+{% endif %}
+
+{% if players %}
+<div class="player-grid">
+  {% for p in players %}
+  <article class="player-card" style="--ring: {{ p.color }}">
+    {% include "players/_avatar.html" with player=p size="lg" %}
+    <h2 class="player-name">{{ p.display_name }}</h2>
+    <p class="muted small">{{ p.games_played }} game{{ p.games_played|pluralize }} played</p>
+    {% if not DEMO_MODE %}
+    <div class="card-actions">
+      <a class="btn btn-sm btn-outline" href="{% url 'players:edit' p.pk %}">Edit</a>
+      <form method="post" action="{% url 'players:archive' p.pk %}">{% csrf_token %}
+        <button class="btn btn-sm btn-ghost" type="submit">{% if p.is_archived %}Restore{% else %}Archive{% endif %}</button>
+      </form>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+  <p class="panel muted center">{% if show_archived %}No archived players.{% else %}No players yet. Add your first one above.{% endif %}</p>
+{% endif %}
+{% endblock %}

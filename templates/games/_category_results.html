@@ -1,0 +1,16 @@
+{% if results %}
+<ul class="result-list">
+  {% for c in results %}
+  <li>
+    <div>
+      <strong>{{ c.title }}</strong>
+      <span class="muted small">{{ c.round.version.template.title }} · v{{ c.round.version.number }} · {{ c.round.get_kind_display }} · {{ c.clues.all|length }} clue{{ c.clues.all|length|pluralize }}</span>
+      {% with first=c.clues.all.0 %}{% if first %}<p class="muted small clamp">“{{ first.clue_text|truncatechars:90 }}”</p>{% endif %}{% endwith %}
+    </div>
+    <button type="button" class="btn btn-sm btn-gold" @click="useCategory({{ c.pk }})">Use</button>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No published categories match. Categories become reusable once their game is published.</p>
+{% endif %}

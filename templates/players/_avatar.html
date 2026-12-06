@@ -1,0 +1,6 @@
+{# Player avatar: uploaded photo, or colored initials. Usage: {% include "players/_avatar.html" with player=p size="lg" %} #}
+{% if player.avatar %}
+  <img class="avatar avatar-{{ size|default:'md' }}" src="{{ player.avatar.url }}" alt="{{ player.display_name }}" style="--ring: {{ player.color }}">
+{% else %}
+  <span class="avatar avatar-{{ size|default:'md' }} avatar-initials" style="--ring: {{ player.color }}" aria-hidden="true">{{ player.initials }}</span>
+{% endif %}

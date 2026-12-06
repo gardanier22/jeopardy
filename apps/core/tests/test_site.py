@@ -17,7 +17,7 @@ pytestmark = pytest.mark.django_db
 
 
 @pytest.mark.parametrize(
-    "name", ["core:dashboard", "players:list", "games:library", "play:setup", "core:leaderboard"]
+    "name", ["core:dashboard", "players:list", "games:library", "games:create", "play:setup", "core:leaderboard", "core:settings"]
 )
 def test_pages_require_login(client, name):
     response = client.get(reverse(name))
@@ -120,3 +120,46 @@ def test_seed_demo_refuses_real_family_database():
         call_command("seed_demo")
     call_command("seed_demo", "--force")
     assert Player.objects.count() == 7
+
+
+# --- Settings: sound clips --------------------------------------------------
+
+
+@pytest.fixture
+def host_client(client, host, settings, tmp_path):
+    settings.MEDIA_ROOT = tmp_path
+    client.force_login(host)
+    return client
+
+
+def _upload(client, name, make_active=True, filename="a.mp3"):
+    data = {"name": name, "file": SimpleUploadedFile(filename, b"ID3data")}
+    if make_active:
+        data["make_active"] = "on"
+    return client.post(reverse("core:settings"), data)
+
+
+def test_upload_sound_and_make_active(host_client):
+    assert _upload(host_client, "Think").status_code == 302
+    assert SoundClip.objects.get().is_active
+
+
+def test_new_active_sound_replaces_old(host_client):
+    _upload(host_client, "One")
+    _upload(host_client, "Two")
+    assert list(SoundClip.objects.filter(is_active=True).values_list("name", flat=True)) == ["Two"]
+
+
+def test_upload_rejects_non_audio(host_client):
+    response = _upload(host_client, "Nope", filename="virus.exe")
+    assert response.status_code == 200 and not SoundClip.objects.exists()
+
+
+def test_toggle_and_delete_sound(host_client):
+    _upload(host_client, "Think")
+    clip = SoundClip.objects.get()
+    host_client.post(reverse("core:sound_activate", args=[clip.pk]))  # turn off
+    clip.refresh_from_db()
+    assert not clip.is_active
+    host_client.post(reverse("core:sound_delete", args=[clip.pk]))
+    assert not SoundClip.objects.exists()

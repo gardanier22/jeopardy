@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ template.title }} v{{ version.number }} · Family Jeopardy!{% endblock %}
+{% block content %}
+<p><a href="{% url 'games:detail' template.pk %}">← {{ template.title }}</a></p>
+<div class="page-head">
+  <h1 class="section-title">{{ template.title }}
+    <span class="badge {% if version.is_locked %}badge-ok{% else %}badge-draft{% endif %}">v{{ version.number }} · {{ version.get_status_display }}</span>
+  </h1>
+</div>
+<p class="muted small">
+  Rules: {% if version.allow_negative_scores %}negative scores allowed{% else %}minimum $0{% endif %}
+  · Daily Double max: {{ version.get_daily_double_wager_rule_display|lower }}
+  · Timer: {% if version.timer_seconds %}{{ version.timer_seconds }}s{% else %}off{% endif %}
+  · Skipping {% if version.allow_skip %}allowed{% else %}off{% endif %}
+</p>
+
+<div x-data="{ show: false }">
+  <label class="field-check"><input type="checkbox" x-model="show"> Show correct responses</label>
+
+  {% for r in rounds %}
+  <section class="preview-round">
+    <h2>{{ r.get_kind_display }}{% if r.is_board %} <span class="muted small">· {{ r.daily_double_count }} Daily Double{{ r.daily_double_count|pluralize }}</span>{% endif %}</h2>
+    {% if r.is_board %}
+    <div class="preview-board" style="--cols: {{ r.categories.all|length }}; --rows: {{ r.values|length|add:1 }}">
+      {% for cat in r.categories.all %}
+      <div class="preview-col">
+        <div class="preview-cat">{{ cat.title|default:"—" }}</div>
+        {% for clue in cat.clues.all %}
+        <div class="preview-cell{% if clue.is_daily_double %} is-dd{% endif %}">
+          <span class="preview-value">${{ clue.value }}</span>{% if clue.is_daily_double %} <span class="badge badge-dd">DD</span>{% endif %}
+          <p>{{ clue.clue_text|default:"—" }}</p>
+          <p class="response" x-show="show" x-cloak>{{ clue.response_text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% for cat in r.categories.all %}{% for clue in cat.clues.all %}
+      <div class="panel narrow">
+        {% if r.kind == "FJ" %}<p class="preview-cat inline">{{ cat.title }}</p>{% else %}<h3>#{{ forloop.counter }}</h3>{% endif %}
+        <p>{{ clue.clue_text|default:"—" }}</p>
+        <p class="response" x-show="show" x-cloak>{{ clue.response_text }}</p>
+      </div>
+      {% endfor %}{% endfor %}
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

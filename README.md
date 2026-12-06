@@ -4,7 +4,8 @@ A self-hosted Jeopardy!-style game show for family game nights. Build your own g
 a library of them, run live games from a laptop with the board on the TV, and keep a
 permanent all-time leaderboard.
 
-> **Status:** Phase 2 of 6 complete – foundation (data model, rules, login, demo data, tests).
+> **Status:** Phase 3 in progress – players, game builder, library and sound settings are done;
+> live gameplay is next.
 > See the [roadmap](docs/ARCHITECTURE.md#12-development-roadmap).
 
 ![CI](https://github.com/OWNER/family-jeopardy/actions/workflows/ci.yml/badge.svg)
@@ -12,6 +13,12 @@ permanent all-time leaderboard.
 ## Features
 
 **Available now**
+- **Players:** add family members in one line, optional photo and color, archive without losing history
+- **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
+  optional Sudden Death questions, live checklist of what's left before publishing
+- **Game library:** search, tags, duplicate, archive, version history, read-only board preview
+- **Reuse content:** copy any category from a published game into a new one
+- **Settings:** upload, preview, switch and delete sound clips for the speaker button
 - Complete data model for games, versions, rounds, categories, clues, players, sessions and scores
 - Game versioning: published games are locked; edits create a new version so history never changes
 - Customizable board shapes (1–8 categories × 1–8 clues), point values, and Daily Double counts
@@ -21,11 +28,11 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 54 automated tests; GitHub Actions CI on PostgreSQL
+- 94 automated tests; GitHub Actions CI on PostgreSQL
 
-**Coming next (Phase 3+)**
-Game builder, live host and TV display views, Daily Doubles, Final Jeopardy, Sudden Death,
-leaderboard and statistics, history, animations.
+**Coming next**
+Game setup and launch, live host and TV display views, scoring, Daily Doubles, Final Jeopardy!,
+Sudden Death, then leaderboard, statistics, history and animations.
 
 ## Screenshots
 

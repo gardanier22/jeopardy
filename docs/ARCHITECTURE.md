@@ -91,7 +91,8 @@ family-jeopardy/
 │  ├─ players/        Player profiles
 │  ├─ games/          game library: templates, versions, rounds, categories, clues
 │  │   ├─ rules.py      board defaults + PlayRules (one definition of play rules)
-│  │   ├─ services.py   create / copy / validate / publish / snapshot
+│  │   ├─ services.py   create / copy / validate / publish / snapshot / reuse / tags
+│  │   ├─ builder.py    saves the whole builder page in one transaction
 │  │   └─ importers.py  load a game from JSON
 │  └─ play/           live + historical sessions, score ledger
 │      └─ services.py   session lifecycle (scoring engine arrives in Phase 3)
@@ -132,7 +133,11 @@ erDiagram
 * **Round** – `J` Jeopardy, `DJ` Double Jeopardy, `FJ` Final, `SD` Sudden Death (optional).
   Holds the **board structure**: number of categories, point values per row, number of Daily Doubles.
 * **Category / Clue** – a clue's value defaults to its row value but can be customized.
-* **Reusing content** copies a category into the new draft. Old and new games never share rows.
+* **Reusing content** copies a category's title, clues and responses into a draft column (the column
+  keeps its own point values and Daily Double markers). Old and new games never share rows.
+* **Board shape after creation:** categories can be added or removed in a draft; the number of rows
+  is fixed when the game is created (duplicate the game to change it).
+* **Sudden Death slots are optional:** blank slots are ignored; a half-filled one blocks publishing.
 
 **Locking is enforced in the model layer:** saving or deleting anything inside a published
 version raises `LockedContentError`; played versions are also `PROTECT`ed in the database.
@@ -198,15 +203,15 @@ Triggered when **every player finishes Double Jeopardy at $0 or below**.
 1. Normal Final Jeopardy is skipped.
 2. The host reveals a Sudden Death question (from the game's optional `SD` round; if the game
    has none, or they're used up, the host types one in on the spot).
-3. The first player the host marks correct **wins**. Sudden Death awards no points.
-4. If nobody is correct, the host chooses **another question** or **declare a tie**
-   (every player shares the win, consistent with the tie rule).
-5. Outcome is recorded as `sudden_death` or `declared_tie`.
+3. The first player the host marks correct is the **one and only winner**. Sudden Death awards no points.
+4. If everyone misses, the host chooses **another question** or **end with no winner**
+   (every player is credited with a game played and a loss).
+5. Outcome is recorded as `sudden_death` or `no_winner`.
 
 ### Ending a game
 | Action | Status | Counts in stats? |
 |---|---|---|
-| Finish normally | `completed`, outcome `final` / `sudden_death` / `declared_tie` | Yes |
+| Finish normally | `completed`, outcome `final` / `sudden_death` / `no_winner` | Yes |
 | End & save early | `completed`, outcome `ended_early` | Yes |
 | Pause | `paused` – resumes exactly where it stopped | Not until completed |
 | Abandon | `abandoned` | No |
@@ -230,10 +235,10 @@ All computed from completed sessions (`SessionPlayer` results); nothing entered 
 | Highest game score | Max final score |
 | Longest winning streak | Longest run of consecutive wins **in games the player played**; ties count as wins; games they missed don't break it |
 | Head-to-head | For each pair, games both played: who finished higher by **rank**, else tie |
-| Main leaderboard | Ranked by wins (other stats on separate views) |
+| Main leaderboard | Ranked by wins; shows games played and win % beside it so small samples are obvious |
 
-**Winner rules:** normal games – highest final score(s). Sudden Death – the player who answered
-correctly (rank 1); others ranked by score. Head-to-head uses rank so a Sudden Death win counts.
+**Winner rules:** normal games – highest final score(s), ties share the win. Sudden Death – exactly one
+winner, the player who answered correctly (rank 1); others ranked by score. `no_winner` – nobody wins. Head-to-head uses rank so a Sudden Death win counts.
 
 ---
 
@@ -291,8 +296,9 @@ correctly (rank 1); others ranked by score. Head-to-head uses rank so a Sudden D
 | Phase | Scope | Status |
 |---|---|---|
 | 1 | Planning and decisions | ✅ Done |
-| 2 | Project setup: settings, models, constraints, migrations, admin, login, demo mode, dashboard shell, sound button, demo data, tests, CI | ✅ Done – verify locally |
-| 3 | Players UI, game builder + library, settings/sounds, game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | Next |
+| 2 | Project setup: settings, models, constraints, migrations, admin, login, demo mode, dashboard shell, sound button, demo data, tests, CI | ✅ Done |
+| 3a | Players UI, game builder + library + versions + category reuse, settings/sounds | ✅ Done |
+| 3b | Game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | Next |
 | 4 | Results, leaderboard, stats, head-to-head, history pages, corrections, backup script | |
 | 5 | Visual polish, animations, TV mode, sync from other devices, mobile, full playtest | |
 | 6 | Docs, screenshots, production settings, optional public demo | |

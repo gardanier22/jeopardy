@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ player.display_name }} · Family Jeopardy!{% endblock %}
+{% block content %}
+<p><a href="{% url 'players:list' %}">← Players</a></p>
+<section class="panel narrow">
+  <div class="edit-head">
+    {% include "players/_avatar.html" with player=player size="lg" %}
+    <div>
+      <h1 class="section-title">{{ player.display_name }}</h1>
+      <p class="muted">{{ player.games_played }} completed game{{ player.games_played|pluralize }}{% if player.is_archived %} · Archived{% endif %}</p>
+    </div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" class="stack">
+    {% csrf_token %}
+    {% include "core/_form_fields.html" %}
+    <div class="row">
+      <button class="btn btn-gold" type="submit">Save</button>
+      <a class="btn btn-ghost" href="{% url 'players:list' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<section class="panel narrow danger-zone">
+  <h2>Remove player</h2>
+  <div class="row">
+    <form method="post" action="{% url 'players:archive' player.pk %}">{% csrf_token %}
+      <button class="btn btn-outline" type="submit">{% if player.is_archived %}Restore player{% else %}Archive player{% endif %}</button>
+    </form>
+    <form method="post" action="{% url 'players:delete' player.pk %}" x-data
+          @submit="if (!confirm('Delete {{ player.display_name|escapejs }} permanently?')) $event.preventDefault()">{% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+  </div>
+  <p class="muted small">Archiving hides a player from game setup but keeps their history and stats. Players with game history can't be deleted.</p>
+</section>
+{% endblock %}

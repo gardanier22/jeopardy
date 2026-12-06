@@ -36,7 +36,7 @@ class GameSession(models.Model):
     class Outcome(models.TextChoices):
         FINAL_JEOPARDY = "final", "Decided by Final Jeopardy"
         SUDDEN_DEATH = "sudden_death", "Decided by Sudden Death"
-        DECLARED_TIE = "declared_tie", "Declared a tie after Sudden Death"
+        NO_WINNER = "no_winner", "No winner (everyone missed Sudden Death)"
         ENDED_EARLY = "ended_early", "Ended early by host"
 
     # Only completed sessions count toward statistics.

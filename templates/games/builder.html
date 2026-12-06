@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ template.title }} · Family Jeopardy!{% endblock %}
+{% block body_class %}wide{% endblock %}
+{% block content %}
+<script>
+  function builder() {
+    return {
+      tab: "{{ tab|escapejs }}",
+      dirty: false,
+      reuse: { open: false, target: null, label: "" },
+      init() {
+        window.addEventListener("beforeunload", (e) => {
+          if (this.dirty) { e.preventDefault(); e.returnValue = ""; }
+        });
+      },
+      openReuse(id, label) { this.reuse = { open: true, target: id, label }; },
+      useCategory(sourceId) {
+        this.$refs.reuseTarget.value = this.reuse.target;
+        this.$refs.reuseSource.value = sourceId;
+        this.dirty = false;
+        this.$root.requestSubmit();
+      },
+    };
+  }
+</script>
+
+<p><a href="{% url 'games:detail' template.pk %}">← {{ template.title }}</a></p>
+
+<form method="post" id="builder" x-data="builder()" @input="dirty = true" @change="dirty = true" @submit="dirty = false" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="tab" :value="tab">
+  <input type="hidden" name="reuse_target" x-ref="reuseTarget">
+  <input type="hidden" name="reuse_source" x-ref="reuseSource">
+
+  <div class="builder-bar">
+    <div>
+      <h1 class="builder-title">{{ template.title }} <span class="badge badge-draft">v{{ version.number }} draft</span></h1>
+      <p class="muted small" x-show="!dirty">All changes saved.</p>
+      <p class="warn small" x-show="dirty" x-cloak>Unsaved changes</p>
+    </div>
+    <div class="row">
+      <button class="btn btn-outline" type="submit" name="op" value="save">Save draft</button>
+      <button class="btn btn-gold" type="submit" name="op" value="publish">Save &amp; publish</button>
+    </div>
+  </div>
+
+  {% if report.errors %}
+  <details class="panel checklist">
+    <summary><strong>{{ report.errors|length }} item{{ report.errors|length|pluralize }} to finish before publishing</strong> <span class="muted small">(click to see)</span></summary>
+    <ul>{% for e in report.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </details>
+  {% else %}
+  <p class="panel panel-ok">✓ Everything's filled in. Publish when you're ready.</p>
+  {% endif %}
+  {% for w in report.warnings %}<p class="panel panel-warn small">{{ w }}</p>{% endfor %}
+
+  <div class="tabs" role="tablist">
+    {% for r in rounds %}
+      <button type="button" role="tab" :aria-selected="tab === '{{ r.kind }}'" @click="tab = '{{ r.kind }}'">{{ r.get_kind_display }}</button>
+    {% endfor %}
+    <button type="button" role="tab" :aria-selected="tab === 'rules'" @click="tab = 'rules'">Play rules</button>
+  </div>
+
+  {% for r in rounds %}
+  <section class="round-panel" x-show="tab === '{{ r.kind }}'" {% if r.kind != tab %}x-cloak{% endif %}>
+    {% if r.is_board %}
+      <div class="round-settings">
+        <label class="inline-field">Daily Doubles in this round
+          <input type="number" name="round-{{ r.pk }}-dd" value="{{ r.daily_double_count }}" min="0" class="input-sm">
+        </label>
+        <span class="muted small">{{ r.dd_marked }} marked · tick “DD” on the clues you want</span>
+        <button class="btn btn-sm btn-outline push-right" type="submit" name="op" value="add_category:{{ r.pk }}">＋ Add category</button>
+      </div>
+
+      <div class="builder-board" style="--cols: {{ r.categories.all|length }}">
+        {% for cat in r.categories.all %}
+        <div class="builder-col">
+          <div class="col-head">
+            <input class="cat-title" type="text" name="cat-{{ cat.pk }}-title" value="{{ cat.title }}" placeholder="Category {{ cat.position|add:1 }}" maxlength="80" aria-label="Category title">
+            <div class="col-actions">
+              <button type="button" class="link-small" @click="openReuse({{ cat.pk }}, 'column {{ cat.position|add:1 }}')">Reuse…</button>
+              <button type="submit" class="link-small danger" name="op" value="remove_category:{{ cat.pk }}"
+                      @click="if (!confirm('Remove this category and its clues?')) $event.preventDefault()">Remove</button>
+            </div>
+          </div>
+          {% for clue in cat.clues.all %}
+          <div class="clue-card{% if clue.is_daily_double %} is-dd{% endif %}" x-data="{ dd: {{ clue.is_daily_double|yesno:'true,false' }} }" :class="{ 'is-dd': dd }">
+            <div class="clue-top">
+              <label class="value-input">$<input type="number" name="clue-{{ clue.pk }}-value" value="{{ clue.value|default_if_none:'' }}" min="1" aria-label="Point value"></label>
+              <label class="dd-toggle"><input type="checkbox" name="clue-{{ clue.pk }}-dd" x-model="dd" {% if clue.is_daily_double %}checked{% endif %}> DD</label>
+            </div>
+            <textarea name="clue-{{ clue.pk }}-clue" rows="2" placeholder="Clue (what's read aloud)">{{ clue.clue_text }}</textarea>
+            <input type="text" name="clue-{{ clue.pk }}-response" value="{{ clue.response_text }}" placeholder="Correct response" maxlength="300">
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+
+    {% elif r.kind == "FJ" %}
+      {% with cat=r.categories.all.0 %}
+      <div class="panel narrow">
+        <div class="field"><label>Final Jeopardy! category</label>
+          <input class="cat-title" type="text" name="cat-{{ cat.pk }}-title" value="{{ cat.title }}" placeholder="Category" maxlength="80"></div>
+        {% for clue in cat.clues.all %}
+          <div class="field"><label>Clue</label>
+            <textarea name="clue-{{ clue.pk }}-clue" rows="3" placeholder="Clue">{{ clue.clue_text }}</textarea></div>
+          <div class="field"><label>Correct response</label>
+            <input type="text" name="clue-{{ clue.pk }}-response" value="{{ clue.response_text }}" placeholder="Correct response" maxlength="300"></div>
+        {% endfor %}
+        <p class="muted small">Players with $0 or less sit out. Everyone else wagers privately, then the answer is revealed.</p>
+      </div>
+      {% endwith %}
+
+    {% else %}
+      <div class="panel narrow">
+        <p class="muted">Optional. Used only if every player finishes Double Jeopardy! at $0 or below. The first player to answer correctly wins. If everyone misses, the host can reveal the next one or end the game with no winner.</p>
+        {% for cat in r.categories.all %}{% for clue in cat.clues.all %}
+          <div class="sd-item">
+            <h3>Sudden Death #{{ forloop.counter }}</h3>
+            <textarea name="clue-{{ clue.pk }}-clue" rows="2" placeholder="Clue">{{ clue.clue_text }}</textarea>
+            <input type="text" name="clue-{{ clue.pk }}-response" value="{{ clue.response_text }}" placeholder="Correct response" maxlength="300">
+          </div>
+        {% endfor %}{% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="round-panel" x-show="tab === 'rules'" {% if tab != 'rules' %}x-cloak{% endif %}>
+    <div class="panel narrow">
+      <h2>Default play rules</h2>
+      <p class="muted small">These are the starting rules for this game. You can change them each time you launch it.</p>
+      <div class="field"><label>Scores</label>
+        <label class="field-check"><input type="checkbox" name="rule-allow_negative_scores" {% if version.allow_negative_scores %}checked{% endif %}> Allow negative scores (unchecked = minimum $0)</label></div>
+      <div class="field"><label for="rule-dd">Daily Double max wager</label>
+        <select id="rule-dd" name="rule-daily_double_wager_rule">
+          {% for value, label in wager_choices %}<option value="{{ value }}" {% if value == version.daily_double_wager_rule %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="rule-timer">Display timer (seconds)</label>
+        <input id="rule-timer" type="number" name="rule-timer_seconds" min="3" max="120" value="{{ version.timer_seconds|default_if_none:'' }}" placeholder="Off">
+        <p class="help">Visual countdown on the TV only. It never judges answers.</p></div>
+      <div class="field"><label class="field-check"><input type="checkbox" name="rule-allow_skip" {% if version.allow_skip %}checked{% endif %}> Host can skip questions</label></div>
+    </div>
+  </section>
+
+  {# Reuse-a-category picker #}
+  <div class="modal" x-show="reuse.open" x-cloak @keydown.escape.window="reuse.open = false">
+    <div class="modal-box" @click.outside="reuse.open = false">
+      <div class="modal-head">
+        <h2>Reuse a category in <span x-text="reuse.label"></span></h2>
+        <button type="button" class="link-button" @click="reuse.open = false" aria-label="Close">✕</button>
+      </div>
+      <p class="muted small">Copies the category title, clues and responses from a published game. This column keeps its own point values and Daily Doubles.</p>
+      <input type="search" name="q" placeholder="Search by category, clue or game…"
+             hx-get="{% url 'games:category_search' %}?exclude={{ version.pk }}"
+             hx-trigger="load, input changed delay:300ms" hx-target="#reuse-results">
+      <div id="reuse-results" class="reuse-results"></div>
+    </div>
+  </div>
+</form>
+
+<form method="post" action="{% url 'games:discard' version.pk %}" class="discard"
+      x-data @submit="if (!confirm('Discard this draft? This cannot be undone.')) $event.preventDefault()">
+  {% csrf_token %}
+  <button class="btn btn-ghost btn-sm" type="submit">Discard draft</button>
+</form>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Game Library · Family Jeopardy!{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1 class="section-title">Game Library</h1>
+  {% if not DEMO_MODE %}<a class="btn btn-gold" href="{% url 'games:create' %}">＋ Create a game</a>{% endif %}
+</div>
+
+<form method="get" class="filter-bar">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search titles, descriptions, tags…" aria-label="Search games">
+  {% if active_tag %}<input type="hidden" name="tag" value="{{ active_tag }}">{% endif %}
+  {% if show_archived %}<input type="hidden" name="archived" value="1">{% endif %}
+  <button class="btn btn-outline" type="submit">Search</button>
+  <a class="link-small" href="?{% if show_archived %}{% else %}archived=1{% endif %}">{% if show_archived %}Show active games{% else %}Show archived{% endif %}</a>
+</form>
+
+{% if tags %}
+<div class="chips">
+  <a class="chip {% if not active_tag %}is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}{% endif %}">All</a>
+  {% for t in tags %}
+    <a class="chip {% if active_tag == t.slug %}is-active{% endif %}" href="?tag={{ t.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ t.name }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if templates %}
+<div class="game-grid">
+  {% for g in templates %}
+  <article class="game-card">
+    <a class="game-card-link" href="{% url 'games:detail' g.pk %}">
+      <h2 class="game-title">{{ g.title }}</h2>
+      {% if g.description %}<p class="game-desc">{{ g.description|truncatechars:110 }}</p>{% endif %}
+    </a>
+    <div class="chips small">{% for t in g.tags.all %}<span class="chip">{{ t.name }}</span>{% endfor %}</div>
+    <dl class="game-meta">
+      <div><dt>Status</dt><dd>
+        {% if g.latest_number %}<span class="badge badge-ok">Ready · v{{ g.latest_number }}</span>{% endif %}
+        {% if g.has_draft %}<span class="badge badge-draft">Draft</span>{% endif %}
+      </dd></div>
+      <div><dt>Played</dt><dd>{{ g.times_played }}×</dd></div>
+      <div><dt>Updated</dt><dd>{{ g.updated_at|date:"M j, Y" }}</dd></div>
+    </dl>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+  <p class="panel muted center">
+    {% if q or active_tag %}No games match that search.{% elif show_archived %}No archived games.{% else %}No games yet. <a href="{% url 'games:create' %}">Create your first one.</a>{% endif %}
+  </p>
+{% endif %}
+{% endblock %}

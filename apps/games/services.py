@@ -7,10 +7,10 @@ instead of manipulating models directly, so the rules live in one place.
 from dataclasses import dataclass, field
 
 from django.db import transaction
-from django.db.models import Max, Prefetch
+from django.db.models import Max, Prefetch, Q
 from django.utils import timezone
 
-from .models import Category, Clue, GameTemplate, GameVersion, LockedContentError, Round
+from .models import Category, Clue, GameTemplate, GameVersion, LockedContentError, Round, Tag
 from .rules import (
     DEFAULT_CATEGORY_COUNT,
     DEFAULT_DOUBLE_DAILY_DOUBLES,
@@ -243,8 +243,11 @@ def validate_version(version: GameVersion) -> ValidationReport:
         for clue in clues:
             if clue.is_daily_double:
                 report.errors.append(f"{label}: Daily Doubles are only allowed on the boards.")
-            if not clue.clue_text.strip() or not clue.response_text.strip():
-                report.errors.append(f"{label}: clue {clue.position + 1} needs a clue and a response.")
+            has_clue, has_response = bool(clue.clue_text.strip()), bool(clue.response_text.strip())
+            # Sudden Death slots are optional: blank is fine, half-filled is not.
+            optional_blank = kind == Round.Kind.SUDDEN_DEATH and not has_clue and not has_response
+            if not optional_blank and not (has_clue and has_response):
+                report.errors.append(f"{label}: question {clue.position + 1} needs a clue and a response.")
 
     if Round.Kind.SUDDEN_DEATH not in rounds or not any(
         c.clue_text.strip()
@@ -317,3 +320,119 @@ def build_snapshot(version: GameVersion) -> dict:
             for rnd in rounds
         ],
     }
+
+
+# --- Tags -------------------------------------------------------------------
+
+
+def parse_tags(text: str) -> list[Tag]:
+    """'Christmas, family trivia' -> [Tag(Christmas), Tag(Family Trivia)] (created if new)."""
+    tags, seen = [], set()
+    for raw in (text or "").split(","):
+        name = " ".join(raw.split())[:40]
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        tag = Tag.objects.filter(name__iexact=name).first() or Tag.objects.create(
+            name=name if not name.islower() else name.title()
+        )
+        tags.append(tag)
+    return tags
+
+
+def tags_as_text(template: GameTemplate) -> str:
+    return ", ".join(t.name for t in template.tags.all())
+
+
+# --- Draft editing helpers --------------------------------------------------
+
+
+def _assert_draft(version: GameVersion) -> None:
+    if GameVersion.objects.filter(pk=version.pk, status=GameVersion.Status.PUBLISHED).exists():
+        raise LockedContentError("Published versions can't be edited. Create a new version instead.")
+
+
+@transaction.atomic
+def add_category(rnd: Round) -> Category:
+    _assert_draft(rnd.version)
+    if not rnd.is_board:
+        raise ValueError("Categories can only be added to Jeopardy and Double Jeopardy rounds.")
+    count = rnd.categories.count()
+    if count >= MAX_CATEGORIES:
+        raise ValueError(f"A round can have at most {MAX_CATEGORIES} categories.")
+    cat = Category.objects.create(round=rnd, position=count)
+    Clue.objects.bulk_create(Clue(category=cat, position=r, value=v) for r, v in enumerate(rnd.values))
+    rnd.category_count = count + 1
+    rnd.save()
+    return cat
+
+
+@transaction.atomic
+def remove_category(category: Category) -> None:
+    rnd = category.round
+    _assert_draft(rnd.version)
+    if not rnd.is_board:
+        raise ValueError("Final Jeopardy and Sudden Death categories can't be removed.")
+    if rnd.categories.count() <= MIN_CATEGORIES:
+        raise ValueError("A round needs at least one category.")
+    removed_position = category.position
+    category.delete()
+    # Close the gap so columns stay numbered 0..n-1 (ascending avoids unique clashes).
+    for cat in rnd.categories.filter(position__gt=removed_position).order_by("position"):
+        cat.position -= 1
+        cat.save()
+    rnd.category_count = rnd.categories.count()
+    rnd.save()
+
+
+@transaction.atomic
+def reuse_category(target: Category, source: Category) -> None:
+    """
+    Copy an existing category's title, clues and responses into a draft column.
+    The target keeps its own point values and Daily Double markers, so the
+    board layout doesn't change. Extra source clues are ignored.
+    """
+    _assert_draft(target.round.version)
+    target.title = source.title
+    target.save()
+    source_clues = list(source.clues.order_by("position"))
+    for clue, src in zip(target.clues.order_by("position"), source_clues):
+        clue.clue_text = src.clue_text
+        clue.response_text = src.response_text
+        clue.save()
+
+
+def reusable_categories(query: str = "", exclude_version: GameVersion | None = None, limit: int = 30):
+    """Categories from published games, newest first, searchable by title or clue text."""
+    qs = (
+        Category.objects.filter(
+            round__kind__in=[Round.Kind.JEOPARDY, Round.Kind.DOUBLE],
+            round__version__status=GameVersion.Status.PUBLISHED,
+        )
+        .exclude(title="")
+        .select_related("round__version__template")
+        .prefetch_related("clues")
+        .order_by("-round__version__published_at", "round__kind", "position")
+    )
+    if exclude_version:
+        qs = qs.exclude(round__version=exclude_version)
+    query = (query or "").strip()
+    if query:
+        qs = qs.filter(
+            Q(title__icontains=query)
+            | Q(clues__clue_text__icontains=query)
+            | Q(round__version__template__title__icontains=query)
+        ).distinct()
+    return qs[:limit]
+
+
+@transaction.atomic
+def discard_draft(version: GameVersion) -> GameTemplate | None:
+    """Delete a draft. If it was the game's only version, the game is removed too."""
+    _assert_draft(version)
+    template = version.template
+    version.delete()
+    if not template.versions.exists():
+        template.delete()
+        return None
+    return template

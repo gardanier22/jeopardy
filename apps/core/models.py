@@ -1,4 +1,4 @@
-from django.db import models
+from django.db import models, transaction
 from django.db.models import Q
 
 from .validators import validate_sound_file
@@ -28,6 +28,14 @@ class SoundClip(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    @classmethod
+    @transaction.atomic
+    def set_active(cls, clip: "SoundClip | None") -> None:
+        """Make `clip` the speaker-button sound (or turn the button off with None)."""
+        cls.objects.filter(is_active=True).update(is_active=False)
+        if clip is not None:
+            cls.objects.filter(pk=clip.pk).update(is_active=True)
 
     def delete(self, *args, **kwargs):
         storage, path = self.file.storage, self.file.name

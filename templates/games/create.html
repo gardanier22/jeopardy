@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Create a Game · Family Jeopardy!{% endblock %}
+{% block content %}
+<p><a href="{% url 'games:library' %}">← Library</a></p>
+<h1 class="section-title">Create a game</h1>
+<p class="muted">Traditional Jeopardy! settings are filled in. Change anything you like, then fill in the clues on the next screen.</p>
+
+<form method="post" class="create-form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}</div>{% endif %}
+
+  <section class="panel">
+    <h2>About this game</h2>
+    {% include "core/_field.html" with field=form.title %}
+    {% include "core/_field.html" with field=form.description %}
+    {% include "core/_field.html" with field=form.tags %}
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Round 1 · Jeopardy!</h2>
+      {% include "core/_field.html" with field=form.j_categories %}
+      {% include "core/_field.html" with field=form.j_values %}
+      {% include "core/_field.html" with field=form.j_daily_doubles %}
+    </section>
+    <section class="panel">
+      <h2>Round 2 · Double Jeopardy!</h2>
+      {% include "core/_field.html" with field=form.dj_categories %}
+      {% include "core/_field.html" with field=form.dj_values %}
+      {% include "core/_field.html" with field=form.dj_daily_doubles %}
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Final Jeopardy! &amp; Sudden Death</h2>
+      <p class="muted small">Every game has one Final Jeopardy! question.</p>
+      {% include "core/_field.html" with field=form.sudden_death_clues %}
+    </section>
+    <section class="panel">
+      <h2>Default play rules</h2>
+      <p class="muted small">You can still change these each time you launch the game.</p>
+      {% include "core/_field.html" with field=form.allow_negative_scores %}
+      {% include "core/_field.html" with field=form.daily_double_wager_rule %}
+      {% include "core/_field.html" with field=form.timer_seconds %}
+      {% include "core/_field.html" with field=form.allow_skip %}
+    </section>
+  </div>
+
+  <div class="row">
+    <button class="btn btn-gold btn-lg" type="submit">Create &amp; start filling in →</button>
+  </div>
+</form>
+{% endblock %}
