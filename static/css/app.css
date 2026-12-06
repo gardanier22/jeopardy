@@ -521,3 +521,13 @@ code.copy { display: block; padding: .5rem .7rem; margin-bottom: .5rem; color: v
 .sound-stop { color: var(--muted); border-top: 1px solid rgba(255,255,255,.08); border-radius: 0 0 7px 7px; }
 .rename-form { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: 0; }
 .rename-input { padding: .3rem .5rem !important; }
+
+/* Delete a past game */
+.history-item { position: relative; }
+.history-item .delete-game { position: absolute; right: 1rem; bottom: .8rem; margin: 0; }
+.history-item .history-card { padding-right: 9rem; }
+.delete-game { margin: 0; }
+@media (max-width: 600px) {
+  .history-item .delete-game { position: static; margin-top: .4rem; }
+  .history-item .history-card { padding-right: 1.1rem; }
+}

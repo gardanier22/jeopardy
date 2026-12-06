@@ -61,4 +61,6 @@
   <a class="btn btn-gold btn-lg" href="{% url 'play:setup' %}">▶ Play again</a>
   <a class="btn btn-outline btn-lg" href="{% url 'core:dashboard' %}">Home</a>
 </div>
+<div class="row center-row">{% with s=session %}{% include "play/_delete_game.html" %}{% endwith %}</div>
+<p class="muted small center">Practice game? Delete it so it doesn't count toward stats.</p>
 {% endblock %}

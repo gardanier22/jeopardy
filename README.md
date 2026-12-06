@@ -39,6 +39,8 @@ permanent all-time leaderboard.
   recent games
 - **Game history:** every finished game with final standings, searchable and filterable by player
 - **Post-game corrections:** fix a score after the game with a note; standings and stats recalculate
+- **Delete practice games:** remove a finished or abandoned game (after an “Are you sure?” check)
+  so it no longer counts anywhere
 - **Backups:** `python manage.py backup` saves the database and uploads to a dated folder
 - Complete data model for games, versions, rounds, categories, clues, players, sessions and scores
 - Game versioning: published games are locked; edits create a new version so history never changes
@@ -49,7 +51,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 163 automated tests; GitHub Actions CI on PostgreSQL
+- 168 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

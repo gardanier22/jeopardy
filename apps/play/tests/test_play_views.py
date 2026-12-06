@@ -162,3 +162,62 @@ def test_display_marks_animated_parts(host_client, live):
 def test_host_shows_display_link(host_client, live):
     html = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
     assert f"/play/{live.pk}/display/" in html and "other device?" in html
+
+
+# --- Deleting past games ----------------------------------------------------
+
+
+def test_delete_finished_game_removes_it_from_history_and_stats(host_client, live):
+    from apps.play import engine
+    from apps.play.models import FinalEntry, ScoreEvent, SessionPlayer
+    from apps.stats.services import leaderboard
+
+    seats = list(live.seats.order_by("seat"))
+    engine.open_clue(live, "J-1-1")
+    engine.judge(live, seats[0].pk, True)
+    engine.undo_last(live)                      # correction that points at another event
+    engine.adjust_score(live, seats[1].pk, 300)
+    engine.end_early(live)
+    engine.correct_completed_game(live, seats[2].pk, 500, "practice")
+    assert leaderboard()
+
+    response = host_client.post(reverse("play:delete", args=[live.pk]), follow=True)
+    assert "no longer counts" in response.content.decode()
+    assert not GameSession.objects.exists()
+    assert not SessionPlayer.objects.exists() and not ScoreEvent.objects.exists()
+    assert not FinalEntry.objects.exists()
+    assert leaderboard() == []
+    assert Player.objects.count() == 3  # players themselves are kept
+
+
+def test_delete_abandoned_game(host_client, live):
+    from apps.play import engine
+
+    engine.abandon(live)
+    host_client.post(reverse("play:delete", args=[live.pk]))
+    assert not GameSession.objects.exists()
+
+
+def test_cannot_delete_game_in_progress(host_client, live):
+    host_client.post(reverse("play:delete", args=[live.pk]))
+    assert GameSession.objects.filter(pk=live.pk).exists()
+
+
+def test_delete_requires_post_and_login(host_client, live):
+    from django.test import Client
+
+    from apps.play import engine
+
+    engine.end_early(live)
+    assert host_client.get(reverse("play:delete", args=[live.pk])).status_code == 405
+    assert Client().post(reverse("play:delete", args=[live.pk])).status_code == 302  # not signed in
+    assert GameSession.objects.filter(pk=live.pk).exists()
+
+
+def test_delete_buttons_ask_for_confirmation(host_client, live):
+    from apps.play import engine
+
+    engine.end_early(live)
+    for url in (reverse("stats:history"), reverse("play:results", args=[live.pk])):
+        html = host_client.get(url).content.decode()
+        assert "Delete game" in html and "confirm(" in html and "cannot be undone" in html

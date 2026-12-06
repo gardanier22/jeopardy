@@ -72,3 +72,21 @@ def start_session(session: GameSession) -> GameSession:
 
 def play_rules(session: GameSession) -> PlayRules:
     return PlayRules.from_dict(session.rules)
+
+
+@transaction.atomic
+def delete_session(session: GameSession) -> str:
+    """
+    Permanently remove a finished or abandoned game (e.g. a practice round).
+    Its seats, score history and Final Jeopardy entries go with it, so it no
+    longer counts toward any statistic. Games in progress must be ended first.
+    """
+    session = GameSession.objects.select_for_update().get(pk=session.pk)
+    if session.status not in (GameSession.Status.COMPLETED, GameSession.Status.ABANDONED):
+        raise ValidationError("End or abandon this game before deleting it.")
+    title = session.title
+    # Undo/correction entries point at the entry they reverse (a protected link),
+    # so remove those first, then everything else goes with the session.
+    session.score_events.filter(reverses__isnull=False).delete()
+    session.delete()
+    return title

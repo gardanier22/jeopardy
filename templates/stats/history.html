@@ -19,7 +19,7 @@
 {% if page.object_list %}
 <ul class="history-list">
   {% for s in page %}
-  <li>
+  <li class="history-item">
     <a class="history-card" href="{% url 'play:results' s.pk %}">
       <div class="history-top">
         <strong class="history-title">{{ s.title }}</strong>
@@ -34,6 +34,7 @@
       </div>
       <span class="badge {% if s.outcome == 'final' %}badge-ok{% else %}badge-draft{% endif %}">{{ s.get_outcome_display }}</span>
     </a>
+    {% include "play/_delete_game.html" %}
   </li>
   {% endfor %}
 </ul>

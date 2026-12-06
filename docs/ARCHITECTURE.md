@@ -232,6 +232,11 @@ Triggered when **every player finishes Double Jeopardy at $0 or below**.
 | End & save early | `completed`, outcome `ended_early` | Yes |
 | Pause | `paused` – resumes exactly where it stopped | Not until completed |
 | Abandon | `abandoned` | No |
+| Delete (History or results page) | row removed with its seats, score ledger and Final entries | No – removed everywhere |
+
+Finished or abandoned games can be **deleted** by the host (e.g. practice rounds) after a
+confirmation prompt; games in progress must be ended or abandoned first. This is the one place
+history is removed rather than corrected, so `python manage.py backup` beforehand is a good habit.
 
 Completed games can be **corrected afterwards** with `correction` events. Results and all
 statistics recalculate automatically.

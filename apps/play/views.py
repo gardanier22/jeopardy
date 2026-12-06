@@ -15,7 +15,7 @@ from apps.core.network import lan_ip
 
 from . import engine, presenters
 from .models import GameSession, ScoreEvent
-from .services import create_session, start_session
+from .services import create_session, delete_session, start_session
 
 # --- Setup ------------------------------------------------------------------
 
@@ -280,3 +280,16 @@ def correct_results(request, pk):
     else:
         messages.success(request, "Correction saved. Standings and stats have been recalculated.")
     return redirect("play:results", pk=pk)
+
+
+@require_POST
+def delete_game(request, pk):
+    """Permanently delete a finished/abandoned game. The page asks 'Are you sure?' first."""
+    session = _session(pk)
+    try:
+        title = delete_session(session)
+    except ValidationError as exc:
+        messages.error(request, " ".join(exc.messages))
+        return redirect("play:host", pk=pk)
+    messages.success(request, f"Deleted “{title}”. It no longer counts toward any stats.")
+    return redirect("stats:history")

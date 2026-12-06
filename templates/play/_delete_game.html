@@ -1,0 +1,8 @@
+{% comment %}Delete button with an "Are you sure?" check. Usage: include with s=session{% endcomment %}
+{% if not DEMO_MODE %}
+<form method="post" action="{% url 'play:delete' s.pk %}" class="delete-game" x-data
+      @submit="if (!confirm('Delete “{{ s.title|escapejs }}” from {{ s.ended_at|date:"M j, Y"|escapejs }}?\n\nThis permanently removes the game, its scores and its effect on the leaderboard and everyone\'s stats. This cannot be undone.')) $event.preventDefault()">
+  {% csrf_token %}
+  <button class="btn btn-sm btn-danger" type="submit">🗑 Delete game</button>
+</form>
+{% endif %}
