@@ -1,0 +1,80 @@
+/* TV display – designed for a 16:9 screen seen from across the room. */
+body.tv { height: 100vh; overflow: hidden; background: #000; }
+.tv-corner { position: fixed; top: 10px; right: 12px; z-index: 30; display: flex; gap: .5rem; align-items: center; opacity: .35; transition: opacity .2s; }
+.tv-corner:hover { opacity: 1; }
+.tv-full { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); color: var(--white); border-radius: 6px; padding: .3rem .6rem; font: inherit; font-size: .8rem; cursor: pointer; }
+
+.tv-stage { height: 100vh; display: grid; grid-template-rows: 1fr auto; }
+.tv-screen { position: relative; min-height: 0; padding: 1vh 1vw 0; display: grid; }
+
+/* Board */
+.tv-board { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 1fr; gap: .45vw; background: #000; height: 100%; }
+.tv-cat { background: var(--navy-800); display: grid; place-items: center; text-align: center; padding: .5vw; border-bottom: .4vw solid #000; }
+.tv-cat span { font-family: var(--font-display); color: var(--white); text-transform: uppercase; font-size: clamp(1rem, 2.1vw, 2.6rem); line-height: 1.05; letter-spacing: .02em; text-shadow: .15vw .15vw 0 #000; }
+.tv-cell { background: var(--navy-800); display: grid; place-items: center; font-family: var(--font-display); color: var(--gold); font-size: clamp(1.6rem, 4.6vw, 6rem); text-shadow: .25vw .25vw 0 #000; box-shadow: inset 0 0 0 .2vw rgba(0,0,0,.4); }
+.tv-cell.is-played { background: #050a40; }
+
+/* Clue card */
+.tv-clue { background: var(--navy-800); display: grid; align-content: center; justify-items: center; text-align: center; padding: 4vh 6vw; gap: 3vh; height: 100%; }
+.tv-clue-meta { margin: 0; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--gold-soft); font-size: clamp(1rem, 2vw, 2.2rem); }
+.tv-clue-text { margin: 0; font-family: Georgia, "Times New Roman", serif; text-transform: uppercase; color: var(--white); font-size: clamp(1.6rem, 4.2vw, 5.4rem); line-height: 1.22; text-shadow: .25vw .25vw 0 #000; max-width: 85vw; }
+.tv-response { margin: 0; padding: 1vh 2vw; border-radius: 1vw; background: rgba(0,0,0,.35); color: var(--gold); font-family: var(--font-display); font-size: clamp(1.4rem, 3.2vw, 4rem); text-shadow: .2vw .2vw 0 #000; }
+.tv-note { color: var(--muted); font-size: clamp(1rem, 2vw, 2rem); margin: 0; }
+.tv-clue .timer { width: min(70vw, 900px); margin: 0; }
+.tv-clue .timer-bar { height: 1.4vh; }
+.tv-clue .timer-num { font-size: clamp(1.4rem, 3vw, 3rem); }
+
+/* Daily Double splash */
+.tv-dd { display: grid; place-content: center; text-align: center; height: 100%;
+  background: radial-gradient(circle at 50% 50%, #2c3ac4 0%, #0a1478 45%, #040a3a 100%); }
+.tv-dd span { display: block; font-family: var(--font-display); color: var(--gold); font-size: clamp(3rem, 13vw, 15rem); line-height: .95; text-shadow: .5vw .5vw 0 #000, 0 0 4vw rgba(245,197,24,.45); }
+
+/* Final Jeopardy / Sudden Death */
+.tv-final { background: var(--navy-800); display: grid; align-content: center; justify-items: center; text-align: center; gap: 3vh; padding: 4vh 5vw; height: 100%; }
+.tv-category { margin: 0; font-family: var(--font-display); font-weight: 400; color: var(--white); text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 8rem); text-shadow: .35vw .35vw 0 #000; }
+.tv-final .tv-kicker, .tv-sudden .tv-kicker { font-size: clamp(1.4rem, 3.5vw, 4rem); color: var(--gold); }
+.tv-reveals { display: grid; grid-template-columns: repeat(auto-fit, minmax(16vw, 1fr)); gap: 1.5vw; width: 100%; }
+.tv-reveal { --ring: var(--gold); padding: 2vh 1vw; border-radius: 1vw; background: rgba(0,0,0,.3); border-top: .5vw solid var(--ring); }
+.tv-reveal p { margin: .5vh 0; }
+.tv-reveal-name { font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 3rem); color: var(--white); }
+.tv-reveal-answer { font-family: Georgia, serif; text-transform: uppercase; font-size: clamp(1rem, 2.2vw, 2.6rem); color: var(--white); min-height: 2.5em; }
+.tv-reveal-wager { font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 3rem); }
+.tv-reveal.is-right .tv-reveal-wager { color: var(--success); }
+.tv-reveal.is-wrong .tv-reveal-wager { color: var(--danger); }
+.tv-reveal.is-revealed { animation: flipIn .6s ease both; }
+
+/* Winner + messages */
+.tv-winner, .tv-message { display: grid; place-content: center; justify-items: center; text-align: center; height: 100%; gap: 2vh;
+  background: radial-gradient(circle at 50% 40%, #1a26a0 0%, #060d55 55%, #02051e 100%); }
+.tv-big { margin: 0; font-family: var(--font-display); font-weight: 400; color: var(--gold); font-size: clamp(2.5rem, 8vw, 9rem); text-shadow: .4vw .4vw 0 #000; }
+.tv-champs { display: flex; gap: 5vw; justify-content: center; flex-wrap: wrap; }
+.tv-champ { display: grid; justify-items: center; gap: 1vh; }
+.tv-champ .avatar-lg { width: 14vh; height: 14vh; font-size: 6vh; }
+.tv-score { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 4.5rem); color: var(--white); }
+.tv-paused { position: absolute; inset: 0 0 auto 0; top: 40%; text-align: center; font-family: var(--font-display); font-size: clamp(3rem, 10vw, 10rem); color: var(--gold); text-shadow: .4vw .4vw 0 #000; pointer-events: none; z-index: 5; }
+
+/* Scoreboard podiums */
+.tv-scores { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: .6vw; padding: .8vh 1vw 1vh; background: #000; }
+.tv-podium { --ring: var(--gold); display: grid; justify-items: center; padding: .6vh .5vw .8vh; border-radius: .6vw; background: linear-gradient(180deg, #0a1478, #060d55); border-top: .45vh solid var(--ring); transition: transform .3s; }
+.tv-podium.is-leader { box-shadow: 0 0 0 .2vw var(--gold), 0 0 2vw rgba(245,197,24,.35); }
+.tv-podium.is-winner { transform: translateY(-.6vh); }
+.tv-podium-score { font-family: var(--font-display); color: var(--white); font-size: clamp(1.3rem, 3.2vw, 3.8rem); line-height: 1.05; text-shadow: .2vw .2vw 0 #000; }
+.tv-podium-name { display: flex; align-items: center; gap: .5vw; font-weight: 800; color: var(--gold-soft); font-size: clamp(.8rem, 1.5vw, 1.8rem); }
+.tv-podium-name .avatar-sm { width: 3.2vh; height: 3.2vh; font-size: 1.4vh; }
+
+/* Entrance animations (only when the screen changes) */
+.enter .tv-clue, .enter.tv-screen > .tv-clue { animation: zoomIn .45s cubic-bezier(.2,.8,.2,1) both; }
+.enter .tv-dd span:first-child { animation: ddIn .7s cubic-bezier(.2,1.4,.4,1) both; }
+.enter .tv-dd span:last-child { animation: ddIn .7s .15s cubic-bezier(.2,1.4,.4,1) both; }
+.enter .tv-board { animation: fadeIn .4s ease both; }
+.enter .tv-final, .enter .tv-winner { animation: zoomIn .6s ease both; }
+.enter .tv-champ { animation: ddIn .9s .2s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes zoomIn { from { transform: scale(.25); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ddIn { from { transform: scale(.2) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flipIn { from { transform: rotateX(90deg); opacity: 0; } to { transform: rotateX(0); opacity: 1; } }
+
+@media (max-aspect-ratio: 4/3) {
+  .tv-cell { font-size: clamp(1.2rem, 6vw, 4rem); }
+  .tv-cat span { font-size: clamp(.8rem, 2.8vw, 1.6rem); }
+}

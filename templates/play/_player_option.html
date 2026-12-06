@@ -1,0 +1,8 @@
+<button type="button" class="player-option" style="--ring: {{ p.color }}"
+        :class="{ 'is-selected': selected.includes({{ p.pk }}), 'is-full': !selected.includes({{ p.pk }}) && selected.length >= max }"
+        @click="toggle({{ p.pk }})" {% if auto_select %}x-init="toggle({{ p.pk }})"{% endif %}
+        :aria-pressed="selected.includes({{ p.pk }})">
+  <span class="seat-badge" x-show="selected.includes({{ p.pk }})" x-text="seat({{ p.pk }})" x-cloak></span>
+  {% include "players/_avatar.html" with player=p size="md" %}
+  <span class="player-option-name">{{ p.display_name }}</span>
+</button>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load jeopardy %}
+{% block title %}Results · {{ session.title }}{% endblock %}
+{% block content %}
+<section class="results-hero">
+  {% if session.outcome == "no_winner" %}
+    <p class="tv-kicker">Everyone missed Sudden Death</p>
+    <h1 class="hero-title">No winner this time</h1>
+  {% else %}
+    <p class="tv-kicker">{% if winners|length > 1 %}Shared victory{% else %}Champion{% endif %}</p>
+    <h1 class="hero-title">🏆 {% for w in winners %}<span>{{ w.player }}</span>{% if not forloop.last %} &amp; {% endif %}{% endfor %}</h1>
+  {% endif %}
+  <p class="muted">{{ session.title }} · {{ session.ended_at|date:"M j, Y g:i A" }} · {{ session.get_outcome_display }}</p>
+</section>
+
+<section class="panel narrow center-block">
+  <h2>Final standings</h2>
+  <ol class="standings">
+    {% for s in seats %}
+    <li class="{% if s.is_winner %}is-winner{% endif %}" style="--ring: {{ s.player.color }}">
+      <span class="standing-rank">{{ s.rank }}</span>
+      {% include "players/_avatar.html" with player=s.player size="md" %}
+      <span class="standing-name">{{ s.player }}</span>
+      <span class="standing-score{% if s.final_score < 0 %} neg{% endif %}">{{ s.final_score|money }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<details class="panel narrow center-block">
+  <summary><strong>Score history</strong> <span class="muted small">({{ events|length }} entries)</span></summary>
+  <ol class="event-log full">
+    {% for e in events %}
+      <li class="{% if e.reverses_id %}is-correction{% endif %}"><span class="{% if e.delta < 0 %}neg{% else %}pos{% endif %}">{% if e.delta >= 0 %}+{% endif %}{{ e.delta }}</span> {{ e.seat.player }} <span class="muted">· {{ e.get_kind_display|lower }}{% if e.wager %} (wager {{ e.wager|money }}){% endif %}{% if e.note %} · {{ e.note }}{% endif %}</span></li>
+    {% empty %}<li class="muted">No scoring.</li>
+    {% endfor %}
+  </ol>
+</details>
+
+<div class="row center-row">
+  <a class="btn btn-gold btn-lg" href="{% url 'play:setup' %}">▶ Play again</a>
+  <a class="btn btn-outline btn-lg" href="{% url 'core:dashboard' %}">Home</a>
+</div>
+{% endblock %}

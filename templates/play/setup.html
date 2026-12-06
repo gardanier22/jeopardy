@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Play a Game · Family Jeopardy!{% endblock %}
+{% block content %}
+{{ game_rules|json_script:"game-rules" }}
+{{ initial|json_script:"setup-initial" }}
+<script>
+  function gameSetup() {
+    const allRules = JSON.parse(document.getElementById("game-rules").textContent);
+    const initial = JSON.parse(document.getElementById("setup-initial").textContent);
+    return {
+      version: initial.version,
+      selected: initial.players,
+      max: {{ max_players }},
+      min: {{ min_players }},
+      r: { neg: "1", allow_skip: true, timer_seconds: "", daily_double_wager_rule: "traditional" },
+      init() {
+        if (initial.rules) this.applyRules(initial.rules);
+        else if (this.version) this.applyRules(allRules[this.version]);
+      },
+      applyRules(rules) {
+        if (!rules) return;
+        this.r = {
+          neg: rules.allow_negative_scores ? "1" : "0",
+          allow_skip: !!rules.allow_skip,
+          timer_seconds: rules.timer_seconds ?? "",
+          daily_double_wager_rule: rules.daily_double_wager_rule,
+        };
+      },
+      pick(id) { this.version = String(id); this.applyRules(allRules[this.version]); },
+      toggle(id) {
+        const i = this.selected.indexOf(id);
+        if (i >= 0) this.selected.splice(i, 1);
+        else if (this.selected.length < this.max) this.selected.push(id);
+      },
+      seat(id) { return this.selected.indexOf(id) + 1; },
+      get ready() { return !!this.version && this.selected.length >= this.min && this.selected.length <= this.max; },
+    };
+  }
+</script>
+
+<div x-data="gameSetup()">
+  <h1 class="section-title">Play a game</h1>
+
+  {% if in_progress %}
+  <section class="panel panel-alert">
+    <h2>Games in progress</h2>
+    <ul class="resume-list">
+      {% for s in in_progress %}
+      <li>
+        <div><strong>{{ s.title }}</strong> <span class="muted small">· {{ s.get_status_display }} · {{ s.get_stage_display }} · {% for seat in s.seats.all %}{{ seat.player }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></div>
+        <div class="row">
+          <a class="btn btn-sm btn-gold" href="{% url 'play:host' s.pk %}">Resume</a>
+          <form method="post" action="{% url 'play:action' s.pk %}" x-data
+                @submit="if (!confirm('Abandon this game? It will not count toward stats.')) $event.preventDefault()">
+            {% csrf_token %}<input type="hidden" name="action" value="abandon">
+            <button class="btn btn-sm btn-ghost" type="submit">Abandon</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <form method="post" id="setup-form">
+    {% csrf_token %}
+    <input type="hidden" name="version" :value="version">
+    <template x-for="id in selected" :key="id"><input type="hidden" name="players" :value="id"></template>
+
+    <section class="setup-step">
+      <h2><span class="step-num">1</span> Choose a game</h2>
+      {% if games %}
+      <div class="game-pick">
+        {% for g in games %}
+        <button type="button" class="pick-card" :class="{ 'is-selected': version === '{{ g.version.pk }}' }" @click="pick({{ g.version.pk }})">
+          <strong class="pick-title">{{ g.template.title }}</strong>
+          <span class="muted small">v{{ g.version.number }}{% for t in g.template.tags.all %} · {{ t.name }}{% endfor %}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="muted">No published games yet. <a href="{% url 'games:create' %}">Create one</a> and publish it first.</p>
+      {% endif %}
+    </section>
+
+    <section class="setup-step">
+      <h2><span class="step-num">2</span> Pick {{ min_players }}–{{ max_players }} players
+        <span class="muted small" x-text="`(${selected.length} selected – tap in seating order)`"></span></h2>
+      <div class="player-pick" id="player-options">
+        {% for p in players %}{% include "play/_player_option.html" %}{% endfor %}
+      </div>
+    </section>
+  </form>
+
+  {# Quick add lives outside the main form (forms can't be nested) #}
+  <form class="quick-add inline-add" hx-post="{% url 'play:quick_add_player' %}" hx-target="#player-options" hx-swap="beforeend"
+        hx-on::after-request="if (event.detail.successful && event.detail.xhr.status === 200 && !event.detail.xhr.getResponseHeader('HX-Retarget')) { this.reset(); document.getElementById('quick-add-error').innerHTML = ''; }">
+    {% csrf_token %}
+    <label class="grow">New player
+      <input type="text" name="display_name" placeholder="Name" autocomplete="off" required maxlength="40">
+    </label>
+    <label class="color-field">Color <input type="color" name="color" value="#7FB2FF"></label>
+    <button class="btn btn-outline" type="submit">＋ Add &amp; select</button>
+    <div id="quick-add-error" class="form-errors"></div>
+  </form>
+
+  <section class="setup-step" x-show="version" x-cloak>
+    <h2><span class="step-num">3</span> Rules for this game</h2>
+    <div class="rules-grid">
+      <label>Scores
+        <select name="allow_negative_scores" form="setup-form" x-model="r.neg">
+          <option value="1">Negative scores allowed</option>
+          <option value="0">Minimum score of $0</option>
+        </select>
+      </label>
+      <label>Daily Double max wager
+        <select name="daily_double_wager_rule" form="setup-form" x-model="r.daily_double_wager_rule">
+          {% for value, label in wager_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Display timer (seconds)
+        <input type="number" name="timer_seconds" form="setup-form" min="3" max="120" placeholder="Off" x-model="r.timer_seconds">
+      </label>
+      <label class="field-check"><input type="checkbox" name="allow_skip" form="setup-form" x-model="r.allow_skip"> Host can skip questions</label>
+    </div>
+    <p class="muted small">Defaults come from the game. Changes here apply to this game only.</p>
+  </section>
+
+  <div class="launch-bar">
+    <p class="muted" x-show="!ready">
+      <span x-show="!version">Choose a game</span><span x-show="!version && selected.length < min"> and </span><span x-show="selected.length < min" x-text="`pick at least ${min} players`"></span>.
+    </p>
+    <button class="btn btn-gold btn-lg" type="submit" form="setup-form" :disabled="!ready">▶ Start game</button>
+  </div>
+</div>
+{% endblock %}

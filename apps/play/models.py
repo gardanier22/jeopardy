@@ -50,6 +50,10 @@ class GameSession(models.Model):
     content_snapshot = models.JSONField()
     rules = models.JSONField()  # PlayRules.to_dict() at launch
 
+    # What's on screen right now (open clue, wager step, Final Jeopardy step...).
+    # Shared by the host and display views; see apps/play/engine.py for its shape.
+    live_state = models.JSONField(default=dict, blank=True)
+
     # Incremented on every change so the display screen knows when to refresh.
     revision = models.PositiveIntegerField(default=0)
 

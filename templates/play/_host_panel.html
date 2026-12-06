@@ -1,0 +1,296 @@
+{% load jeopardy %}{% url 'play:action' session.pk as act %}
+<div id="host-panel" class="host" hx-target="#host-panel" hx-swap="outerHTML">
+
+  <header class="host-head">
+    <div>
+      <h1 class="host-title">{{ session.title }}</h1>
+      <p class="muted small">{{ session.get_stage_display }}{% if session.status == "paused" %} · <strong class="warn">Paused</strong>{% endif %}
+        · {% if session.rules.allow_negative_scores %}negative scores on{% else %}$0 minimum{% endif %}{% if session.rules.timer_seconds %} · {{ session.rules.timer_seconds }}s timer{% endif %}</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-sm btn-gold" onclick="openDisplay()">📺 Open TV display</button>
+      {% if session.status == "paused" %}
+        <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "resume"}'>▶ Resume</button>
+      {% else %}
+        <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "pause"}'>⏸ Pause</button>
+      {% endif %}
+      <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "end"}'
+              hx-confirm="End the game now? The current leader wins and results are saved.">End &amp; save</button>
+      <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "abandon"}'
+              hx-confirm="Abandon this game? Nothing will be saved to stats.">Abandon</button>
+    </div>
+  </header>
+
+  {% if error %}<div class="host-error" role="alert">{{ error }}</div>{% endif %}
+
+  <div class="host-main">
+    <section class="host-stage{% if session.status == 'paused' %} is-paused{% endif %}">
+      {% if session.status == "paused" %}
+        <div class="paused-banner">
+          <p>Game paused. Scores can still be adjusted.</p>
+          <button class="btn btn-gold" hx-post="{{ act }}" hx-vals='{"action": "resume"}'>▶ Resume game</button>
+        </div>
+      {% endif %}
+
+      {# ---------------- Jeopardy / Double Jeopardy ---------------- #}
+      {% if board %}
+        {% if clue %}
+          <div class="host-clue{% if clue.dd %} is-dd{% endif %}">
+            <p class="host-clue-meta">{{ clue.category }} · ${{ clue.value }}{% if clue.dd %} · <span class="badge badge-dd">DAILY DOUBLE</span>{% endif %}</p>
+
+            {% if clue.phase == "wager" %}
+              {{ dd_limits|json_script:"dd-limits" }}
+              <form class="dd-form" hx-post="{{ act }}" x-data="{ seat: null, limits: JSON.parse(document.getElementById('dd-limits').textContent) }">
+                <input type="hidden" name="action" value="dd_wager">
+                <p><strong>Who found the Daily Double?</strong></p>
+                <div class="seat-choices">
+                  {% for s in seats %}
+                    <label class="seat-choice" style="--ring: {{ s.player.color }}">
+                      <input type="radio" name="seat" value="{{ s.pk }}" x-model="seat" required> {{ s.player }} <span class="muted small">{{ s.score|money }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+                <label class="inline-field">Wager $
+                  <input type="number" name="wager" required class="input-md" :min="seat ? limits[seat][0] : 0" :max="seat ? limits[seat][1] : 0">
+                </label>
+                <p class="muted small" x-show="seat" x-text="seat ? `Allowed: $${limits[seat][0].toLocaleString()} – $${limits[seat][1].toLocaleString()}` : ''"></p>
+                <button class="btn btn-gold" type="submit">Lock in wager &amp; show clue</button>
+              </form>
+            {% else %}
+              {% if clue.dd %}<p class="muted">{{ clue.dd_player }} wagered <strong class="gold">${{ clue.wager }}</strong></p>{% endif %}
+              <p class="host-clue-text">{{ clue.clue }}</p>
+              <p class="host-response">Correct response: <strong>{{ clue.response }}</strong></p>
+              {% if timer %}{% include "play/_timer.html" %}{% endif %}
+
+              <div class="judge-grid">
+                {% for s in seats %}
+                  {% if not clue.dd or s.pk == clue.dd_seat %}
+                  <div class="judge-row{% if s.pk in clue.wrong_ids %} is-out{% endif %}" style="--ring: {{ s.player.color }}">
+                    <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
+                    {% if s.pk in clue.wrong_ids %}
+                      <span class="muted small">answered wrong</span>
+                    {% else %}
+                      <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "judge", "seat": "{{ s.pk }}", "correct": "1"}'>✓ Correct</button>
+                      <button class="btn btn-sm btn-wrong" hx-post="{{ act }}" hx-vals='{"action": "judge", "seat": "{{ s.pk }}", "correct": "0"}'>✗ Wrong</button>
+                    {% endif %}
+                  </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="row clue-actions">
+              {% if clue.phase == "open" %}
+                <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "toggle_response"}'>{% if clue.show_response %}Hide answer on TV{% else %}Show answer on TV{% endif %}</button>
+                {% if timer %}<button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "restart_timer"}'>↻ Restart timer</button>{% endif %}
+              {% endif %}
+              <button class="btn btn-sm btn-ghost push-right" hx-post="{{ act }}" hx-vals='{"action": "close", "skip": "0"}'>{% if clue.dd %}Close – no points{% else %}Nobody got it{% endif %}</button>
+              {% if session.rules.allow_skip %}
+                <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "close", "skip": "1"}'>Skip</button>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <div class="host-board" style="--cols: {{ board.cols }}">
+            {% for title in board.categories %}<div class="hb-cat">{{ title }}</div>{% endfor %}
+            {% for row in board.rows %}{% for cell in row %}
+              {% if cell is None %}<div class="hb-cell is-empty"></div>
+              {% elif cell.played %}<div class="hb-cell is-played" aria-label="played"></div>
+              {% else %}
+                <button class="hb-cell" hx-post="{{ act }}" hx-vals='{"action": "open_clue", "key": "{{ cell.key }}"}'
+                        {% if session.status == "paused" %}disabled{% endif %}>
+                  ${{ cell.value }}{% if cell.daily_double %}<span class="dd-dot" title="Daily Double (hidden on TV)"></span>{% endif %}
+                </button>
+              {% endif %}
+            {% endfor %}{% endfor %}
+          </div>
+          <div class="row board-footer">
+            <span class="muted small">{{ board.remaining }} clue{{ board.remaining|pluralize }} left · <span class="dd-dot inline"></span> = Daily Double (only you can see this)</span>
+            <button class="btn btn-gold push-right" hx-post="{{ act }}" hx-vals='{"action": "next_round"}'
+                    {% if board.remaining %}hx-confirm="{{ board.remaining }} clue{{ board.remaining|pluralize }} left. Move on anyway?"{% endif %}>
+              {% if stage == "J" %}Go to Double Jeopardy! →{% else %}Go to Final Jeopardy! →{% endif %}
+            </button>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {# ---------------- Final Jeopardy ---------------- #}
+      {% if final %}
+        <div class="host-final" x-data="{ who: null, name: '', ready: false, pass(id, n) { this.who = id; this.name = n; this.ready = false; } }">
+          <p class="host-clue-meta">Final Jeopardy! · Category: <strong>{{ final.category }}</strong></p>
+
+          {% if final.phase == "wagers" or final.phase == "responses" %}
+            <h2>{% if final.phase == "wagers" %}Private wagers{% else %}Private responses{% endif %} – pass the laptop</h2>
+            {% if final.phase == "responses" %}<p class="host-clue-text small-clue">{{ final.clue }}</p>{% endif %}
+            <ul class="pass-list">
+              {% for s in final.eligible_seats %}
+                {% with done=s.entry %}
+                <li style="--ring: {{ s.player.color }}">
+                  {% include "players/_avatar.html" with player=s.player size="sm" %} <strong>{{ s.player }}</strong>
+                  {% if final.phase == "wagers" %}
+                    {% if s.entry %}<span class="badge badge-ok">✓ Wager locked</span>
+                    {% else %}<button type="button" class="btn btn-sm btn-gold" @click="pass({{ s.pk }}, '{{ s.player|escapejs }}')">Enter wager</button>{% endif %}
+                  {% else %}
+                    {% if s.entry.response %}<span class="badge badge-ok">✓ Response locked</span>
+                    {% else %}<button type="button" class="btn btn-sm btn-gold" @click="pass({{ s.pk }}, '{{ s.player|escapejs }}')">Enter response</button>{% endif %}
+                  {% endif %}
+                </li>
+                {% endwith %}
+              {% endfor %}
+            </ul>
+            {% if final.sitting_out %}<p class="muted small">Sitting out ($0 or below): {% for s in final.sitting_out %}{{ s.player }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+
+            {% if final.phase == "wagers" %}
+              <button class="btn btn-gold" hx-post="{{ act }}" hx-vals='{"action": "final_show_clue"}' {% if not final.all_wagered %}disabled{% endif %}>Reveal the clue on TV →</button>
+            {% else %}
+              <button class="btn btn-gold" hx-post="{{ act }}" hx-vals='{"action": "final_judging"}'
+                      {% if not final.all_answered %}hx-confirm="Not everyone has answered. Reveal anyway?"{% endif %}>Reveal responses &amp; judge →</button>
+            {% endif %}
+
+            {# Private entry overlay: one player at a time, nothing else on screen #}
+            <div class="private-entry" x-show="who" x-cloak>
+              <div class="private-box">
+                <template x-if="!ready">
+                  <div>
+                    <p class="muted">Hand the laptop to</p>
+                    <p class="private-name" x-text="name"></p>
+                    <button type="button" class="btn btn-gold btn-lg" @click="ready = true">I'm <span x-text="name"></span> – continue</button>
+                    <p><button type="button" class="link-small" @click="who = null">Cancel</button></p>
+                  </div>
+                </template>
+                <template x-if="ready">
+                  <form hx-post="{{ act }}" autocomplete="off" x-init="htmx.process($el); $nextTick(() => $el.querySelector('.private-input').focus())">
+                    <input type="hidden" name="seat" :value="who">
+                    {% if final.phase == "wagers" %}
+                      <input type="hidden" name="action" value="final_wager">
+                      <p class="private-name" x-text="name"></p>
+                      <p>Category: <strong>{{ final.category }}</strong></p>
+                      {% for s in final.eligible_seats %}<p class="muted" x-show="who === {{ s.pk }}">You have <strong class="gold">{{ s.score|money }}</strong>. Wager $0 – {{ s.score|money }}.</p>{% endfor %}
+                      <input type="number" name="wager" min="0" required class="private-input" placeholder="Your wager">
+                      <button class="btn btn-gold btn-lg" type="submit">Lock in wager</button>
+                    {% else %}
+                      <input type="hidden" name="action" value="final_response">
+                      <p class="private-name" x-text="name"></p>
+                      <input type="text" name="response" maxlength="300" required class="private-input" placeholder="What is…?">
+                      <button class="btn btn-gold btn-lg" type="submit">Lock in response</button>
+                    {% endif %}
+                    <p><button type="button" class="link-small" @click="who = null">Cancel</button></p>
+                  </form>
+                </template>
+              </div>
+            </div>
+
+          {% elif final.phase == "clue" %}
+            <p class="host-clue-text">{{ final.clue }}</p>
+            <p class="muted small">The correct response stays hidden here until judging, because this screen gets passed around.</p>
+            {% if timer %}{% include "play/_timer.html" %}{% endif %}
+            <div class="row">
+              {% if timer %}<button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "restart_timer"}'>↻ Restart timer</button>{% endif %}
+              <button class="btn btn-gold" hx-post="{{ act }}" hx-vals='{"action": "final_collect"}'>Time's up – collect responses →</button>
+            </div>
+
+          {% elif final.phase == "judging" %}
+            <p class="host-clue-text small-clue">{{ final.clue }}</p>
+            <p class="host-response">Correct response: <strong>{{ final.response }}</strong></p>
+            <div class="judge-grid">
+              {% for s in final.eligible_seats %}
+              <div class="judge-row final-judge" style="--ring: {{ s.player.color }}">
+                <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
+                <span class="final-answer">“{{ s.entry.response }}” · wagered <strong class="gold">${{ s.entry.wager }}</strong></span>
+                {% if s.entry.is_correct is None %}
+                  <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "1"}'>✓ Correct</button>
+                  <button class="btn btn-sm btn-wrong" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "0"}'>✗ Wrong</button>
+                {% elif s.entry.is_correct %}<span class="badge badge-ok">Correct</span>
+                {% else %}<span class="badge badge-bad">Wrong</span>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            <button class="btn btn-gold btn-lg" hx-post="{{ act }}" hx-vals='{"action": "final_finish"}' {% if not final.all_judged %}disabled{% endif %}>🏆 Finish game &amp; save results</button>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {# ---------------- Sudden Death ---------------- #}
+      {% if sudden %}
+        <div class="host-sudden">
+          <p class="host-clue-meta">Sudden Death · everyone finished at $0 or below · first correct answer wins</p>
+          {% if sudden.question %}
+            <p class="host-clue-text">{{ sudden.question.clue }}</p>
+            <p class="host-response">Correct response: <strong>{{ sudden.question.response }}</strong></p>
+            {% if timer %}{% include "play/_timer.html" %}{% endif %}
+            <div class="judge-grid">
+              {% for s in seats %}
+              <div class="judge-row" style="--ring: {{ s.player.color }}">
+                <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
+                <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "sd_winner", "seat": "{{ s.pk }}"}'
+                        hx-confirm="{{ s.player }} answered correctly and wins the game?">✓ Got it – wins!</button>
+              </div>
+              {% endfor %}
+            </div>
+            <div class="row clue-actions">
+              <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "toggle_response"}'>{% if sudden.show_response %}Hide answer on TV{% else %}Show answer on TV{% endif %}</button>
+              {% if sudden.has_more %}<button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "sd_next"}'>Everyone missed – next question</button>{% endif %}
+            </div>
+          {% else %}
+            <p class="muted">No Sudden Death question {% if sudden.number > 1 %}left{% else %}saved with this game{% endif %}. Type one in:</p>
+          {% endif %}
+
+          <details class="custom-q" {% if not sudden.question %}open{% endif %}>
+            <summary>Ask your own question instead</summary>
+            <form hx-post="{{ act }}" class="stack">
+              <input type="hidden" name="action" value="sd_custom">
+              <textarea name="clue" rows="2" placeholder="Question" required></textarea>
+              <input type="text" name="response" placeholder="Correct response" required maxlength="300">
+              <button class="btn btn-sm btn-gold" type="submit">Show on TV</button>
+            </form>
+          </details>
+          <button class="btn btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "sd_no_winner"}'
+                  hx-confirm="End with no winner? Everyone gets a loss.">Everyone missed – end with no winner</button>
+        </div>
+      {% endif %}
+    </section>
+
+    {# ---------------- Scoreboard + corrections ---------------- #}
+    <aside class="host-side">
+      <h2>Scores</h2>
+      <ul class="host-scores">
+        {% for s in seats %}
+        <li class="{% if s.is_leader %}is-leader{% endif %}" style="--ring: {{ s.player.color }}" x-data="{ open: false }">
+          <div class="hs-row">
+            {% include "players/_avatar.html" with player=s.player size="sm" %}
+            <span class="hs-name">{{ s.player }}{% if s.is_leader %} 👑{% endif %}</span>
+            <span class="hs-score{% if s.score < 0 %} neg{% endif %}">{{ s.score|money }}</span>
+            <button type="button" class="link-small" @click="open = !open" :aria-expanded="open">±</button>
+          </div>
+          <div class="hs-adjust" x-show="open" x-cloak>
+            <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "adjust", "seat": "{{ s.pk }}", "delta": "-200"}'>−200</button>
+            <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "adjust", "seat": "{{ s.pk }}", "delta": "-100"}'>−100</button>
+            <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "adjust", "seat": "{{ s.pk }}", "delta": "100"}'>+100</button>
+            <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "adjust", "seat": "{{ s.pk }}", "delta": "200"}'>+200</button>
+            <form hx-post="{{ act }}" class="row custom-adjust">
+              <input type="hidden" name="action" value="adjust"><input type="hidden" name="seat" value="{{ s.pk }}">
+              <input type="number" name="delta" placeholder="± amount" required class="input-md">
+              <button class="btn btn-sm btn-outline" type="submit">Apply</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if undo_target %}
+      <button class="btn btn-sm btn-outline undo-btn" hx-post="{{ act }}" hx-vals='{"action": "undo"}'>
+        ↶ Undo {% if undo_target.delta >= 0 %}+{% endif %}{{ undo_target.delta }} for {{ undo_target.seat.player }} <span class="muted small">({{ undo_target.get_kind_display|lower }})</span>
+      </button>
+      {% endif %}
+
+      {% if recent_events %}
+      <h3 class="muted small">Recent scoring</h3>
+      <ol class="event-log">
+        {% for e in recent_events %}
+          <li class="{% if e.reverses_id %}is-correction{% endif %}"><span class="{% if e.delta < 0 %}neg{% else %}pos{% endif %}">{% if e.delta >= 0 %}+{% endif %}{{ e.delta }}</span> {{ e.seat.player }} <span class="muted">· {{ e.get_kind_display|lower }}</span></li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </aside>
+  </div>
+</div>

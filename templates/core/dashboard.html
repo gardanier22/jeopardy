@@ -15,7 +15,7 @@
   <h2>Game in progress</h2>
   <ul class="list">
     {% for s in resume_sessions %}
-      <li><strong>{{ s.title }}</strong> · {{ s.get_status_display }} · {{ s.get_stage_display }}</li>
+      <li><a href="{% url 'play:host' s.pk %}"><strong>{{ s.title }}</strong></a> · {{ s.get_status_display }} · {{ s.get_stage_display }}</li>
     {% endfor %}
   </ul>
 </section>
@@ -43,7 +43,7 @@
       <ul class="list">
         {% for s in recent_sessions %}
           <li>
-            <strong>{{ s.title }}</strong> · {{ s.ended_at|date:"M j, Y" }}
+            <a href="{% url 'play:results' s.pk %}"><strong>{{ s.title }}</strong></a> · {{ s.ended_at|date:"M j, Y" }}
             <span class="muted">–
               {% for seat in s.seats.all %}{% if seat.is_winner %}🏆 {{ seat.player }} {% endif %}{% endfor %}
             </span>

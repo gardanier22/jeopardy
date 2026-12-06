@@ -4,8 +4,7 @@ A self-hosted Jeopardy!-style game show for family game nights. Build your own g
 a library of them, run live games from a laptop with the board on the TV, and keep a
 permanent all-time leaderboard.
 
-> **Status:** Phase 3 in progress – players, game builder, library and sound settings are done;
-> live gameplay is next.
+> **Status:** Phase 3 of 6 complete – the full game is playable. Leaderboard and statistics are next.
 > See the [roadmap](docs/ARCHITECTURE.md#12-development-roadmap).
 
 ![CI](https://github.com/OWNER/family-jeopardy/actions/workflows/ci.yml/badge.svg)
@@ -19,6 +18,15 @@ permanent all-time leaderboard.
 - **Game library:** search, tags, duplicate, archive, version history, read-only board preview
 - **Reuse content:** copy any category from a published game into a new one
 - **Settings:** upload, preview, switch and delete sound clips for the speaker button
+- **Game setup:** pick a game, tap 2–6 players in seating order, add a new player on the spot,
+  adjust rules for tonight
+- **Host screen:** click a clue, mark each player right or wrong, Daily Double wagers, skip,
+  one-click undo, quick score adjustments, pause/resume, end & save, abandon
+- **TV display:** full-screen board, clue reveals, Daily Double splash, countdown timer,
+  live scoreboard with the leader highlighted, winner screen – stays in sync automatically
+- **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
+  responses; dramatic one-by-one reveals
+- **Sudden Death:** if everyone finishes at $0 or below – exactly one winner, or no winner
 - Complete data model for games, versions, rounds, categories, clues, players, sessions and scores
 - Game versioning: published games are locked; edits create a new version so history never changes
 - Customizable board shapes (1–8 categories × 1–8 clues), point values, and Daily Double counts
@@ -28,11 +36,10 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 94 automated tests; GitHub Actions CI on PostgreSQL
+- 132 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
-Game setup and launch, live host and TV display views, scoring, Daily Doubles, Final Jeopardy!,
-Sudden Death, then leaderboard, statistics, history and animations.
+All-time leaderboard, player statistics, head-to-head records, game history, post-game corrections.
 
 ## Screenshots
 
@@ -134,6 +141,13 @@ Open <http://localhost:8000> and sign in. The admin screens are at <http://local
 Stop the server with `Ctrl+C`. Your data stays in PostgreSQL between runs and restarts.
 
 **Next time:** `cd` to the folder, run `.\.venv\Scripts\Activate.ps1`, then `python manage.py runserver`.
+
+### Playing on a TV
+
+1. Connect the laptop to the TV (HDMI) and set Windows to **Extend** the display (`Win + P`).
+2. Start a game, then click **📺 Open TV display** on the host screen.
+3. Drag that window onto the TV and click **⛶ Full screen** in its corner.
+4. Run the game from the host screen on the laptop. The TV updates by itself.
 
 ---
 

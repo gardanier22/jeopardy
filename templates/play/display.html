@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ session.title }} · TV</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/display.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
+  <script src="{% static 'js/game.js' %}" defer></script>
+</head>
+<body class="tv" x-data="{ full: !!document.fullscreenElement }" @fullscreenchange.document="full = !!document.fullscreenElement">
+  <div class="tv-corner">
+    <button type="button" class="tv-full" x-show="!full" @click="document.documentElement.requestFullscreen()">⛶ Full screen</button>
+    {% include "core/_sound_button.html" %}
+  </div>
+
+  {% include "play/_display_stage.html" %}
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      animateOnChange(document);
+      const channel = gameChannel({{ session.pk }});
+      if (channel) channel.onmessage = () => htmx.trigger(document.body, "refresh");
+      document.body.addEventListener("htmx:afterSwap", (e) => animateOnChange(e.detail.elt.parentElement || document));
+    });
+  </script>
+</body>
+</html>

@@ -95,7 +95,10 @@ family-jeopardy/
 │  │   ├─ builder.py    saves the whole builder page in one transaction
 │  │   └─ importers.py  load a game from JSON
 │  └─ play/           live + historical sessions, score ledger
-│      └─ services.py   session lifecycle (scoring engine arrives in Phase 3)
+│      ├─ services.py   create / start a session (2–6 player checks, snapshot)
+│      ├─ engine.py     every host action: clues, judging, Daily Doubles, undo,
+│      │                rounds, Final Jeopardy, Sudden Death, pause/end, results
+│      └─ presenters.py turns a session into what the host and TV screens show
 ├─ templates/         shared layout + pages
 ├─ static/            CSS, bundled JS and fonts
 ├─ demo_data/         sample players + games (JSON)
@@ -192,11 +195,22 @@ older sessions keep loading.
 * **Wrong:** − clue value (floored at $0 if negatives are off); clue stays open for others.
 * **No one / skip:** host closes the clue with no points (`unanswered` or `skipped`).
 
+### Daily Doubles
+* Only the player who found it answers. Wager limits: minimum $5 (or $0 if their maximum is
+  under $5); maximum per the game's rule (traditional = greater of score or the round's top value).
+* The TV shows a Daily Double splash; Daily Double locations are visible only on the host screen.
+
+### Undo
+* **Undo** reverses the latest score change with a correction entry (history is kept).
+* Undoing a correct answer reopens that clue; undoing a wrong answer lets that player answer again;
+  undoing a Final Jeopardy judgement un-judges that player.
+
 ### Final Jeopardy
 * Players with **$0 or less sit out** – they cannot wager.
-* Eligible players enter wager + response privately on the laptop, one at a time; earlier
-  entries are hidden. Wager range: 0 to current score.
-* Host reveals the correct response and judges each player; wagers apply automatically.
+* Order: category shown → private wagers (pass the laptop) → clue revealed (timer) → private
+  responses (pass the laptop) → host reveals and judges each player → finish.
+* Wager range: $0 to current score. Entries are locked once submitted and never shown to the next player.
+* The correct response is hidden on the host screen until judging, because the laptop is passed around.
 
 ### Sudden Death (new game-ending path)
 Triggered when **every player finishes Double Jeopardy at $0 or below**.
@@ -245,11 +259,12 @@ winner, the player who answered correctly (rank 1); others ranked by score. `no_
 ## 8. Live game screens and sync
 
 * **Host view** (laptop) and **Display view** (TV) are separate pages for the same session.
-* **Step 1 (Phase 3/5):** both windows on the same laptop (TV as extended display) sync
+* **Same laptop (TV as extended display):** the host page tells the display window to refresh
   instantly through the browser's `BroadcastChannel` API.
-* **Step 2 (built in, same phase):** the display also polls a tiny endpoint returning the
-  session `revision` every ~1 s and refreshes when it changes. This works from any device on
-  the home network – no WebSockets, Redis or paid services.
+* **Any device on the home network:** the display also checks every second whether
+  `session.revision` changed; the server answers `204 No Content` when nothing changed, so it's cheap.
+  No WebSockets, Redis or paid services.
+* Both screens render from `presenters.context()`, so they always agree.
 * Upgrade path: swap polling for Server-Sent Events or WebSockets later without changing the
   data model, because every change already increments `revision`.
 
@@ -298,7 +313,7 @@ winner, the player who answered correctly (rank 1); others ranked by score. `no_
 | 1 | Planning and decisions | ✅ Done |
 | 2 | Project setup: settings, models, constraints, migrations, admin, login, demo mode, dashboard shell, sound button, demo data, tests, CI | ✅ Done |
 | 3a | Players UI, game builder + library + versions + category reuse, settings/sounds | ✅ Done |
-| 3b | Game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | Next |
-| 4 | Results, leaderboard, stats, head-to-head, history pages, corrections, backup script | |
+| 3b | Game setup, live host + display views, scoring engine, Daily Doubles, Final Jeopardy, Sudden Death, pause/resume/end | ✅ Done |
+| 4 | Leaderboard, stats, head-to-head, history pages, post-game corrections, backup script | Next |
 | 5 | Visual polish, animations, TV mode, sync from other devices, mobile, full playtest | |
 | 6 | Docs, screenshots, production settings, optional public demo | |

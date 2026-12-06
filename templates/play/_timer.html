@@ -1,0 +1,4 @@
+<div class="timer" x-data="countdown('{{ timer.started }}', {{ timer.seconds }}, '{{ server_now }}')" :class="{ 'is-done': remaining === 0 }">
+  <div class="timer-bar"><span :style="`width: ${pct}%`"></span></div>
+  <span class="timer-num" x-text="remaining"></span>
+</div>

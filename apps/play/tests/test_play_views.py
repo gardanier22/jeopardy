@@ -1,0 +1,134 @@
+import pytest
+from django.urls import reverse
+
+from apps.play.models import GameSession
+from apps.play.services import create_session, start_session
+from apps.players.models import Player
+
+pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture
+def host_client(client, host):
+    client.force_login(host)
+    return client
+
+
+@pytest.fixture
+def live(published_version, make_players):
+    return start_session(create_session(published_version, make_players(3), {"timer_seconds": None}))
+
+
+def _setup_post(version, players, **extra):
+    data = {
+        "version": version.pk, "players": [p.pk for p in players],
+        "allow_negative_scores": "1", "allow_skip": "on", "timer_seconds": "",
+        "daily_double_wager_rule": "traditional",
+    }
+    data.update(extra)
+    return data
+
+
+# --- Setup ------------------------------------------------------------------
+
+
+def test_setup_page_lists_published_games_and_active_players(host_client, published_version, make_players):
+    make_players(2)
+    Player.objects.create(display_name="Hidden", is_archived=True)
+    html = host_client.get(reverse("play:setup")).content.decode()
+    assert "Demo: Quick Winter Game" in html and "Player 1" in html and "Hidden" not in html
+
+
+def test_start_game_in_seating_order_with_rules(host_client, published_version, make_players):
+    a, b, c = make_players(3)
+    response = host_client.post(reverse("play:setup"), _setup_post(published_version, [c, a, b], timer_seconds="20"))
+    session = GameSession.objects.get()
+    assert response["Location"] == reverse("play:host", args=[session.pk])
+    assert session.status == "active"
+    assert [s.player for s in session.seats.order_by("seat")] == [c, a, b]
+    assert session.rules["allow_negative_scores"] is True and session.rules["timer_seconds"] == 20
+
+
+@pytest.mark.parametrize("count", [1, 7])
+def test_setup_rejects_wrong_player_count(host_client, published_version, make_players, count):
+    response = host_client.post(reverse("play:setup"), _setup_post(published_version, make_players(count)))
+    assert response.status_code == 200 and not GameSession.objects.exists()
+    assert "between 2 and 6 players" in response.content.decode()
+
+
+def test_setup_rejects_duplicate_player_ids(host_client, published_version, make_players):
+    a, b = make_players(2)
+    data = _setup_post(published_version, [a, b])
+    data["players"] = [a.pk, a.pk, b.pk]
+    host_client.post(reverse("play:setup"), data)
+    assert not GameSession.objects.exists()
+
+
+def test_setup_rejects_drafts(host_client, published_version, make_players):
+    from apps.games.services import start_new_version
+
+    draft = start_new_version(published_version)
+    host_client.post(reverse("play:setup"), _setup_post(draft, make_players(2)))
+    assert not GameSession.objects.exists()
+
+
+def test_quick_add_player_from_setup(host_client):
+    response = host_client.post(reverse("play:quick_add_player"), {"display_name": "Aunt May", "color": "#FF6B6B"})
+    assert response.status_code == 200 and "Aunt May" in response.content.decode()
+    duplicate = host_client.post(reverse("play:quick_add_player"), {"display_name": "aunt may", "color": "#FF6B6B"})
+    assert duplicate["HX-Retarget"] == "#quick-add-error"
+    assert Player.objects.count() == 1
+
+
+# --- Host actions -----------------------------------------------------------
+
+
+def test_host_action_returns_panel_and_reports_errors(host_client, live):
+    url = reverse("play:action", args=[live.pk])
+    html = host_client.post(url, {"action": "open_clue", "key": "J-1-0"}, HTTP_HX_REQUEST="true").content.decode()
+    assert "Six-sided ice crystals" in html and "What are snowflakes?" in html
+    html = host_client.post(url, {"action": "open_clue", "key": "J-1-1"}, HTTP_HX_REQUEST="true").content.decode()
+    assert "Finish the open clue first" in html
+    html = host_client.post(url, {"action": "bogus"}, HTTP_HX_REQUEST="true").content.decode()
+    assert "Unknown action" in html
+
+
+def test_host_action_without_javascript_redirects(host_client, live):
+    response = host_client.post(reverse("play:action", args=[live.pk]), {"action": "pause"})
+    assert response["Location"] == reverse("play:host", args=[live.pk])
+    live.refresh_from_db()
+    assert live.status == "paused"
+
+
+def test_finishing_redirects_to_results(host_client, live):
+    response = host_client.post(reverse("play:action", args=[live.pk]), {"action": "end"}, HTTP_HX_REQUEST="true")
+    assert response["HX-Redirect"] == reverse("play:results", args=[live.pk])
+    page = host_client.get(reverse("play:results", args=[live.pk])).content.decode()
+    assert "Final standings" in page
+    assert host_client.get(reverse("play:host", args=[live.pk]))["Location"] == reverse("play:results", args=[live.pk])
+
+
+def test_get_cannot_trigger_actions(host_client, live):
+    assert host_client.get(reverse("play:action", args=[live.pk]) + "?action=end").status_code == 405
+
+
+# --- Display ----------------------------------------------------------------
+
+
+def test_display_fragment_only_sends_changes(host_client, live):
+    url = reverse("play:display_fragment", args=[live.pk])
+    live.refresh_from_db()
+    assert host_client.get(url, {"rev": live.revision}).status_code == 204
+    host_client.post(reverse("play:action", args=[live.pk]), {"action": "open_clue", "key": "J-1-0"})
+    response = host_client.get(url, {"rev": live.revision})
+    assert response.status_code == 200 and "SIX-SIDED" not in response.content.decode()  # CSS uppercases
+    assert "Six-sided ice crystals" in response.content.decode()
+
+
+def test_display_hides_daily_double_location_and_responses(host_client, live):
+    html = host_client.get(reverse("play:display", args=[live.pk])).content.decode()
+    assert "dd-dot" not in html and "What is" not in html
+
+
+def test_display_requires_login(client, live):
+    assert client.get(reverse("play:display", args=[live.pk])).status_code == 302
