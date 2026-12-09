@@ -99,3 +99,23 @@ def test_get_requests_cannot_change_data(host_client):
     player = Player.objects.create(display_name="Elise")
     assert host_client.get(reverse("players:archive", args=[player.pk])).status_code == 405
     assert host_client.get(reverse("players:delete", args=[player.pk])).status_code == 405
+
+
+def test_edit_player_bio(host_client):
+    player = Player.objects.create(display_name="Elise")
+    host_client.post(
+        reverse("players:edit", args=[player.pk]),
+        {"display_name": "Elise", "color": "#5BE39B", "bio": "  A nurse who never misses a Daily Double.  "},
+    )
+    player.refresh_from_db()
+    assert player.bio == "A nurse who never misses a Daily Double."
+
+
+def test_bio_length_limited(host_client):
+    player = Player.objects.create(display_name="Jake")
+    response = host_client.post(
+        reverse("players:edit", args=[player.pk]), {"display_name": "Jake", "color": "#5BE39B", "bio": "x" * 501}
+    )
+    assert response.status_code == 200
+    player.refresh_from_db()
+    assert player.bio == ""

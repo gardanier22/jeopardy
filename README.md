@@ -13,7 +13,10 @@ permanent all-time leaderboard.
 ## Features
 
 **Available now**
-- **Players:** add family members in one line, optional photo and color, archive without losing history
+- **Players:** add family members in one line, optional photo, color and host-only contestant bio,
+  archive without losing history
+- **Contestant intros:** a 🎤 Intros panel on the host screen lists tonight's players with their bios to
+  read aloud; tap any name on the host scoreboard to see that player's bio (never shown on the TV)
 - **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
   optional Sudden Death questions, live checklist of what's left before publishing
 - **Game library:** search, tags, duplicate, archive, version history, read-only board preview
@@ -51,7 +54,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 168 automated tests; GitHub Actions CI on PostgreSQL
+- 172 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

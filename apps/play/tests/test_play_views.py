@@ -221,3 +221,34 @@ def test_delete_buttons_ask_for_confirmation(host_client, live):
     for url in (reverse("stats:history"), reverse("play:results", args=[live.pk])):
         html = host_client.get(url).content.decode()
         assert "Delete game" in html and "confirm(" in html and "cannot be undone" in html
+
+
+# --- Contestant bios (host only) --------------------------------------------
+
+
+def test_bios_show_on_host_screen_only_for_seated_players(host_client, live):
+    seated = [s.player for s in live.seats.order_by("seat")]
+    seated[0].bio = "Our returning champion is a software engineer from Chicago, Illinois."
+    seated[0].save()
+    outsider = Player.objects.create(display_name="Not Playing", bio="Should never appear tonight.")
+
+    html = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
+    assert "software engineer from Chicago" in html and "Meet tonight" in html
+    assert "Should never appear tonight" not in html and outsider.display_name not in html
+    assert html.count("No bio yet.") >= 2  # the other seated players
+
+    # Still there after a host action re-renders the panel.
+    panel = host_client.post(
+        reverse("play:action", args=[live.pk]), {"action": "open_clue", "key": "J-0-0"}, HTTP_HX_REQUEST="true"
+    ).content.decode()
+    assert "software engineer from Chicago" in panel
+
+
+def test_bios_never_reach_the_tv(host_client, live):
+    seat = live.seats.first()
+    seat.player.bio = "Secret host notes"
+    seat.player.save()
+    assert "Secret host notes" not in host_client.get(reverse("play:display", args=[live.pk])).content.decode()
+    live.refresh_from_db()
+    frag = host_client.get(reverse("play:display_fragment", args=[live.pk]), {"rev": -1}).content.decode()
+    assert "Secret host notes" not in frag

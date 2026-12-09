@@ -15,6 +15,11 @@ class Player(models.Model):
         upload_to="avatars/", blank=True, validators=[validate_avatar_file]
     )
     color = models.CharField(max_length=7, default="#F5C518", validators=[hex_color])
+    bio = models.TextField(
+        max_length=500,
+        blank=True,
+        help_text="Host-only contestant intro, read aloud at the start of a game. Never shown on the TV.",
+    )
     is_archived = models.BooleanField(
         default=False,
         help_text="Archived players are hidden from setup but keep their history.",

@@ -291,6 +291,11 @@ computed in the presenter), one-time round splash and board fill-in, answer reve
 Final Jeopardy flips, score flashes and confetti – all CSS, no animation library, and all disabled
 under the OS "reduce motion" setting.
 
+### Contestant bios
+`Player.bio` (≤500 characters) is rendered only by the host panel (🎤 Intros list and the
+tap-a-name popover on the host scoreboard), and only for players seated in that session. The TV
+templates never reference it, and a test asserts bios never appear in the display output.
+
 ### Host safety
 While a host action is in flight the panel ignores further clicks (`hx-indicator` + `hx-sync drop`),
 so a double-tap can't score twice. Each scoring action shows a short toast (e.g. "+$400 Sam").

@@ -9,6 +9,31 @@
         · {% if session.rules.allow_negative_scores %}negative scores on{% else %}$0 minimum{% endif %}{% if session.rules.timer_seconds %} · {{ session.rules.timer_seconds }}s timer{% endif %}</p>
     </div>
     <div class="row">
+      <div x-data="{ intros: false }" @keydown.escape.window="intros = false">
+        <button type="button" class="btn btn-sm btn-outline" @click="intros = true" title="Contestant bios – only on your screen">🎤 Intros</button>
+        <div class="modal" x-show="intros" x-cloak>
+          <div class="modal-box intros-box" @click.outside="intros = false" role="dialog" aria-label="Contestant introductions">
+            <div class="modal-head">
+              <h2>Meet tonight's contestants</h2>
+              <button type="button" class="link-button" @click="intros = false" aria-label="Close">✕</button>
+            </div>
+            <p class="muted small">Only on your screen – never shown on the TV.</p>
+            <ol class="intro-list">
+              {% for s in seats %}
+              <li style="--ring: {{ s.player.color }}">
+                {% include "players/_avatar.html" with player=s.player size="md" %}
+                <div>
+                  {% if s.player.bio %}<p class="intro-bio">{{ s.player.bio|linebreaksbr }}</p>
+                  {% else %}<p class="muted small">No bio yet.</p>{% endif %}
+                  <p class="intro-name">…{{ s.player }}!</p>
+                  <a class="link-small" href="{% url 'players:edit' s.player.pk %}" target="_blank" rel="noopener">{% if s.player.bio %}Edit bio{% else %}Add a bio{% endif %} (opens in a new tab)</a>
+                </div>
+              </li>
+              {% endfor %}
+            </ol>
+          </div>
+        </div>
+      </div>
       <div class="tv-open" x-data="{ more: false }">
         <button type="button" class="btn btn-sm btn-gold" onclick="openDisplay()">📺 Open TV display</button>
         <button type="button" class="link-small" @click="more = !more">other device?</button>
@@ -274,14 +299,19 @@
     {# ---------------- Scoreboard + corrections ---------------- #}
     <aside class="host-side">
       <h2>Scores</h2>
+      <p class="muted small hs-hint">Tap a name for their bio.</p>
       <ul class="host-scores">
         {% for s in seats %}
-        <li class="{% if s.is_leader %}is-leader{% endif %}" style="--ring: {{ s.player.color }}" x-data="{ open: false }">
+        <li class="{% if s.is_leader %}is-leader{% endif %}" style="--ring: {{ s.player.color }}" x-data="{ open: false, bio: false }">
           <div class="hs-row">
             {% include "players/_avatar.html" with player=s.player size="sm" %}
-            <span class="hs-name">{{ s.player }}{% if s.is_leader %} 👑{% endif %}</span>
+            <button type="button" class="hs-name" @click="bio = !bio" :aria-expanded="bio" title="Show {{ s.player }}'s bio">{{ s.player }}{% if s.is_leader %} 👑{% endif %}</button>
             <span class="hs-score{% if s.score < 0 %} neg{% endif %}">{{ s.score|money }}</span>
             <button type="button" class="link-small" @click="open = !open" :aria-expanded="open">±</button>
+          </div>
+          <div class="hs-bio" x-show="bio" x-cloak>
+            {% if s.player.bio %}{{ s.player.bio|linebreaksbr }}{% else %}<span class="muted">No bio yet.</span>{% endif %}
+            <a class="link-small" href="{% url 'players:edit' s.player.pk %}" target="_blank" rel="noopener">{% if s.player.bio %}Edit{% else %}Add one{% endif %}</a>
           </div>
           <div class="hs-adjust" x-show="open" x-cloak>
             <button class="btn btn-sm btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "adjust", "seat": "{{ s.pk }}", "delta": "-200"}'>−200</button>

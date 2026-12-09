@@ -531,3 +531,16 @@ code.copy { display: block; padding: .5rem .7rem; margin-bottom: .5rem; color: v
   .history-item .delete-game { position: static; margin-top: .4rem; }
   .history-item .history-card { padding-right: 1.1rem; }
 }
+
+/* Contestant bios (host only) */
+button.hs-name { background: none; border: 0; padding: 0; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; margin-right: auto; text-decoration: underline dotted rgba(255,255,255,.35); text-underline-offset: 3px; }
+button.hs-name:hover { color: var(--gold); }
+.hs-hint { margin: -.3rem 0 .5rem; }
+.hs-bio { margin-top: .45rem; padding: .5rem .6rem; border-radius: 6px; background: rgba(0,0,0,.25); font-size: .88rem; line-height: 1.4; display: grid; gap: .3rem; }
+.intros-box { width: min(760px, 100%); }
+.intro-list { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .8rem; counter-reset: intro; }
+.intro-list li { --ring: var(--gold); display: flex; gap: 1rem; align-items: flex-start; padding: .8rem 1rem; border-radius: 10px; background: rgba(255,255,255,.04); border-left: 4px solid var(--ring); }
+.intro-list li > div { display: grid; gap: .3rem; }
+.intro-list p { margin: 0; }
+.intro-bio { font-size: 1.05rem; line-height: 1.45; }
+.intro-name { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); }
