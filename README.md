@@ -15,8 +15,9 @@ permanent all-time leaderboard.
 **Available now**
 - **Players:** add family members in one line, optional photo, color and host-only contestant bio,
   archive without losing history
-- **Contestant intros:** a 🎤 Intros panel on the host screen lists tonight's players with their bios to
-  read aloud; tap any name on the host scoreboard to see that player's bio (never shown on the TV)
+- **Contestant intros:** 🎤 Start intros puts each contestant's photo and name on the TV, one at a time
+  in seating order, while the host reads their bio (bios never appear on the TV); Next / Back, then
+  the board appears with the round splash. Tap any name on the host scoreboard for their bio anytime
 - **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
   live checklist of what's left before publishing
 - **Game library:** search, tags, duplicate, archive, version history, read-only board preview
@@ -33,7 +34,7 @@ permanent all-time leaderboard.
   and board fill-in at the start of each round, scores flash green/red when they change,
   Final Jeopardy! answers flip in one by one, confetti for the winner
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
-  responses; dramatic one-by-one reveals. If nobody is above $0 after Double Jeopardy!, the
+  responses; show-style reveals – each player's answer first, then their wager when judged (or both at once). If nobody is above $0 after Double Jeopardy!, the
   highest score wins
 - **All-time leaderboard:** ranked by wins with games played and win % alongside; sort by
   win %, total points, average, best game or longest streak; all-time champion banner
@@ -54,7 +55,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 173 automated tests; GitHub Actions CI on PostgreSQL
+- 177 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

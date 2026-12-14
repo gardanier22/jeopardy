@@ -233,7 +233,7 @@ def test_bios_show_on_host_screen_only_for_seated_players(host_client, live):
     outsider = Player.objects.create(display_name="Not Playing", bio="Should never appear tonight.")
 
     html = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
-    assert "software engineer from Chicago" in html and "Meet tonight" in html
+    assert "software engineer from Chicago" in html and "Start intros" in html
     assert "Should never appear tonight" not in html and outsider.display_name not in html
     assert html.count("No bio yet.") >= 2  # the other seated players
 
@@ -263,3 +263,69 @@ def test_tv_tells_players_to_make_their_wagers(host_client, live):
     engine.next_round(live)
     html = host_client.get(reverse("play:display", args=[live.pk])).content.decode()
     assert "Players, make your wagers!" in html and "making their wagers" not in html
+
+
+
+# --- TV introductions and Final Jeopardy two-step reveal --------------------
+
+
+def test_intros_walk_through_contestants_on_tv_in_picking_order(host_client, live):
+    seats = list(live.seats.order_by("seat"))
+    seats[1].player.bio = "Second contestant bio"
+    seats[1].player.save()
+    act = reverse("play:action", args=[live.pk])
+    tv = reverse("play:display", args=[live.pk])
+
+    host_client.post(act, {"action": "intro_start"})
+    assert seats[0].player.display_name in host_client.get(tv).content.decode()
+    assert "Introducing" in host_client.get(tv).content.decode()
+
+    host_client.post(act, {"action": "intro_next"})
+    tv_html = host_client.get(tv).content.decode()
+    host_html = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
+    assert "contestant 2 of 3" in tv_html and "Second contestant bio" not in tv_html  # bio stays on host
+    assert "Second contestant bio" in host_html and "2 of 3" in host_html
+
+    # The board can't be used mid-intro.
+    html = host_client.post(act, {"action": "open_clue", "key": "J-0-0"}, HTTP_HX_REQUEST="true").content.decode()
+    assert "Finish the introductions first" in html
+
+    host_client.post(act, {"action": "intro_next"})
+    host_client.post(act, {"action": "intro_next"})  # past the last one -> back to the board
+    live.refresh_from_db()
+    assert "intro" not in live.live_state and live.live_state["intros_done"] == 1
+    assert "Introducing" not in host_client.get(tv).content.decode()
+
+
+def test_final_answer_then_wager_reveal(host_client, live):
+    from apps.play import engine
+    from apps.play.models import FinalEntry
+
+    a, b, c = live.seats.order_by("seat")
+    engine.adjust_score(live, a.pk, 1000)
+    engine.adjust_score(live, b.pk, 600)
+    engine.next_round(live)
+    engine.next_round(live)
+    engine.submit_final_wager(live, a.pk, 400)
+    engine.submit_final_wager(live, b.pk, 250)
+    engine.show_final_clue(live)
+    engine.collect_final_responses(live)
+    engine.submit_final_response(live, a.pk, "What is Hanukkah?")
+    engine.submit_final_response(live, b.pk, "What is Kwanzaa?")
+    engine.start_final_judging(live)
+    act = reverse("play:action", args=[live.pk])
+    tv = reverse("play:display", args=[live.pk])
+
+    host_client.post(act, {"action": "final_show", "seat": a.pk})
+    html = host_client.get(tv).content.decode()
+    assert "What is Hanukkah?" in html and "Wager: ?" in html and "$400" not in html
+
+    host_client.post(act, {"action": "final_judge", "seat": a.pk, "correct": "1"})
+    html = host_client.get(tv).content.decode()
+    assert "+$400" in html and "Wager: ?" not in html
+
+    # Judging without showing first reveals both at once.
+    host_client.post(act, {"action": "final_judge", "seat": b.pk, "correct": "0"})
+    html = host_client.get(tv).content.decode()
+    assert "What is Kwanzaa?" in html and "$250" in html
+    assert FinalEntry.objects.get(seat=b).is_correct is False

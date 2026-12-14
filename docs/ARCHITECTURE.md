@@ -213,6 +213,16 @@ older sessions keep loading.
   responses (pass the laptop) → host reveals and judges each player → finish.
 * Wager range: $0 to current score. Entries are locked once submitted and never shown to the next player.
 * The correct response is hidden on the host screen until judging, because the laptop is passed around.
+* Reveal, per player: **Show answer** puts the response on the TV with the wager hidden (`final.shown`);
+  **Correct/Wrong** then reveals the wager and applies it (`final.revealed`). Judging without showing
+  first reveals both at once.
+
+### Contestant introductions
+* **Start intros** (host, while the board is showing) sets `live_state.intro`; the TV shows one contestant's
+  photo and name at a time, in seat order (the order they were picked). The host screen shows that
+  contestant's bio plus the full list. Bios are never rendered by the TV templates.
+* Clues and round changes are blocked during intros. Finishing increments `intros_done`, which makes the
+  TV replay the round splash as the board returns.
 
 ### No one above $0 after Double Jeopardy
 Nobody can wager, so Final Jeopardy is skipped and the game ends: highest score wins, ties share

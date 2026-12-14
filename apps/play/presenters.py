@@ -83,6 +83,8 @@ def final(session: GameSession, seats: list) -> dict | None:
         if seat.pk in state["eligible"]:
             seat.entry = entries.get(seat.pk)
             seat.revealed = seat.pk in state["revealed"]
+            # Response on the TV but wager not yet revealed.
+            seat.shown = seat.pk in state.get("shown", []) and not seat.revealed
             eligible.append(seat)
     return {
         **state,
@@ -94,6 +96,21 @@ def final(session: GameSession, seats: list) -> dict | None:
         "all_wagered": all(s.entry for s in eligible),
         "all_answered": all(s.entry and s.entry.response for s in eligible),
         "all_judged": all(s.entry and s.entry.is_correct is not None for s in eligible),
+    }
+
+
+def intro(session: GameSession, seats: list) -> dict | None:
+    """The contestant being introduced right now (seats are already in picking order)."""
+    state = session.live_state.get("intro")
+    if state is None or not seats:
+        return None
+    index = min(state["index"], len(seats) - 1)
+    return {
+        "seat": seats[index],
+        "number": index + 1,
+        "total": len(seats),
+        "is_first": index == 0,
+        "is_last": index == len(seats) - 1,
     }
 
 
@@ -116,6 +133,8 @@ def context(session: GameSession) -> dict:
         "stage": stage,
         "board": board(session, stage) if stage in ("J", "DJ") else None,
         "clue": open_clue(session, seats),
+        "intro": intro(session, seats),
+        "intros_done": session.live_state.get("intros_done", 0),
         "final": final(session, seats),
         "timer": timer(session),
         "server_now": timezone.now().isoformat(),
@@ -131,6 +150,8 @@ def _screen_key(session: GameSession) -> str:
         return session.status
     if session.status == GameSession.Status.PAUSED:
         return "paused"
+    if "intro" in state:
+        return f"intro:{state['intro']['index']}"
     if "clue" in state:
         c = state["clue"]
         return f"clue:{c['key']}:{c['phase']}"

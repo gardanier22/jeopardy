@@ -376,3 +376,40 @@ def test_post_game_correction_only_for_finished_games(game):
     s, (a, _, _) = game()
     with pytest.raises(GameError, match="Only finished games"):
         engine.correct_completed_game(s, a.pk, 100, "x")
+
+
+
+# --- Introductions ----------------------------------------------------------
+
+
+def test_intro_steps_back_and_forward_and_blocks_play(game):
+    s, seats = game()
+    engine.start_intros(s)
+    engine.intro_step(s, -1)  # can't go before the first
+    assert refresh(s).live_state["intro"]["index"] == 0
+    engine.intro_step(s, +1)
+    engine.intro_step(s, -1)
+    assert refresh(s).live_state["intro"]["index"] == 0
+    with pytest.raises(GameError, match="introductions"):
+        engine.next_round(s)
+    engine.finish_intros(s)
+    s = refresh(s)
+    assert "intro" not in s.live_state and s.live_state["intros_done"] == 1
+    engine.open_clue(s, "J-0-0")  # board usable again
+    with pytest.raises(GameError, match="board is showing"):
+        engine.start_intros(s)
+
+
+def test_undo_final_judgement_keeps_answer_on_tv(game):
+    s, (a, b, _) = game()
+    s = _to_final(s, (a, b), (400, 300))
+    engine.submit_final_wager(s, a.pk, 100)
+    engine.submit_final_wager(s, b.pk, 100)
+    engine.show_final_clue(s)
+    engine.collect_final_responses(s)
+    engine.start_final_judging(s)
+    engine.show_final_response(s, a.pk)
+    engine.judge_final(s, a.pk, True)
+    engine.undo_last(s)
+    final = refresh(s).live_state["final"]
+    assert a.pk in final["shown"] and a.pk not in final["revealed"]

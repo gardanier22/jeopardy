@@ -15,7 +15,11 @@ game rules in one tested place.
     "clue":   {"key", "dd", "phase": "wager"|"open", "dd_seat", "wager",
                "wrong": [seat ids], "show_response", "timer_started"}
     "final":  {"phase": "wagers"|"clue"|"responses"|"judging",
-               "eligible": [seat ids], "revealed": [seat ids], "timer_started"}
+               "eligible": [seat ids], "shown": [seat ids], "revealed": [seat ids],
+               "timer_started"}
+               (shown = response on TV, wager still hidden; revealed = judged, wager shown)
+    "intro":  {"index"}   contestant introductions in progress (seat order)
+    "intros_done": int    how many times intros have finished (replays the TV round splash)
 
 If nobody finishes Double Jeopardy above $0, nobody can wager, so the game ends
 there: highest score wins (ties share the win), outcome "no_final".
@@ -161,6 +165,8 @@ def open_clue(session: GameSession, key: str) -> GameSession:
     _require_active(s)
     if s.stage not in (Stage.JEOPARDY, Stage.DOUBLE):
         raise GameError("The board isn't in play right now.")
+    if s.live_state.get("intro"):
+        raise GameError("Finish the introductions first.")
     if s.live_state.get("clue"):
         raise GameError("Finish the open clue first.")
     rnd, _, clue = find_clue(s, key)
@@ -345,6 +351,8 @@ def next_round(session: GameSession) -> GameSession:
     _require_active(s)
     if s.live_state.get("clue"):
         raise GameError("Close the open clue first.")
+    if s.live_state.get("intro"):
+        raise GameError("Finish the introductions first.")
     if s.stage == Stage.JEOPARDY:
         s.stage = Stage.DOUBLE
     elif s.stage == Stage.DOUBLE:
@@ -444,7 +452,21 @@ def start_final_judging(session: GameSession) -> GameSession:
 
 
 @transaction.atomic
+def show_final_response(session: GameSession, seat_id) -> GameSession:
+    """Step 1 of a dramatic reveal: put a player's written response on the TV, wager still hidden."""
+    s = _lock(session)
+    _require_active(s)
+    state = _final_state(s, "judging")
+    seat = _eligible_seat(s, state, seat_id)
+    shown = state.setdefault("shown", [])
+    if seat.pk not in shown:
+        shown.append(seat.pk)
+    return _save(s)
+
+
+@transaction.atomic
 def judge_final(session: GameSession, seat_id, correct: bool) -> GameSession:
+    """Step 2 (or both steps at once): judge the response, which reveals the wager and score change."""
     s = _lock(session)
     _require_active(s)
     state = _final_state(s, "judging")
@@ -456,8 +478,9 @@ def judge_final(session: GameSession, seat_id, correct: bool) -> GameSession:
     entry.judged_at = timezone.now()
     entry.save(update_fields=["is_correct", "judged_at"])
     _score_event(s, seat, Kind.FINAL, entry.wager if correct else -entry.wager, wager=entry.wager)
-    if seat.pk not in state["revealed"]:
-        state["revealed"].append(seat.pk)
+    for key in ("shown", "revealed"):
+        if seat.pk not in state.setdefault(key, []):
+            state[key].append(seat.pk)
     return _save(s)
 
 
@@ -469,6 +492,56 @@ def finish_final(session: GameSession) -> GameSession:
     if FinalEntry.objects.filter(seat_id__in=state["eligible"], is_correct__isnull=True).exists():
         raise GameError("Judge every Final Jeopardy response first.")
     return _complete(s, GameSession.Outcome.FINAL_JEOPARDY)
+
+
+# --- Contestant introductions -----------------------------------------------
+
+
+def intro_seats(session: GameSession) -> list[SessionPlayer]:
+    """Contestants in the order they were picked on the setup screen."""
+    return list(session.seats.select_related("player").order_by("seat"))
+
+
+@transaction.atomic
+def start_intros(session: GameSession) -> GameSession:
+    """Show each contestant on the TV, one at a time, while the host reads their bio."""
+    s = _lock(session)
+    _require_active(s)
+    if s.stage not in (Stage.JEOPARDY, Stage.DOUBLE) or s.live_state.get("clue"):
+        raise GameError("Introductions can only start while the board is showing.")
+    s.live_state["intro"] = {"index": 0}
+    return _save(s)
+
+
+@transaction.atomic
+def intro_step(session: GameSession, direction: int) -> GameSession:
+    """Next (+1) or Back (-1). Next on the last contestant finishes the introductions."""
+    s = _lock(session)
+    _require_active(s)
+    intro = s.live_state.get("intro")
+    if intro is None:
+        raise GameError("Introductions aren't running.")
+    index = intro["index"] + (1 if direction > 0 else -1)
+    if index >= s.seats.count():
+        return _end_intros(s)
+    intro["index"] = max(0, index)
+    return _save(s)
+
+
+@transaction.atomic
+def finish_intros(session: GameSession) -> GameSession:
+    s = _lock(session)
+    _require_active(s)
+    if "intro" not in s.live_state:
+        raise GameError("Introductions aren't running.")
+    return _end_intros(s)
+
+
+def _end_intros(s: GameSession) -> GameSession:
+    s.live_state.pop("intro", None)
+    # Bumping this makes the TV replay the "JEOPARDY!" round splash as the board comes back.
+    s.live_state["intros_done"] = s.live_state.get("intros_done", 0) + 1
+    return _save(s)
 
 
 # --- Pause / end / abandon --------------------------------------------------

@@ -9,31 +9,10 @@
         · {% if session.rules.allow_negative_scores %}negative scores on{% else %}$0 minimum{% endif %}{% if session.rules.timer_seconds %} · {{ session.rules.timer_seconds }}s timer{% endif %}</p>
     </div>
     <div class="row">
-      <div x-data="{ intros: false }" @keydown.escape.window="intros = false">
-        <button type="button" class="btn btn-sm btn-outline" @click="intros = true" title="Contestant bios – only on your screen">🎤 Intros</button>
-        <div class="modal" x-show="intros" x-cloak>
-          <div class="modal-box intros-box" @click.outside="intros = false" role="dialog" aria-label="Contestant introductions">
-            <div class="modal-head">
-              <h2>Meet tonight's contestants</h2>
-              <button type="button" class="link-button" @click="intros = false" aria-label="Close">✕</button>
-            </div>
-            <p class="muted small">Only on your screen – never shown on the TV.</p>
-            <ol class="intro-list">
-              {% for s in seats %}
-              <li style="--ring: {{ s.player.color }}">
-                {% include "players/_avatar.html" with player=s.player size="md" %}
-                <div>
-                  {% if s.player.bio %}<p class="intro-bio">{{ s.player.bio|linebreaksbr }}</p>
-                  {% else %}<p class="muted small">No bio yet.</p>{% endif %}
-                  <p class="intro-name">…{{ s.player }}!</p>
-                  <a class="link-small" href="{% url 'players:edit' s.player.pk %}" target="_blank" rel="noopener">{% if s.player.bio %}Edit bio{% else %}Add a bio{% endif %} (opens in a new tab)</a>
-                </div>
-              </li>
-              {% endfor %}
-            </ol>
-          </div>
-        </div>
-      </div>
+      {% if board and not clue and not intro %}
+        <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "intro_start"}'
+                title="Show each contestant on the TV while you read their bio">🎤 Start intros</button>
+      {% endif %}
       <div class="tv-open" x-data="{ more: false }">
         <button type="button" class="btn btn-sm btn-gold" onclick="openDisplay()">📺 Open TV display</button>
         <button type="button" class="link-small" @click="more = !more">other device?</button>
@@ -78,8 +57,41 @@
         </div>
       {% endif %}
 
+      {# ---------------- Contestant introductions ---------------- #}
+      {% if intro %}
+        <div class="host-intro">
+          <p class="host-clue-meta">Introductions · {{ intro.number }} of {{ intro.total }} · on the TV now</p>
+          <div class="intro-now" style="--ring: {{ intro.seat.player.color }}">
+            {% include "players/_avatar.html" with player=intro.seat.player size="lg" %}
+            <div>
+              {% if intro.seat.player.bio %}<p class="intro-bio-big">{{ intro.seat.player.bio|linebreaksbr }}</p>
+              {% else %}<p class="muted">No bio yet – just announce their name!
+                <a class="link-small" href="{% url 'players:edit' intro.seat.player.pk %}" target="_blank" rel="noopener">Add one</a></p>{% endif %}
+              <p class="intro-name">…{{ intro.seat.player }}!</p>
+            </div>
+          </div>
+          <div class="row intro-controls">
+            <button class="btn btn-outline" hx-post="{{ act }}" hx-vals='{"action": "intro_back"}' {% if intro.is_first %}disabled{% endif %}>◀ Back</button>
+            {% if intro.is_last %}
+              <button class="btn btn-gold btn-lg" hx-post="{{ act }}" hx-vals='{"action": "intro_next"}'>Finish – show the board ▶</button>
+            {% else %}
+              <button class="btn btn-gold btn-lg" hx-post="{{ act }}" hx-vals='{"action": "intro_next"}'>Next contestant ▶</button>
+              <button class="btn btn-ghost btn-sm push-right" hx-post="{{ act }}" hx-vals='{"action": "intro_finish"}'>Skip to the board</button>
+            {% endif %}
+          </div>
+          <ol class="intro-list compact">
+            {% for s in seats %}
+              <li class="{% if s.pk == intro.seat.pk %}is-current{% endif %}" style="--ring: {{ s.player.color }}">
+                {% include "players/_avatar.html" with player=s.player size="sm" %}
+                <div><strong>{{ s.player }}</strong>{% if s.player.bio %}<p class="muted small">{{ s.player.bio|truncatechars:140 }}</p>{% endif %}</div>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+
       {# ---------------- Jeopardy / Double Jeopardy ---------------- #}
-      {% if board %}
+      {% if board and not intro %}
         {% if clue %}
           <div class="host-clue{% if clue.dd %} is-dd{% endif %}">
             <p class="host-clue-meta">{{ clue.category }} · ${{ clue.value }}{% if clue.dd %} · <span class="badge badge-dd">DAILY DOUBLE</span>{% endif %}</p>
@@ -238,14 +250,23 @@
           {% elif final.phase == "judging" %}
             <p class="host-clue-text small-clue">{{ final.clue }}</p>
             <p class="host-response">Correct response: <strong>{{ final.response }}</strong></p>
+            <p class="muted small">For the classic reveal: ① show a player's answer, then mark ② Correct or Wrong to reveal their wager. Or mark Correct/Wrong straight away to show both at once.</p>
             <div class="judge-grid">
               {% for s in final.eligible_seats %}
               <div class="judge-row final-judge" style="--ring: {{ s.player.color }}">
                 <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
                 <span class="final-answer">“{{ s.entry.response }}” · wagered <strong class="gold">${{ s.entry.wager }}</strong></span>
                 {% if s.entry.is_correct is None %}
-                  <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "1"}'>✓ Correct</button>
-                  <button class="btn btn-sm btn-wrong" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "0"}'>✗ Wrong</button>
+                  {% if not s.shown %}
+                    <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "final_show", "seat": "{{ s.pk }}"}'
+                            title="Show only their answer on the TV – the wager stays hidden until you judge it">① Show answer</button>
+                  {% else %}
+                    <span class="badge badge-draft" title="Their answer is on the TV; the wager is still hidden">Answer on TV</span>
+                  {% endif %}
+                  <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "1"}'
+                          title="{% if s.shown %}Reveal the wager{% else %}Show the answer and wager together{% endif %}">{% if s.shown %}② {% endif %}✓ Correct</button>
+                  <button class="btn btn-sm btn-wrong" hx-post="{{ act }}" hx-vals='{"action": "final_judge", "seat": "{{ s.pk }}", "correct": "0"}'
+                          title="{% if s.shown %}Reveal the wager{% else %}Show the answer and wager together{% endif %}">{% if s.shown %}② {% endif %}✗ Wrong</button>
                 {% elif s.entry.is_correct %}<span class="badge badge-ok">Correct</span>
                 {% else %}<span class="badge badge-bad">Wrong</span>{% endif %}
               </div>

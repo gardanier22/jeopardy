@@ -27,6 +27,16 @@
   {% elif session.status == "abandoned" %}
     <div class="tv-message"><h1 class="tv-big">Thanks for playing!</h1></div>
 
+  {% elif intro %}
+    <div class="tv-intro" style="--ring: {{ intro.seat.player.color }}">
+      <p class="tv-kicker">Introducing{% if intro.total > 1 %} · contestant {{ intro.number }} of {{ intro.total }}{% endif %}</p>
+      <div class="tv-intro-photo">
+        {% if intro.seat.player.avatar %}<img src="{{ intro.seat.player.avatar.url }}" alt="">
+        {% else %}<span>{{ intro.seat.player.initials }}</span>{% endif %}
+      </div>
+      <h1 class="tv-big">{{ intro.seat.player }}</h1>
+    </div>
+
   {% elif board %}
     {% if clue and clue.phase == "wager" %}
       <div class="tv-dd"><span>DAILY</span><span>DOUBLE!</span></div>
@@ -38,13 +48,13 @@
         {% if timer %}{% include "play/_timer.html" %}{% endif %}
       </div>
     {% else %}
-      <div class="tv-board" style="--cols: {{ board.cols }}" data-anim="board-round" data-anim-value="{{ session.pk }}-{{ stage }}">
+      <div class="tv-board" style="--cols: {{ board.cols }}" data-anim="board-round" data-anim-value="{{ session.pk }}-{{ stage }}-{{ intros_done }}">
         {% for title in board.categories %}<div class="tv-cat" style="--i: {{ forloop.counter0 }}"><span>{{ title }}</span></div>{% endfor %}
         {% for row in board.rows %}{% with r=forloop.counter %}{% for cell in row %}
           <div class="tv-cell{% if not cell or cell.played %} is-played{% endif %}" style="--i: {{ r|add:forloop.counter0 }}">{% if cell and not cell.played %}{{ cell.value|money }}{% endif %}</div>
         {% endfor %}{% endwith %}{% endfor %}
       </div>
-      <div class="tv-round-splash" data-anim="round" data-anim-value="{{ session.pk }}-{{ stage }}" aria-hidden="true">
+      <div class="tv-round-splash" data-anim="round" data-anim-value="{{ session.pk }}-{{ stage }}-{{ intros_done }}" aria-hidden="true">
         <span>{% if stage == "DJ" %}Double{% endif %}</span><span>Jeopardy!</span>
       </div>
     {% endif %}
@@ -64,12 +74,15 @@
         <p class="tv-clue-meta">Final Jeopardy! · {{ final.category }}</p>
         <div class="tv-reveals">
           {% for s in final.eligible_seats %}
-            <div class="tv-reveal{% if s.revealed %} is-revealed {% if s.entry.is_correct %}is-right{% else %}is-wrong{% endif %}{% endif %}"
-                 style="--ring: {{ s.player.color }}" data-anim="reveal-{{ s.pk }}" data-anim-value="{{ s.revealed|yesno:'1,0' }}">
+            <div class="tv-reveal{% if s.revealed %} is-revealed {% if s.entry.is_correct %}is-right{% else %}is-wrong{% endif %}{% elif s.shown %} is-shown{% endif %}"
+                 style="--ring: {{ s.player.color }}" data-anim="reveal-{{ s.pk }}" data-anim-value="{% if s.revealed %}2{% elif s.shown %}1{% else %}0{% endif %}">
               <p class="tv-reveal-name">{{ s.player }}</p>
               {% if s.revealed %}
                 <p class="tv-reveal-answer">{{ s.entry.response }}</p>
                 <p class="tv-reveal-wager">{% if s.entry.is_correct %}+{% else %}−{% endif %}{{ s.entry.wager|money }}</p>
+              {% elif s.shown %}
+                <p class="tv-reveal-answer">{{ s.entry.response }}</p>
+                <p class="tv-reveal-wager tv-wager-hidden">Wager: ?</p>
               {% else %}
                 <p class="tv-reveal-answer">?</p>
               {% endif %}
