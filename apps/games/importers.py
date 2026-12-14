@@ -11,7 +11,6 @@ Format (abbreviated):
                                                        "daily_double": false, "value": 100}]}]},
     "DJ": {...same shape...},
     "FJ": {"category": "...", "clue": "...", "response": "..."},
-    "SD": [{"clue": "...", "response": "..."}]          # optional
   }
 }
 A clue's "value" is optional and defaults to the round's value for that row.
@@ -36,10 +35,8 @@ def import_game(data: dict, publish: bool = True) -> tuple[GameTemplate, Validat
         )
         for kind in (Round.Kind.JEOPARDY, Round.Kind.DOUBLE)
     }
-    sd = rounds.get("SD", [])
-    template = create_template(
-        data["title"], data.get("description", ""), shapes=shapes, sudden_death_clues=len(sd)
-    )
+    # An "SD" (Sudden Death) section in older files is ignored – that feature was removed.
+    template = create_template(data["title"], data.get("description", ""), shapes=shapes)
     for name in data.get("tags", []):
         tag, _ = Tag.objects.get_or_create(name=name)
         template.tags.add(tag)
@@ -73,11 +70,6 @@ def import_game(data: dict, publish: bool = True) -> tuple[GameTemplate, Validat
     final_clue.clue_text = rounds["FJ"]["clue"]
     final_clue.response_text = rounds["FJ"]["response"]
     final_clue.save()
-
-    if sd:
-        for clue, row in zip(by_kind[Round.Kind.SUDDEN_DEATH].categories.get().clues.all(), sd):
-            clue.clue_text, clue.response_text = row["clue"], row["response"]
-            clue.save()
 
     report = None
     if publish:

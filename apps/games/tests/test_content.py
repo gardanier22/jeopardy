@@ -23,7 +23,7 @@ def test_new_game_has_traditional_layout():
     rounds = {r.kind: r for r in version.rounds.all()}
 
     assert version.number == 1 and version.status == GameVersion.Status.DRAFT
-    assert set(rounds) == {"J", "DJ", "FJ", "SD"}
+    assert set(rounds) == {"J", "DJ", "FJ"}
     assert rounds["J"].values == [100, 200, 300, 400, 500]
     assert rounds["DJ"].values == [200, 400, 600, 800, 1000]
     assert rounds["J"].categories.count() == 6
@@ -58,11 +58,12 @@ def test_daily_double_count_must_match(quick_game_data):
     assert any("1 Daily Double(s) required, 2 marked" in e for e in errors)
 
 
-def test_missing_sudden_death_is_only_a_warning(quick_game_data):
-    quick_game_data["rounds"].pop("SD")
+def test_old_game_files_with_sudden_death_still_import(quick_game_data):
+    quick_game_data["rounds"]["SD"] = [{"clue": "Old backup question", "response": "Old answer"}]
     template, report = import_game(quick_game_data, publish=True)
-    assert report.ok and report.warnings
-    assert template.versions.get().is_locked
+    version = template.versions.get()
+    assert report.ok and not report.warnings and version.is_locked
+    assert not version.rounds.filter(kind="SD").exists()
 
 
 def test_published_content_is_locked(published_version):
@@ -114,7 +115,7 @@ def test_duplicate_creates_independent_game(published_version):
 def test_snapshot_contains_everything_needed_to_replay(published_version):
     snap = build_snapshot(published_version)
     assert snap["schema"] == 1 and snap["title"] == "Demo: Quick Winter Game"
-    assert [r["kind"] for r in snap["rounds"]] == ["J", "DJ", "FJ", "SD"]
+    assert [r["kind"] for r in snap["rounds"]] == ["J", "DJ", "FJ"]
     first = snap["rounds"][0]["categories"][0]["clues"][0]
     assert first == {
         "key": "J-0-0",
@@ -129,7 +130,7 @@ def test_snapshot_contains_everything_needed_to_replay(published_version):
 def test_full_demo_game_is_valid(full_game_data):
     template, report = import_game(full_game_data)
     assert report.ok and not report.warnings
-    assert Clue.objects.filter(category__round__version__template=template).count() == 63
+    assert Clue.objects.filter(category__round__version__template=template).count() == 61
 
 
 # --- Play rules -------------------------------------------------------------

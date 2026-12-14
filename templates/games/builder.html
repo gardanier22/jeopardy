@@ -112,17 +112,6 @@
       </div>
       {% endwith %}
 
-    {% else %}
-      <div class="panel narrow">
-        <p class="muted">Optional. Used only if every player finishes Double Jeopardy! at $0 or below. The first player to answer correctly wins. If everyone misses, the host can reveal the next one or end the game with no winner.</p>
-        {% for cat in r.categories.all %}{% for clue in cat.clues.all %}
-          <div class="sd-item">
-            <h3>Sudden Death #{{ forloop.counter }}</h3>
-            <textarea name="clue-{{ clue.pk }}-clue" rows="2" placeholder="Clue">{{ clue.clue_text }}</textarea>
-            <input type="text" name="clue-{{ clue.pk }}-response" value="{{ clue.response_text }}" placeholder="Correct response" maxlength="300">
-          </div>
-        {% endfor %}{% endfor %}
-      </div>
     {% endif %}
   </section>
   {% endfor %}

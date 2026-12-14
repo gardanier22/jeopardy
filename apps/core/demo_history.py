@@ -48,7 +48,7 @@ def play_random_game(version: GameVersion, players: list[Player], rng: random.Ra
     seats = list(session.seats.order_by("seat"))
     for _ in range(2):
         _play_board(session, rng, seats)
-        engine.next_round(session)
+        engine.next_round(session)  # after Double Jeopardy this may end the game (nobody above $0)
         session.refresh_from_db()
 
     if session.stage == GameSession.Stage.FINAL:
@@ -64,8 +64,6 @@ def play_random_game(version: GameVersion, players: list[Player], rng: random.Ra
         for seat_id in eligible:
             engine.judge_final(session, seat_id, rng.random() < 0.55)
         engine.finish_final(session)
-    else:
-        engine.sudden_death_winner(session, rng.choice(seats).pk)
 
     GameSession.objects.filter(pk=session.pk).update(
         created_at=when - timedelta(minutes=50), started_at=when - timedelta(minutes=45), ended_at=when

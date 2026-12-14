@@ -1,0 +1,258 @@
+{
+  "title": "Gardanier Family Jeopardy",
+  "description": "Country hits, rom-coms, Disney Channel, logos, Missoula streets, period products, sports – and a family category only the Gardaniers can answer. 4 categories per round.",
+  "tags": [
+    "Family Trivia",
+    "Missoula"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Boots on the Billboard",
+          "clues": [
+            {
+              "clue": "In 2023, Luke Combs took his cover of this Tracy Chapman classic up the charts.",
+              "response": "What is “Fast Car”?"
+            },
+            {
+              "clue": "Shaboozey's 2024 smash that tied the record for most weeks at No. 1 on the Billboard Hot 100 – 19.",
+              "response": "What is “A Bar Song (Tipsy)”?"
+            },
+            {
+              "clue": "His 2023 album “One Thing at a Time” packed in a whopping 36 songs.",
+              "response": "Who is Morgan Wallen?"
+            },
+            {
+              "clue": "Beyoncé's 2024 country album that won the Grammy for Album of the Year.",
+              "response": "What is “Cowboy Carter”?"
+            },
+            {
+              "clue": "Born Jason DeFord, he joked there was “something poetic” about winning CMA New Artist of the Year at 39.",
+              "response": "Who is Jelly Roll?"
+            }
+          ]
+        },
+        {
+          "title": "Meet-Cute Throwbacks",
+          "clues": [
+            {
+              "clue": "1989: Billy Crystal and Meg Ryan spend years debating whether men and women can just be friends.",
+              "response": "What is “When Harry Met Sally…”?"
+            },
+            {
+              "clue": "1990: Julia Roberts and Richard Gere spend a week in Beverly Hills in this Cinderella story.",
+              "response": "What is “Pretty Woman”?"
+            },
+            {
+              "clue": "2004: Jennifer Garner makes a birthday wish and wakes up as a grown-up magazine editor.",
+              "response": "What is “13 Going on 30”?"
+            },
+            {
+              "clue": "1999: Heath Ledger and Julia Stiles star in this high-school spin on “The Taming of the Shrew.”",
+              "response": "What is “10 Things I Hate About You”?"
+            },
+            {
+              "clue": "1998: Tom Hanks and Meg Ryan fall for each other over AOL email without knowing they're business rivals.",
+              "response": "What is “You've Got Mail”?"
+            }
+          ]
+        },
+        {
+          "title": "You're Watching Disney Channel",
+          "clues": [
+            {
+              "clue": "Miley Cyrus played this pop star with a secret double life – best of both worlds!",
+              "response": "Who is Hannah Montana?"
+            },
+            {
+              "clue": "Raven-Symoné's character gets glimpses of the future on this show.",
+              "response": "What is “That's So Raven”?"
+            },
+            {
+              "clue": "Zac Efron and Vanessa Hudgens sang their way through East High in this 2006 movie.",
+              "response": "What is “High School Musical”?"
+            },
+            {
+              "clue": "Selena Gomez played Alex Russo, a wizard-in-training, on this show.",
+              "response": "What is “Wizards of Waverly Place”?"
+            },
+            {
+              "clue": "Zack and Cody's “suite life” took place in this fancy Boston hotel.",
+              "response": "What is the Tipton?"
+            }
+          ]
+        },
+        {
+          "title": "Logo-Rhythms",
+          "clues": [
+            {
+              "clue": "This tech company's logo is a piece of fruit with a bite taken out of it.",
+              "response": "What is Apple?"
+            },
+            {
+              "clue": "Nike calls its famous checkmark-like logo this.",
+              "response": "What is the Swoosh?"
+            },
+            {
+              "clue": "A twin-tailed mermaid, or siren, appears on this coffee chain's cups.",
+              "response": "What is Starbucks?"
+            },
+            {
+              "clue": "This retailer's logo is a red bullseye.",
+              "response": "What is Target?",
+              "daily_double": true
+            },
+            {
+              "clue": "Look closely: an arrow hides in the white space between the E and the X of this company's logo.",
+              "response": "What is FedEx?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Where in the Zoo? (Name the Street)",
+          "clues": [
+            {
+              "clue": "Southgate Mall",
+              "response": "What is Brooks Street?"
+            },
+            {
+              "clue": "Big Dipper Ice Cream – the original location, with the long summer lines",
+              "response": "What is Higgins Avenue (South Higgins)?"
+            },
+            {
+              "clue": "The Missoula Club – the “Mo Club,” home of liquor license No. 1",
+              "response": "What is Main Street (West Main)?"
+            },
+            {
+              "clue": "Draught Works Brewery, next to the train tracks",
+              "response": "What is Toole Avenue?"
+            },
+            {
+              "clue": "Bernice's Bakery, near the river",
+              "response": "What is Third Street (South 3rd Street West)?"
+            }
+          ]
+        },
+        {
+          "title": "Aunt Flo's Product Line",
+          "clues": [
+            {
+              "clue": "This Procter & Gamble brand's 2014 “#LikeAGirl” ad campaign went viral.",
+              "response": "What is Always?"
+            },
+            {
+              "clue": "Kimberly-Clark launched this pad brand in 1920, using a material first made for World War I bandages.",
+              "response": "What is Kotex?"
+            },
+            {
+              "clue": "The DivaCup is a popular brand of this reusable, bell-shaped silicone product.",
+              "response": "What is a menstrual cup?"
+            },
+            {
+              "clue": "This brand made “period underwear” famous in the 2010s, partly thanks to its eye-catching New York subway ads.",
+              "response": "What is Thinx?",
+              "daily_double": true
+            },
+            {
+              "clue": "Every tampon box warns about this rare but serious illness, abbreviated TSS.",
+              "response": "What is toxic shock syndrome?"
+            }
+          ]
+        },
+        {
+          "title": "Balls, Pucks & Backflips",
+          "clues": [
+            {
+              "clue": "Hockey: everyone on the winning team gets to spend a day with this trophy.",
+              "response": "What is the Stanley Cup?"
+            },
+            {
+              "clue": "Football: this team won the first two Super Bowls.",
+              "response": "Who are the Green Bay Packers?"
+            },
+            {
+              "clue": "Baseball: in 1974 he passed Babe Ruth's career record of 714 home runs.",
+              "response": "Who is Hank Aaron?"
+            },
+            {
+              "clue": "Gymnastics: Nadia Comăneci scored the sport's first perfect 10 at the 1976 Olympics in this city.",
+              "response": "What is Montreal?"
+            },
+            {
+              "clue": "Basketball: on March 2, 1962, he scored 100 points in a single NBA game.",
+              "response": "Who is Wilt Chamberlain?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "All in the Gardanier Family",
+          "clues": [
+            {
+              "clue": "",
+              "response": ""
+            },
+            {
+              "clue": "",
+              "response": ""
+            },
+            {
+              "clue": "",
+              "response": ""
+            },
+            {
+              "clue": "",
+              "response": ""
+            },
+            {
+              "clue": "",
+              "response": ""
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Bought & Paid For",
+      "clue": "Mocked at the time as “Seward's Folly,” this land was purchased from Russia in 1867 for $7.2 million.",
+      "response": "What is Alaska?"
+    },
+    "SD": [
+      {
+        "clue": "He was the first President of the United States.",
+        "response": "Who is George Washington?"
+      },
+      {
+        "clue": "The Declaration of Independence was adopted in this year.",
+        "response": "What is 1776?"
+      }
+    ]
+  }
+}

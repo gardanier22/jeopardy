@@ -20,7 +20,6 @@ def _create_payload(**overrides):
         "tags": "christmas, Family Trivia",
         "j_categories": 4, "j_values": "100, 200, 300", "j_daily_doubles": 1,
         "dj_categories": 5, "dj_values": "200,400,600,800", "dj_daily_doubles": 2,
-        "sudden_death_clues": 1,
         "allow_negative_scores": "0", "allow_skip": "on", "timer_seconds": "20",
         "daily_double_wager_rule": "score_only",
     }
@@ -193,18 +192,16 @@ def test_category_search(host_client, published_version):
     assert reusable_categories("south pole")[0].title == "Cold Places"  # searches clue text too
 
 
-def test_sudden_death_slots_are_optional(published_version):
-    from apps.games.services import start_new_version
+def test_older_versions_with_a_sudden_death_round_are_ignored(published_version):
+    """Games saved before Sudden Death was removed still validate, play and copy cleanly."""
+    from apps.games.models import Category, Round
+    from apps.games.services import build_snapshot, start_new_version
 
     draft = start_new_version(published_version)
-    sd_clue = Clue.objects.get(category__round__version=draft, category__round__kind="SD")
-    sd_clue.clue_text = sd_clue.response_text = ""
-    sd_clue.save()
-    report = validate_version(draft)
-    assert report.ok and report.warnings  # blank is fine, just warned
-    sd_clue.clue_text = "Half filled"
-    sd_clue.save()
-    assert not validate_version(draft).ok
+    sd = Round.objects.create(version=draft, kind="SD", category_count=1)
+    Clue.objects.create(category=Category.objects.create(round=sd, position=0), position=0, clue_text="half")
+    assert validate_version(draft).ok
+    assert [r["kind"] for r in build_snapshot(draft)["rounds"]] == ["J", "DJ", "FJ"]
 
 
 # --- Library, versions, duplicate, archive, discard -------------------------

@@ -16,8 +16,11 @@ game rules in one tested place.
                "wrong": [seat ids], "show_response", "timer_started"}
     "final":  {"phase": "wagers"|"clue"|"responses"|"judging",
                "eligible": [seat ids], "revealed": [seat ids], "timer_started"}
-    "sudden": {"index", "custom": {"clue", "response"} | None,
-               "show_response", "timer_started"}
+
+If nobody finishes Double Jeopardy above $0, nobody can wager, so the game ends
+there: highest score wins (ties share the win), outcome "no_final".
+(Older games may have ended in Sudden Death, which has since been removed; their
+results still display and recalculate correctly.)
 """
 
 from django.db import transaction
@@ -87,22 +90,6 @@ def daily_double_limits(session: GameSession, seat_id: int) -> tuple[int, int]:
     else:
         maximum = max(score, 0)
     return (5 if maximum >= 5 else 0), maximum
-
-
-def sudden_death_questions(session: GameSession) -> list[dict]:
-    rnd = round_data(session, Stage.SUDDEN_DEATH)
-    if not rnd:
-        return []
-    return [c for cat in rnd["categories"] for c in cat["clues"] if c["clue"].strip()]
-
-
-def current_sudden_question(session: GameSession) -> dict | None:
-    state = session.live_state.get("sudden") or {}
-    if state.get("custom"):
-        return state["custom"]
-    questions = sudden_death_questions(session)
-    index = state.get("index", 0)
-    return questions[index] if index < len(questions) else None
 
 
 # --- Internal helpers -------------------------------------------------------
@@ -260,7 +247,7 @@ def toggle_response(session: GameSession) -> GameSession:
     """Show or hide the correct response on the TV."""
     s = _lock(session)
     _require_active(s)
-    target = s.live_state.get("clue") or s.live_state.get("sudden")
+    target = s.live_state.get("clue")
     if s.stage == Stage.FINAL:
         raise GameError("Final Jeopardy responses are revealed player by player.")
     if not target:
@@ -275,7 +262,7 @@ def restart_timer(session: GameSession) -> GameSession:
     _require_active(s)
     if not rules(s).get("timer_seconds"):
         raise GameError("The timer is off for this game.")
-    target = s.live_state.get("clue") or s.live_state.get("final") or s.live_state.get("sudden")
+    target = s.live_state.get("clue") or s.live_state.get("final")
     if not target:
         raise GameError("Nothing is on screen to time.")
     target["timer_started"] = _now()
@@ -363,12 +350,11 @@ def next_round(session: GameSession) -> GameSession:
     elif s.stage == Stage.DOUBLE:
         current = scores(s)
         eligible = [seat_id for seat_id, score in current.items() if score > 0]
-        if eligible:
-            s.stage = Stage.FINAL
-            s.live_state = {"final": {"phase": "wagers", "eligible": eligible, "revealed": [], "timer_started": None}}
-        else:
-            s.stage = Stage.SUDDEN_DEATH
-            s.live_state = {"sudden": {"index": 0, "custom": None, "show_response": False, "timer_started": None}}
+        if not eligible:
+            # Nobody can wager, so there's no Final Jeopardy: highest score wins.
+            return _complete(s, GameSession.Outcome.NO_FINAL)
+        s.stage = Stage.FINAL
+        s.live_state = {"final": {"phase": "wagers", "eligible": eligible, "revealed": [], "timer_started": None}}
     else:
         raise GameError("There's no next round from here.")
     return _save(s, "stage")
@@ -485,57 +471,6 @@ def finish_final(session: GameSession) -> GameSession:
     return _complete(s, GameSession.Outcome.FINAL_JEOPARDY)
 
 
-# --- Sudden Death -----------------------------------------------------------
-
-
-def _sudden_state(s: GameSession) -> dict:
-    if s.stage != Stage.SUDDEN_DEATH:
-        raise GameError("Sudden Death isn't in play.")
-    return s.live_state["sudden"]
-
-
-@transaction.atomic
-def set_custom_sudden_question(session: GameSession, clue: str, response: str) -> GameSession:
-    s = _lock(session)
-    _require_active(s)
-    state = _sudden_state(s)
-    clue, response = (clue or "").strip(), (response or "").strip()
-    if not clue or not response:
-        raise GameError("Enter both a question and its correct response.")
-    state.update(custom={"clue": clue[:1000], "response": response[:300]}, show_response=False,
-                 timer_started=_timer_start(s))
-    return _save(s)
-
-
-@transaction.atomic
-def next_sudden_question(session: GameSession) -> GameSession:
-    s = _lock(session)
-    _require_active(s)
-    state = _sudden_state(s)
-    if state.get("custom"):
-        state["custom"] = None
-    state["index"] = state.get("index", 0) + 1
-    state.update(show_response=False, timer_started=_timer_start(s))
-    return _save(s)
-
-
-@transaction.atomic
-def sudden_death_winner(session: GameSession, seat_id) -> GameSession:
-    s = _lock(session)
-    _require_active(s)
-    _sudden_state(s)
-    seat = _seat(s, seat_id)
-    return _complete(s, GameSession.Outcome.SUDDEN_DEATH, winner_id=seat.pk)
-
-
-@transaction.atomic
-def sudden_death_no_winner(session: GameSession) -> GameSession:
-    s = _lock(session)
-    _require_active(s)
-    _sudden_state(s)
-    return _complete(s, GameSession.Outcome.NO_WINNER)
-
-
 # --- Pause / end / abandon --------------------------------------------------
 
 
@@ -588,16 +523,17 @@ def _competition_ranks(ordered: list[tuple[int, int]], start: int = 1) -> dict[i
     return ranks
 
 
-def compute_results(s: GameSession, winner_id: int | None = None) -> None:
+def compute_results(s: GameSession) -> None:
     """
     Write final_score / rank / is_winner on every seat from the score ledger.
-    Safe to call again after a correction (Phase 4) – results are always derived.
+    Safe to call again after a correction – results are always derived.
+    Highest score wins; ties for first all win.
     """
     seats = list(s.seats.all())
     totals = scores(s)
     if s.outcome == GameSession.Outcome.SUDDEN_DEATH:
-        if winner_id is None:
-            winner_id = next((seat.pk for seat in seats if seat.is_winner), None)
+        # Older games decided by Sudden Death (since removed) keep their recorded winner.
+        winner_id = next((seat.pk for seat in seats if seat.is_winner), None)
         others = sorted(((i, t) for i, t in totals.items() if i != winner_id), key=lambda x: -x[1])
         ranks = {winner_id: 1, **_competition_ranks(others, start=2)}
         winners = {winner_id}
@@ -612,14 +548,14 @@ def compute_results(s: GameSession, winner_id: int | None = None) -> None:
     SessionPlayer.objects.bulk_update(seats, ["final_score", "rank", "is_winner"])
 
 
-def _complete(s: GameSession, outcome: str, winner_id: int | None = None) -> GameSession:
+def _complete(s: GameSession, outcome: str) -> GameSession:
     s.status = Status.COMPLETED
     s.stage = Stage.FINISHED
     s.outcome = outcome
     s.ended_at = timezone.now()
     s.live_state = {}
     _save(s, "status", "stage", "outcome", "ended_at")
-    compute_results(s, winner_id=winner_id)
+    compute_results(s)
     return s
 
 
@@ -631,7 +567,7 @@ def correct_completed_game(session: GameSession, seat_id, delta, note: str = "")
     """
     Fix a finished game's score. Adds a correction entry (nothing is overwritten)
     and recalculates final scores, ranks and winners – stats update automatically.
-    A Sudden Death winner stays the winner; a no-winner game stays no-winner.
+    (An older game decided by Sudden Death keeps its winner.)
     """
     s = _lock(session)
     if s.status != Status.COMPLETED:

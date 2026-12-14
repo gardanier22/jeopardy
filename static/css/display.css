@@ -29,10 +29,10 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
   background: radial-gradient(circle at 50% 50%, #2c3ac4 0%, #0a1478 45%, #040a3a 100%); }
 .tv-dd span { display: block; font-family: var(--font-display); color: var(--gold); font-size: clamp(3rem, 13vw, 15rem); line-height: .95; text-shadow: .5vw .5vw 0 #000, 0 0 4vw rgba(245,197,24,.45); }
 
-/* Final Jeopardy / Sudden Death */
+/* Final Jeopardy */
 .tv-final { background: var(--navy-800); display: grid; align-content: center; justify-items: center; text-align: center; gap: 3vh; padding: 4vh 5vw; height: 100%; }
 .tv-category { margin: 0; font-family: var(--font-display); font-weight: 400; color: var(--white); text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 8rem); text-shadow: .35vw .35vw 0 #000; }
-.tv-final .tv-kicker, .tv-sudden .tv-kicker { font-size: clamp(1.4rem, 3.5vw, 4rem); color: var(--gold); }
+.tv-final .tv-kicker { font-size: clamp(1.4rem, 3.5vw, 4rem); color: var(--gold); }
 .tv-reveals { display: grid; grid-template-columns: repeat(auto-fit, minmax(16vw, 1fr)); gap: 1.5vw; width: 100%; }
 .tv-reveal { --ring: var(--gold); padding: 2vh 1vw; border-radius: 1vw; background: rgba(0,0,0,.3); border-top: .5vw solid var(--ring); }
 .tv-reveal p { margin: .5vh 0; }
@@ -64,7 +64,7 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
 /* --- Animations (triggered by game.js only when that part changes) ------ */
 .tv-screen { overflow: hidden; }
 .tv-screen.enter > .tv-clue { animation: zoomFromCell .5s cubic-bezier(.2,.8,.2,1) both; transform-origin: var(--ox, 50%) var(--oy, 50%); }
-.tv-screen.enter > .tv-sudden, .tv-screen.enter > .tv-final { animation: zoomIn .55s cubic-bezier(.2,.8,.2,1) both; }
+.tv-screen.enter > .tv-final { animation: zoomIn .55s cubic-bezier(.2,.8,.2,1) both; }
 .tv-screen.enter > .tv-dd span:first-child { animation: ddIn .7s cubic-bezier(.2,1.4,.4,1) both; }
 .tv-screen.enter > .tv-dd span:last-child { animation: ddIn .7s .15s cubic-bezier(.2,1.4,.4,1) both; }
 .tv-screen.enter > .tv-board { animation: fadeIn .35s ease both; }
@@ -118,3 +118,4 @@ body.tv { height: 100vh; overflow: hidden; background: #000; }
 .tv-podium-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tv-scores.many .tv-podium-name { font-size: clamp(.7rem, 1.2vw, 1.5rem); }
 .tv-scores.many .tv-podium-score { font-size: clamp(1.1rem, 2.6vw, 3.2rem); }
+.tv-callout { color: var(--white); font-weight: 800; font-size: clamp(1.2rem, 2.6vw, 2.8rem); letter-spacing: .02em; }

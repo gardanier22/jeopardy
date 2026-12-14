@@ -49,11 +49,6 @@ class GameCreateForm(forms.Form):
     dj_values = forms.CharField(label="Point values (top to bottom)", initial=_values_text(DEFAULT_DOUBLE_VALUES))
     dj_daily_doubles = forms.IntegerField(label="Daily Doubles", min_value=0, initial=DEFAULT_DOUBLE_DAILY_DOUBLES)
 
-    sudden_death_clues = forms.IntegerField(
-        label="Sudden Death questions", min_value=0, max_value=5, initial=2,
-        help_text="Backup questions used only if everyone finishes Double Jeopardy at $0 or below.",
-    )
-
     allow_negative_scores = forms.TypedChoiceField(
         label="Scores", choices=[("1", "Negative scores allowed"), ("0", "Minimum score of $0")],
         coerce=lambda v: v == "1", initial="1",

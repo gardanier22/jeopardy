@@ -3,8 +3,6 @@ Turns a session into plain data for templates. Both the host view and the TV
 display use this, so they always agree about what's on screen.
 """
 
-import zlib
-
 from django.utils import timezone
 
 from . import engine
@@ -99,24 +97,11 @@ def final(session: GameSession, seats: list) -> dict | None:
     }
 
 
-def sudden(session: GameSession) -> dict | None:
-    if session.stage != GameSession.Stage.SUDDEN_DEATH:
-        return None
-    state = session.live_state.get("sudden") or {}
-    question = engine.current_sudden_question(session)
-    return {
-        **state,
-        "question": question,
-        "number": state.get("index", 0) + 1,
-        "has_more": state.get("index", 0) + 1 < len(engine.sudden_death_questions(session)),
-    }
-
-
 def timer(session: GameSession) -> dict | None:
     seconds = session.rules.get("timer_seconds")
     if not seconds:
         return None
-    state = session.live_state.get("clue") or session.live_state.get("final") or session.live_state.get("sudden") or {}
+    state = session.live_state.get("clue") or session.live_state.get("final") or {}
     if not state.get("timer_started"):
         return None
     return {"seconds": seconds, "started": state["timer_started"]}
@@ -132,7 +117,6 @@ def context(session: GameSession) -> dict:
         "board": board(session, stage) if stage in ("J", "DJ") else None,
         "clue": open_clue(session, seats),
         "final": final(session, seats),
-        "sudden": sudden(session),
         "timer": timer(session),
         "server_now": timezone.now().isoformat(),
         "winners": [s for s in seats if s.is_winner],
@@ -153,8 +137,4 @@ def _screen_key(session: GameSession) -> str:
     if "final" in state:
         f = state["final"]
         return f"final:{f['phase']}:{len(f.get('revealed', []))}"
-    if "sudden" in state:
-        sd = state["sudden"]
-        custom = (sd.get("custom") or {}).get("clue", "")
-        return f"sudden:{sd.get('index')}:{zlib.crc32(custom.encode())}"
     return f"board:{session.stage}"

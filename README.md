@@ -18,7 +18,7 @@ permanent all-time leaderboard.
 - **Contestant intros:** a 🎤 Intros panel on the host screen lists tonight's players with their bios to
   read aloud; tap any name on the host scoreboard to see that player's bio (never shown on the TV)
 - **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
-  optional Sudden Death questions, live checklist of what's left before publishing
+  live checklist of what's left before publishing
 - **Game library:** search, tags, duplicate, archive, version history, read-only board preview
 - **Reuse content:** copy any category from a published game into a new one
 - **Sound menu:** upload your own clips (e.g. intro and outro songs); the speaker button in the
@@ -33,8 +33,8 @@ permanent all-time leaderboard.
   and board fill-in at the start of each round, scores flash green/red when they change,
   Final Jeopardy! answers flip in one by one, confetti for the winner
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
-  responses; dramatic one-by-one reveals
-- **Sudden Death:** if everyone finishes at $0 or below – exactly one winner, or no winner
+  responses; dramatic one-by-one reveals. If nobody is above $0 after Double Jeopardy!, the
+  highest score wins
 - **All-time leaderboard:** ranked by wins with games played and win % alongside; sort by
   win %, total points, average, best game or longest streak; all-time champion banner
 - **Head-to-head:** every pair's win–loss–tie record in games they both played
@@ -54,7 +54,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 172 automated tests; GitHub Actions CI on PostgreSQL
+- 173 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.
@@ -215,12 +215,12 @@ Each backup folder contains a `README.txt` with the exact restore command.
 python manage.py import_game game_packs\dune-part-one.json
 ```
 
-It arrives published and ready to play; edit it in the builder like any other game (edits create
+It arrives published and ready to play (an `"SD"` section in older files is ignored); edit it in the builder like any other game (edits create
 a new version). Use `--draft` to import it unpublished, or `--title "New name"` for a second copy.
 
 | Pack | Board | Notes |
 |---|---|---|
-| `dune-part-one.json` | 5 × 5, both rounds | Trivia from the 2021 film; 3 Daily Doubles, Final Jeopardy!, 2 Sudden Death questions |
+| `dune-part-one.json` | 5 × 5, both rounds | Trivia from the 2021 film; 3 Daily Doubles, Final Jeopardy! |
 
 ### Demo data with history
 

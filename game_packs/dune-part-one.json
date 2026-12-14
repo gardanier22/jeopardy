@@ -293,16 +293,6 @@
       "category": "Fremen Names",
       "clue": "Paul takes this Fremen name, after a hardy desert mouse, at the end of the film.",
       "response": "What is Muad'Dib?"
-    },
-    "SD": [
-      {
-        "clue": "This actor plays Paul Atreides.",
-        "response": "Who is Timothée Chalamet?"
-      },
-      {
-        "clue": "Besides Jordan, the desert scenes were filmed near Abu Dhabi in this country.",
-        "response": "What is the United Arab Emirates?"
-      }
-    ]
+    }
   }
 }

@@ -256,42 +256,12 @@
         </div>
       {% endif %}
 
-      {# ---------------- Sudden Death ---------------- #}
-      {% if sudden %}
-        <div class="host-sudden">
-          <p class="host-clue-meta">Sudden Death · everyone finished at $0 or below · first correct answer wins</p>
-          {% if sudden.question %}
-            <p class="host-clue-text">{{ sudden.question.clue }}</p>
-            <p class="host-response">Correct response: <strong>{{ sudden.question.response }}</strong></p>
-            {% if timer %}{% include "play/_timer.html" %}{% endif %}
-            <div class="judge-grid">
-              {% for s in seats %}
-              <div class="judge-row" style="--ring: {{ s.player.color }}">
-                <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
-                <button class="btn btn-sm btn-correct" hx-post="{{ act }}" hx-vals='{"action": "sd_winner", "seat": "{{ s.pk }}"}'
-                        hx-confirm="{{ s.player }} answered correctly and wins the game?">✓ Got it – wins!</button>
-              </div>
-              {% endfor %}
-            </div>
-            <div class="row clue-actions">
-              <button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "toggle_response"}'>{% if sudden.show_response %}Hide answer on TV{% else %}Show answer on TV{% endif %}</button>
-              {% if sudden.has_more %}<button class="btn btn-sm btn-outline" hx-post="{{ act }}" hx-vals='{"action": "sd_next"}'>Everyone missed – next question</button>{% endif %}
-            </div>
-          {% else %}
-            <p class="muted">No Sudden Death question {% if sudden.number > 1 %}left{% else %}saved with this game{% endif %}. Type one in:</p>
-          {% endif %}
-
-          <details class="custom-q" {% if not sudden.question %}open{% endif %}>
-            <summary>Ask your own question instead</summary>
-            <form hx-post="{{ act }}" class="stack">
-              <input type="hidden" name="action" value="sd_custom">
-              <textarea name="clue" rows="2" placeholder="Question" required></textarea>
-              <input type="text" name="response" placeholder="Correct response" required maxlength="300">
-              <button class="btn btn-sm btn-gold" type="submit">Show on TV</button>
-            </form>
-          </details>
-          <button class="btn btn-ghost" hx-post="{{ act }}" hx-vals='{"action": "sd_no_winner"}'
-                  hx-confirm="End with no winner? Everyone gets a loss.">Everyone missed – end with no winner</button>
+      {% if stage == "SD" %}
+        {# Only an older game paused mid–Sudden Death (a feature that's since been removed) lands here. #}
+        <div class="host-clue">
+          <p>This game was saved during Sudden Death, which is no longer part of the game.</p>
+          <button class="btn btn-gold" hx-post="{{ act }}" hx-vals='{"action": "end"}'
+                  hx-confirm="End the game now? The highest score wins.">End &amp; save results</button>
         </div>
       {% endif %}
     </section>

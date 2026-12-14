@@ -30,14 +30,16 @@ class GameSession(models.Model):
         JEOPARDY = "J", "Jeopardy!"
         DOUBLE = "DJ", "Double Jeopardy!"
         FINAL = "FJ", "Final Jeopardy!"
-        SUDDEN_DEATH = "SD", "Sudden Death"
+        SUDDEN_DEATH = "SD", "Sudden Death"  # older games only
         FINISHED = "END", "Finished"
 
     class Outcome(models.TextChoices):
         FINAL_JEOPARDY = "final", "Decided by Final Jeopardy"
+        NO_FINAL = "no_final", "Decided after Double Jeopardy (nobody above $0)"
+        ENDED_EARLY = "ended_early", "Ended early by host"
+        # Sudden Death was removed in a later version; kept so older games still display.
         SUDDEN_DEATH = "sudden_death", "Decided by Sudden Death"
         NO_WINNER = "no_winner", "No winner (everyone missed Sudden Death)"
-        ENDED_EARLY = "ended_early", "Ended early by host"
 
     # Only completed sessions count toward statistics.
     STATS_STATUSES = {Status.COMPLETED}

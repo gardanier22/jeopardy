@@ -1,6 +1,6 @@
 {
   "title": "Demo: Quick Winter Game",
-  "description": "A short custom game: 3 categories \u00d7 3 clues per round, no negative scores, 15-second display timer.",
+  "description": "A short custom game: 3 categories × 3 clues per round, no negative scores, 15-second display timer.",
   "tags": [
     "Christmas",
     "Demo"
@@ -140,12 +140,6 @@
       "category": "Holiday Traditions",
       "clue": "This eight-night festival of lights commemorates the rededication of the Second Temple in Jerusalem.",
       "response": "What is Hanukkah?"
-    },
-    "SD": [
-      {
-        "clue": "The number of days in a leap year.",
-        "response": "What is 366?"
-      }
-    ]
+    }
   }
 }

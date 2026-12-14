@@ -52,7 +52,6 @@ def create_template(
     title: str,
     description: str = "",
     shapes: dict[str, BoardShape] | None = None,
-    sudden_death_clues: int = 1,
 ) -> GameTemplate:
     """Create a new game with an empty draft (v1) laid out in the given shape."""
     shapes = shapes or default_shapes()
@@ -77,17 +76,12 @@ def create_template(
     final = Round.objects.create(version=version, kind=Round.Kind.FINAL, category_count=1)
     Clue.objects.create(category=Category.objects.create(round=final, position=0), position=0)
 
-    if sudden_death_clues:
-        sd = Round.objects.create(version=version, kind=Round.Kind.SUDDEN_DEATH, category_count=1)
-        sd_cat = Category.objects.create(round=sd, position=0, title="Sudden Death")
-        Clue.objects.bulk_create(
-            Clue(category=sd_cat, position=i) for i in range(sudden_death_clues)
-        )
     return template
 
 
 def _copy_version_content(source: GameVersion, target: GameVersion) -> None:
-    for rnd in source.rounds.all():
+    # Sudden Death rounds from older versions are not carried forward (the feature was removed).
+    for rnd in source.rounds.exclude(kind=Round.Kind.SUDDEN_DEATH):
         new_round = Round.objects.create(
             version=target,
             kind=rnd.kind,
@@ -173,8 +167,9 @@ class ValidationReport:
 
 
 def _load(version: GameVersion) -> list[Round]:
+    """The playable rounds of a version (older versions may also hold an unused Sudden Death round)."""
     return list(
-        version.rounds.prefetch_related(
+        version.rounds.exclude(kind=Round.Kind.SUDDEN_DEATH).prefetch_related(
             Prefetch("categories", queryset=Category.objects.prefetch_related("clues"))
         )
     )
@@ -228,36 +223,20 @@ def validate_version(version: GameVersion) -> ValidationReport:
                 f"{label}: {rnd.daily_double_count} Daily Double(s) required, {dd_total} marked."
             )
 
-    for kind in (Round.Kind.FINAL, Round.Kind.SUDDEN_DEATH):
-        rnd = rounds.get(kind)
-        if not rnd:
-            continue
-        label = rnd.get_kind_display()
-        clues = [c for cat in rnd.categories.all() for c in cat.clues.all()]
-        if kind == Round.Kind.FINAL:
-            cats = list(rnd.categories.all())
-            if len(cats) != 1 or len(clues) != 1:
-                report.errors.append(f"{label}: must have exactly one category and one clue.")
-            elif not cats[0].title.strip():
-                report.errors.append(f"{label}: category title is blank.")
+    final = rounds.get(Round.Kind.FINAL)
+    if final:
+        label = final.get_kind_display()
+        cats = list(final.categories.all())
+        clues = [c for cat in cats for c in cat.clues.all()]
+        if len(cats) != 1 or len(clues) != 1:
+            report.errors.append(f"{label}: must have exactly one category and one clue.")
+        elif not cats[0].title.strip():
+            report.errors.append(f"{label}: category title is blank.")
         for clue in clues:
             if clue.is_daily_double:
                 report.errors.append(f"{label}: Daily Doubles are only allowed on the boards.")
-            has_clue, has_response = bool(clue.clue_text.strip()), bool(clue.response_text.strip())
-            # Sudden Death slots are optional: blank is fine, half-filled is not.
-            optional_blank = kind == Round.Kind.SUDDEN_DEATH and not has_clue and not has_response
-            if not optional_blank and not (has_clue and has_response):
-                report.errors.append(f"{label}: question {clue.position + 1} needs a clue and a response.")
-
-    if Round.Kind.SUDDEN_DEATH not in rounds or not any(
-        c.clue_text.strip()
-        for cat in rounds[Round.Kind.SUDDEN_DEATH].categories.all()
-        for c in cat.clues.all()
-    ):
-        report.warnings.append(
-            "No Sudden Death question. If every player finishes Double Jeopardy at $0 or below, "
-            "the host will need to type one in during the game."
-        )
+            if not clue.clue_text.strip() or not clue.response_text.strip():
+                report.errors.append(f"{label}: needs a clue and a correct response.")
     return report
 
 
@@ -372,7 +351,7 @@ def remove_category(category: Category) -> None:
     rnd = category.round
     _assert_draft(rnd.version)
     if not rnd.is_board:
-        raise ValueError("Final Jeopardy and Sudden Death categories can't be removed.")
+        raise ValueError("The Final Jeopardy category can't be removed.")
     if rnd.categories.count() <= MIN_CATEGORIES:
         raise ValueError("A round needs at least one category.")
     removed_position = category.position

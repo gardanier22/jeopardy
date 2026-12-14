@@ -252,3 +252,14 @@ def test_bios_never_reach_the_tv(host_client, live):
     live.refresh_from_db()
     frag = host_client.get(reverse("play:display_fragment", args=[live.pk]), {"rev": -1}).content.decode()
     assert "Secret host notes" not in frag
+
+
+def test_tv_tells_players_to_make_their_wagers(host_client, live):
+    from apps.play import engine
+
+    seat = live.seats.first()
+    engine.adjust_score(live, seat.pk, 500)
+    engine.next_round(live)
+    engine.next_round(live)
+    html = host_client.get(reverse("play:display", args=[live.pk])).content.decode()
+    assert "Players, make your wagers!" in html and "making their wagers" not in html

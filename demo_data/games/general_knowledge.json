@@ -343,16 +343,6 @@
       "category": "Famous Landmarks",
       "clue": "Built as the entrance to the 1889 World's Fair, this structure was meant to stand for only 20 years.",
       "response": "What is the Eiffel Tower?"
-    },
-    "SD": [
-      {
-        "clue": "The smallest prime number.",
-        "response": "What is 2?"
-      },
-      {
-        "clue": "A hexagon has this many sides.",
-        "response": "What is six?"
-      }
-    ]
+    }
   }
 }

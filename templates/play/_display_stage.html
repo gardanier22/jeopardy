@@ -20,7 +20,7 @@
             </div>
           {% endfor %}
         </div>
-        {% if session.outcome == "sudden_death" %}<p class="tv-kicker">won in Sudden Death</p>{% endif %}
+        {% if session.outcome == "no_final" %}<p class="tv-kicker">Nobody finished above $0 – no Final Jeopardy!</p>{% endif %}
       {% endif %}
     </div>
 
@@ -54,7 +54,7 @@
       {% if final.phase == "wagers" %}
         <p class="tv-kicker tv-kicker-big">Final Jeopardy!</p>
         <h1 class="tv-category">{{ final.category }}</h1>
-        <p class="tv-note">Players are making their wagers…</p>
+        <p class="tv-note tv-callout tv-pulse">Players, make your wagers!</p>
       {% elif final.phase == "clue" or final.phase == "responses" %}
         <p class="tv-clue-meta">Final Jeopardy! · {{ final.category }}</p>
         <p class="tv-clue-text">{{ final.clue }}</p>
@@ -80,17 +80,6 @@
       {% endif %}
     </div>
 
-  {% elif sudden %}
-    <div class="tv-clue tv-sudden">
-      <p class="tv-kicker tv-kicker-big">Sudden Death</p>
-      {% if sudden.question %}
-        <p class="tv-clue-text">{{ sudden.question.clue }}</p>
-        {% if sudden.show_response %}<p class="tv-response" data-anim="response" data-anim-value="sd-{{ sudden.number }}">{{ sudden.question.response }}</p>{% endif %}
-        {% if timer %}{% include "play/_timer.html" %}{% endif %}
-      {% else %}
-        <p class="tv-note">Get ready…</p>
-      {% endif %}
-    </div>
   {% endif %}
 
   </div>

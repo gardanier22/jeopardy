@@ -59,9 +59,7 @@ def create(request):
             Round.Kind.JEOPARDY: services.BoardShape(d["j_categories"], d["j_values"], d["j_daily_doubles"]),
             Round.Kind.DOUBLE: services.BoardShape(d["dj_categories"], d["dj_values"], d["dj_daily_doubles"]),
         }
-        template = services.create_template(
-            d["title"], d["description"], shapes=shapes, sudden_death_clues=d["sudden_death_clues"]
-        )
+        template = services.create_template(d["title"], d["description"], shapes=shapes)
         template.tags.set(services.parse_tags(d["tags"]))
         version = template.versions.get()
         version.allow_negative_scores = d["allow_negative_scores"]
@@ -150,7 +148,7 @@ def discard_draft(request, version_pk):
 
 def _load_rounds(version):
     return sorted(
-        version.rounds.prefetch_related(
+        version.rounds.exclude(kind=Round.Kind.SUDDEN_DEATH).prefetch_related(
             Prefetch("categories", queryset=Category.objects.prefetch_related("clues"))
         ),
         key=lambda r: r.sort_index,

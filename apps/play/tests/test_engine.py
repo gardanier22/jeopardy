@@ -2,7 +2,7 @@
 Engine tests use the demo "Quick Winter Game":
   Jeopardy:  3 categories × [100, 200, 300]; Daily Double at J-0-2
   Double:    3 categories × [200, 400, 600]; Daily Double at DJ-1-2
-  Final:     one clue;  Sudden Death: one question
+  Final:     one clue
 """
 
 import pytest
@@ -311,36 +311,25 @@ def test_undo_final_judgement(game):
     assert score(s, a) == 300
 
 
-# --- Sudden Death -----------------------------------------------------------
+# --- Nobody above $0 after Double Jeopardy -----------------------------------
 
 
-def test_sudden_death_when_nobody_is_positive(game):
+def test_no_final_when_nobody_is_above_zero(game):
     s, (a, b, c) = game()
-    s = _to_final(s, (a, b, c), (0, -100, 0))
-    assert s.stage == "SD"
-    assert engine.current_sudden_question(s)["response"] == "What is 366?"
-    engine.toggle_response(s)
-    assert refresh(s).live_state["sudden"]["show_response"] is True
-    engine.sudden_death_winner(s, b.pk)
+    engine.adjust_score(s, b.pk, -100)
+    engine.next_round(s)
+    engine.next_round(s)
     s = refresh(s)
-    assert s.outcome == Outcome.SUDDEN_DEATH
-    results = {seat.pk: (seat.rank, seat.is_winner) for seat in s.seats.all()}
-    # Exactly one winner, even though b had the lowest score; others ranked by score.
-    assert results == {b.pk: (1, True), a.pk: (2, False), c.pk: (2, False)}
+    assert (s.status, s.stage, s.outcome) == ("completed", "END", Outcome.NO_FINAL)
+    results = {seat.pk: (seat.final_score, seat.rank, seat.is_winner) for seat in s.seats.all()}
+    # Highest score wins; the two players tied at $0 share the win.
+    assert results == {a.pk: (0, 1, True), c.pk: (0, 1, True), b.pk: (-100, 3, False)}
 
 
-def test_sudden_death_runs_out_then_custom_question_then_no_winner(game):
-    s, (a, b, _) = game()
-    s = _to_final(s, (a, b), (0, 0))
-    engine.next_sudden_question(s)
-    assert engine.current_sudden_question(refresh(s)) is None  # game only had one
-    with pytest.raises(GameError, match="both a question"):
-        engine.set_custom_sudden_question(s, "Only a clue", "")
-    engine.set_custom_sudden_question(s, "2 + 2", "What is 4?")
-    assert engine.current_sudden_question(refresh(s)) == {"clue": "2 + 2", "response": "What is 4?"}
-    engine.sudden_death_no_winner(s)
-    s = refresh(s)
-    assert s.outcome == Outcome.NO_WINNER and not s.seats.filter(is_winner=True).exists()
+def test_one_player_above_zero_still_plays_final(game):
+    s, (a, b, c) = game()
+    s = _to_final(s, (a, b, c), (100, 0, -50))
+    assert s.stage == "FJ" and s.live_state["final"]["eligible"] == [a.pk]
 
 
 def test_results_can_be_recomputed(game):
@@ -370,11 +359,14 @@ def test_post_game_correction_recalculates_winner(game):
     assert ScoreEvent.objects.filter(kind="correction", note__startswith="After game").count() == 1
 
 
-def test_post_game_correction_keeps_sudden_death_winner(game):
+def test_older_sudden_death_games_keep_their_winner_after_a_correction(game):
     s, (a, b, c) = game()
-    s = _to_final(s, (a, b, c), (0, 0, 0))
-    engine.sudden_death_winner(s, c.pk)
-    engine.correct_completed_game(s, a.pk, 1000, "Typo")
+    engine.end_early(s)
+    # Simulate a game finished before Sudden Death was removed: c won it.
+    GameSession.objects.filter(pk=s.pk).update(outcome=Outcome.SUDDEN_DEATH)
+    s.seats.update(is_winner=False)
+    s.seats.filter(pk=c.pk).update(is_winner=True)
+    engine.correct_completed_game(refresh(s), a.pk, 1000, "Typo")
     s = refresh(s)
     assert s.seats.get(pk=c.pk).is_winner and not s.seats.get(pk=a.pk).is_winner
     assert s.seats.get(pk=a.pk).rank == 2

@@ -100,7 +100,7 @@ family-jeopardy/
 │  └─ play/           live + historical sessions, score ledger
 │      ├─ services.py   create / start a session (2–7 player checks, snapshot)
 │      ├─ engine.py     every host action: clues, judging, Daily Doubles, undo,
-│      │                rounds, Final Jeopardy, Sudden Death, pause/end, results
+│      │                rounds, Final Jeopardy, pause/end, results
 │      └─ presenters.py turns a session into what the host and TV screens show
 ├─ templates/         shared layout + pages
 ├─ static/            CSS, bundled JS and fonts
@@ -136,14 +136,13 @@ erDiagram
   * Editing a published game creates a new draft copied from it (`based_on` records lineage).
   * At most one draft per game (database constraint).
   * Holds the **default play rules** (see §6).
-* **Round** – `J` Jeopardy, `DJ` Double Jeopardy, `FJ` Final, `SD` Sudden Death (optional).
+* **Round** – `J` Jeopardy, `DJ` Double Jeopardy, `FJ` Final Jeopardy (`SD` exists only in older saved games).
   Holds the **board structure**: number of categories, point values per row, number of Daily Doubles.
 * **Category / Clue** – a clue's value defaults to its row value but can be customized.
 * **Reusing content** copies a category's title, clues and responses into a draft column (the column
   keeps its own point values and Daily Double markers). Old and new games never share rows.
 * **Board shape after creation:** categories can be added or removed in a draft; the number of rows
   is fixed when the game is created (duplicate the game to change it).
-* **Sudden Death slots are optional:** blank slots are ignored; a half-filled one blocks publishing.
 
 **Locking is enforced in the model layer:** saving or deleting anything inside a published
 version raises `LockedContentError`; played versions are also `PROTECT`ed in the database.
@@ -215,20 +214,18 @@ older sessions keep loading.
 * Wager range: $0 to current score. Entries are locked once submitted and never shown to the next player.
 * The correct response is hidden on the host screen until judging, because the laptop is passed around.
 
-### Sudden Death (new game-ending path)
-Triggered when **every player finishes Double Jeopardy at $0 or below**.
-1. Normal Final Jeopardy is skipped.
-2. The host reveals a Sudden Death question (from the game's optional `SD` round; if the game
-   has none, or they're used up, the host types one in on the spot).
-3. The first player the host marks correct is the **one and only winner**. Sudden Death awards no points.
-4. If everyone misses, the host chooses **another question** or **end with no winner**
-   (every player is credited with a game played and a loss).
-5. Outcome is recorded as `sudden_death` or `no_winner`.
+### No one above $0 after Double Jeopardy
+Nobody can wager, so Final Jeopardy is skipped and the game ends: highest score wins, ties share
+the win (outcome `no_final`).
+
+*History note:* an earlier version had a Sudden Death tiebreaker. It was removed to keep the game
+simple. Old games that ended that way keep their recorded winner and still display; old Sudden
+Death rounds in saved game versions and in game files are ignored.
 
 ### Ending a game
 | Action | Status | Counts in stats? |
 |---|---|---|
-| Finish normally | `completed`, outcome `final` / `sudden_death` / `no_winner` | Yes |
+| Finish normally | `completed`, outcome `final` or `no_final` | Yes |
 | End & save early | `completed`, outcome `ended_early` | Yes |
 | Pause | `paused` – resumes exactly where it stopped | Not until completed |
 | Abandon | `abandoned` | No |
@@ -253,7 +250,7 @@ cached without changing any page.
 * Archived players are hidden from the leaderboard by default (toggle to include them), but their
   games still count for everyone else's head-to-head and history.
 * Post-game corrections add a `correction` score event (note required, prefixed "After game") and
-  re-run `engine.compute_results`; a Sudden Death winner stays the winner.
+  re-run `engine.compute_results`.
 
 | Stat | Definition |
 |---|---|
@@ -267,8 +264,8 @@ cached without changing any page.
 | Head-to-head | For each pair, games both played: who finished higher by **rank**, else tie |
 | Main leaderboard | Ranked by wins; shows games played and win % beside it so small samples are obvious |
 
-**Winner rules:** normal games – highest final score(s), ties share the win. Sudden Death – exactly one
-winner, the player who answered correctly (rank 1); others ranked by score. `no_winner` – nobody wins. Head-to-head uses rank so a Sudden Death win counts.
+**Winner rules:** highest final score(s) win; ties share the win. (Older Sudden Death games keep their
+recorded winner; older `no_winner` games have no winner.) Head-to-head compares rank.
 
 ---
 
