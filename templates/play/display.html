@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ session.title }} · TV</title>
   <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
-  <link rel="stylesheet" href="{% static 'css/display.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_V }}">
+  <link rel="stylesheet" href="{% static 'css/display.css' %}?v={{ ASSET_V }}">
   <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'vendor/alpine.min.js' %}" defer></script>
-  <script src="{% static 'js/game.js' %}" defer></script>
+  <script src="{% static 'js/game.js' %}?v={{ ASSET_V }}" defer></script>
 </head>
 <body class="tv" x-data="{ full: !!document.fullscreenElement }" @fullscreenchange.document="full = !!document.fullscreenElement">
   <div class="tv-corner">

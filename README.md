@@ -8,7 +8,7 @@ permanent all-time leaderboard.
 > statistics. Deployment and the optional public demo are last.
 > See the [roadmap](docs/ARCHITECTURE.md#12-development-roadmap).
 
-![CI](https://github.com/OWNER/family-jeopardy/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/gardanier22/Jeopardy/actions/workflows/ci.yml/badge.svg)
 
 ## Features
 
