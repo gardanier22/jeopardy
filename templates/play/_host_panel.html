@@ -250,11 +250,11 @@
           {% elif final.phase == "judging" %}
             <p class="host-clue-text small-clue">{{ final.clue }}</p>
             <p class="host-response">Correct response: <strong>{{ final.response }}</strong></p>
-            <p class="muted small">For the classic reveal: ① show a player's answer, then mark ② Correct or Wrong to reveal their wager. Or mark Correct/Wrong straight away to show both at once.</p>
+            <p class="muted small">Go top to bottom: lowest score going into Final first, the leader last. ① Show a player's answer, then ② Correct or Wrong reveals their wager (or judge straight away to show both at once). The correct response appears on the TV as soon as someone gets it right.</p>
             <div class="judge-grid">
               {% for s in final.eligible_seats %}
               <div class="judge-row final-judge" style="--ring: {{ s.player.color }}">
-                <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</span>
+                <span class="judge-name">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }} <span class="muted small">({{ s.start_score|money }})</span></span>
                 <span class="final-answer">“{{ s.entry.response }}” · wagered <strong class="gold">${{ s.entry.wager }}</strong></span>
                 {% if s.entry.is_correct is None %}
                   {% if not s.shown %}

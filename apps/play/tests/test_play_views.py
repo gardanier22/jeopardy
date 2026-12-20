@@ -329,3 +329,44 @@ def test_final_answer_then_wager_reveal(host_client, live):
     html = host_client.get(tv).content.decode()
     assert "What is Kwanzaa?" in html and "$250" in html
     assert FinalEntry.objects.get(seat=b).is_correct is False
+
+
+def test_final_reveals_lowest_first_and_shows_correct_response_after_first_correct(host_client, live):
+    from apps.play import engine
+    from apps.play.models import GameSession
+
+    a, b, c = live.seats.order_by("seat")
+    engine.adjust_score(live, a.pk, 1000)  # leader
+    engine.adjust_score(live, b.pk, 300)
+    engine.adjust_score(live, c.pk, 600)
+    engine.next_round(live)
+    engine.next_round(live)
+    for seat, wager in ((a, 500), (b, 300), (c, 100)):
+        engine.submit_final_wager(live, seat.pk, wager)
+    engine.show_final_clue(live)
+    engine.collect_final_responses(live)
+    for seat in (a, b, c):
+        engine.submit_final_response(live, seat.pk, f"Answer from {seat.player}")
+    engine.start_final_judging(live)
+    live.refresh_from_db()
+    correct = engine.round_data(live, GameSession.Stage.FINAL)["categories"][0]["clues"][0]["response"]
+    act = reverse("play:action", args=[live.pk])
+    tv = reverse("play:display", args=[live.pk])
+
+    host = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
+    order = [host.index(f"Answer from {seat.player}") for seat in (b, c, a)]
+    assert order == sorted(order)  # $300, $600, then the $1,000 leader
+
+    host_client.post(act, {"action": "final_judge", "seat": b.pk, "correct": "0"})
+    assert correct not in host_client.get(tv).content.decode()  # nobody right yet
+
+    host_client.post(act, {"action": "final_judge", "seat": c.pk, "correct": "1"})
+    html = host_client.get(tv).content.decode()
+    assert correct in html  # shown as soon as someone gets it right…
+    tv_order = [html.index(f"Answer from {seat.player}") for seat in (b, c)]
+    assert tv_order == sorted(tv_order)
+
+    # …and the order stays put after scores change.
+    host = host_client.get(reverse("play:host", args=[live.pk])).content.decode()
+    order = [host.index(f"Answer from {seat.player}") for seat in (b, c, a)]
+    assert order == sorted(order)

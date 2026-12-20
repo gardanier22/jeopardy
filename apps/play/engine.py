@@ -362,7 +362,11 @@ def next_round(session: GameSession) -> GameSession:
             # Nobody can wager, so there's no Final Jeopardy: highest score wins.
             return _complete(s, GameSession.Outcome.NO_FINAL)
         s.stage = Stage.FINAL
-        s.live_state = {"final": {"phase": "wagers", "eligible": eligible, "revealed": [], "timer_started": None}}
+        s.live_state = {"final": {
+            "phase": "wagers", "eligible": eligible, "revealed": [], "timer_started": None,
+            # Scores going into Final, so reveals can run lowest to highest like the show.
+            "start_scores": {str(seat_id): current[seat_id] for seat_id in eligible},
+        }}
     else:
         raise GameError("There's no next round from here.")
     return _save(s, "stage")

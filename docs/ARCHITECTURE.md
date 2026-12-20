@@ -216,6 +216,8 @@ older sessions keep loading.
 * Reveal, per player: **Show answer** puts the response on the TV with the wager hidden (`final.shown`);
   **Correct/Wrong** then reveals the wager and applies it (`final.revealed`). Judging without showing
   first reveals both at once.
+* Players are listed (host and TV) by their score going into Final, lowest first, from
+  `final.start_scores`. The TV shows the correct response after the first correct reveal, or once all are judged.
 
 ### Contestant introductions
 * **Start intros** (host, while the board is showing) sets `live_state.intro`; the TV shows one contestant's

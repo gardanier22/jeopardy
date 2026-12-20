@@ -34,7 +34,8 @@ permanent all-time leaderboard.
   and board fill-in at the start of each round, scores flash green/red when they change,
   Final Jeopardy! answers flip in one by one, confetti for the winner
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
-  responses; show-style reveals – each player's answer first, then their wager when judged (or both at once). If nobody is above $0 after Double Jeopardy!, the
+  responses; show-style reveals from lowest score to the leader – each player's answer first, then their wager when
+  judged (or both at once); the correct response hits the TV as soon as someone gets it right. If nobody is above $0 after Double Jeopardy!, the
   highest score wins
 - **Home dashboard:** top-5 leaderboard (wins, games, win %, points), recent games with winners,
   and spotlights on the highest and lowest single-game scores of all time
@@ -57,7 +58,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 178 automated tests; GitHub Actions CI on PostgreSQL
+- 179 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

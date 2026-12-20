@@ -89,7 +89,7 @@
             </div>
           {% endfor %}
         </div>
-        {% if final.all_judged %}<p class="tv-response" data-anim="final-response" data-anim-value="shown">{{ final.response }}</p>{% endif %}
+        {% if final.any_correct or final.all_judged %}<p class="tv-response" data-anim="final-response" data-anim-value="shown">{{ final.response }}</p>{% endif %}
       {% endif %}
     </div>
 

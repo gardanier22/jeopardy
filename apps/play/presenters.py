@@ -85,7 +85,10 @@ def final(session: GameSession, seats: list) -> dict | None:
             seat.revealed = seat.pk in state["revealed"]
             # Response on the TV but wager not yet revealed.
             seat.shown = seat.pk in state.get("shown", []) and not seat.revealed
+            seat.start_score = _final_start_score(seat, state)
             eligible.append(seat)
+    # Reveal order, like the show: lowest score going into Final first, leader last.
+    eligible.sort(key=lambda seat: (seat.start_score, seat.seat))
     return {
         **state,
         "category": cat["title"],
@@ -96,7 +99,20 @@ def final(session: GameSession, seats: list) -> dict | None:
         "all_wagered": all(s.entry for s in eligible),
         "all_answered": all(s.entry and s.entry.response for s in eligible),
         "all_judged": all(s.entry and s.entry.is_correct is not None for s in eligible),
+        # The TV shows the correct response once someone gets it right (or when everyone's judged).
+        "any_correct": any(s.entry and s.entry.is_correct and s.revealed for s in eligible),
     }
+
+
+def _final_start_score(seat, state: dict) -> int:
+    saved = state.get("start_scores", {}).get(str(seat.pk))
+    if saved is not None:
+        return saved
+    # Games started before start_scores existed: undo this seat's revealed wager.
+    entry = seat.entry
+    if seat.revealed and entry and entry.is_correct is not None:
+        return seat.score - entry.wager if entry.is_correct else seat.score + entry.wager
+    return seat.score
 
 
 def intro(session: GameSession, seats: list) -> dict | None:
