@@ -1,0 +1,247 @@
+{
+  "title": "General Knowledge Vol. 3",
+  "description": "More mixed trivia for the whole family. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "General Knowledge"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "At the Movies",
+          "clues": [
+            {
+              "clue": "Tom Hanks voices this pull-string cowboy in Toy Story.",
+              "response": "Who is Woody?"
+            },
+            {
+              "clue": "In The Wizard of Oz, this is the name of Dorothy's little dog.",
+              "response": "Who is Toto?"
+            },
+            {
+              "clue": "This 1997 film about a doomed ocean liner won 11 Academy Awards.",
+              "response": "What is Titanic?"
+            },
+            {
+              "clue": "He directed Jaws, E.T. and Jurassic Park.",
+              "response": "Who is Steven Spielberg?"
+            },
+            {
+              "clue": "Released in 1937, it was Disney's first full-length animated feature.",
+              "response": "What is Snow White and the Seven Dwarfs?"
+            }
+          ]
+        },
+        {
+          "title": "Weather or Not",
+          "clues": [
+            {
+              "clue": "Balls of ice that fall during some thunderstorms are called this.",
+              "response": "What is hail?"
+            },
+            {
+              "clue": "This instrument measures temperature.",
+              "response": "What is a thermometer?"
+            },
+            {
+              "clue": "A tornado that forms over water is called this.",
+              "response": "What is a waterspout?"
+            },
+            {
+              "clue": "This instrument measures air pressure and helps forecast storms.",
+              "response": "What is a barometer?"
+            },
+            {
+              "clue": "Tornadoes are rated EF0 to EF5 on this scale, named for a meteorologist.",
+              "response": "What is the (Enhanced) Fujita scale?"
+            }
+          ]
+        },
+        {
+          "title": "Oceans & Seas",
+          "clues": [
+            {
+              "clue": "It's the largest and deepest of Earth's oceans.",
+              "response": "What is the Pacific Ocean?"
+            },
+            {
+              "clue": "Bordered by Israel and Jordan, this lake is so salty that swimmers easily float.",
+              "response": "What is the Dead Sea?"
+            },
+            {
+              "clue": "The Titanic sank in this ocean in 1912.",
+              "response": "What is the Atlantic Ocean?"
+            },
+            {
+              "clue": "The deepest known point in the ocean, it's at the bottom of the Mariana Trench.",
+              "response": "What is the Challenger Deep?",
+              "daily_double": true
+            },
+            {
+              "clue": "Bordered by Russia and Iran, it's the world's largest inland body of water.",
+              "response": "What is the Caspian Sea?"
+            }
+          ]
+        },
+        {
+          "title": "Game Night",
+          "clues": [
+            {
+              "clue": "Boardwalk and Park Place are the priciest properties in this board game.",
+              "response": "What is Monopoly?"
+            },
+            {
+              "clue": "Colonel Mustard, in the library, with the candlestick, in this mystery game.",
+              "response": "What is Clue?"
+            },
+            {
+              "clue": "Players build words with letter tiles on a 15-by-15 grid in this game.",
+              "response": "What is Scrabble?"
+            },
+            {
+              "clue": "In chess, it's the only piece that can jump over other pieces.",
+              "response": "What is the knight?"
+            },
+            {
+              "clue": "Players trade brick, lumber, wool, grain and ore to settle this game's island.",
+              "response": "What is Catan?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Mythology",
+          "clues": [
+            {
+              "clue": "He was king of the Greek gods.",
+              "response": "Who is Zeus?"
+            },
+            {
+              "clue": "This hammer-wielding Norse god controls thunder.",
+              "response": "Who is Thor?"
+            },
+            {
+              "clue": "This Gorgon with snakes for hair could turn people to stone with a look.",
+              "response": "Who is Medusa?"
+            },
+            {
+              "clue": "The Roman messenger god, he shares his name with the planet closest to the Sun.",
+              "response": "Who is Mercury?",
+              "daily_double": true
+            },
+            {
+              "clue": "In Egyptian myth, this jackal-headed god guided the souls of the dead.",
+              "response": "Who is Anubis?"
+            }
+          ]
+        },
+        {
+          "title": "Famous Firsts",
+          "clues": [
+            {
+              "clue": "In 1932, she became the first woman to fly solo across the Atlantic.",
+              "response": "Who is Amelia Earhart?"
+            },
+            {
+              "clue": "In 1961, this Soviet cosmonaut became the first person in space.",
+              "response": "Who is Yuri Gagarin?"
+            },
+            {
+              "clue": "Nicknamed \"The First State,\" it was the first to ratify the U.S. Constitution.",
+              "response": "What is Delaware?"
+            },
+            {
+              "clue": "She was the first woman to win a Nobel Prize, and the first person to win two.",
+              "response": "Who is Marie Curie?"
+            },
+            {
+              "clue": "In 1953, Edmund Hillary and this Sherpa were the first confirmed to summit Everest.",
+              "response": "Who is Tenzing Norgay?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Before & After",
+          "clues": [
+            {
+              "clue": "A classic lunchbox sandwich + a small Easter candy.",
+              "response": "What is peanut butter and jelly bean?"
+            },
+            {
+              "clue": "Disney's famous mouse + a board game with a contraption that drops a cage.",
+              "response": "What is Mickey Mousetrap?"
+            },
+            {
+              "clue": "A powder used to make casts + a hotel heiress.",
+              "response": "What is plaster of Paris Hilton?"
+            },
+            {
+              "clue": "The 16th president + a classic wooden building toy.",
+              "response": "What is Abraham Lincoln Logs?"
+            },
+            {
+              "clue": "The King of Pop + an abstract painter famous for dripping paint.",
+              "response": "What is Michael Jackson Pollock?"
+            }
+          ]
+        },
+        {
+          "title": "Fruits & Veggies",
+          "clues": [
+            {
+              "clue": "Bugs Bunny's favorite snack, this orange root vegetable is rich in vitamin A.",
+              "response": "What is a carrot?"
+            },
+            {
+              "clue": "This tropical fruit wears a spiky crown of leaves.",
+              "response": "What is a pineapple?"
+            },
+            {
+              "clue": "Botanically a fruit, this red \"vegetable\" is the main ingredient in ketchup.",
+              "response": "What is a tomato?"
+            },
+            {
+              "clue": "This fuzzy brown fruit was once known as the Chinese gooseberry.",
+              "response": "What is a kiwi (kiwifruit)?"
+            },
+            {
+              "clue": "This spiky Southeast Asian fruit smells so strong it's banned on some public transit.",
+              "response": "What is durian?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "World Flags",
+      "clue": "It's the only country in the world whose national flag isn't a rectangle or square.",
+      "response": "What is Nepal?"
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "title": "General Knowledge Vol. 2",
+  "description": "Mixed trivia for the whole family. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "General Knowledge"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Around the World",
+          "clues": [
+            {
+              "clue": "The longest river in Africa, it flows north into the Mediterranean Sea.",
+              "response": "What is the Nile?"
+            },
+            {
+              "clue": "The ancient Inca citadel of Machu Picchu sits high in the Andes of this country.",
+              "response": "What is Peru?"
+            },
+            {
+              "clue": "Mount Kilimanjaro, Africa's tallest peak, is in this country.",
+              "response": "What is Tanzania?"
+            },
+            {
+              "clue": "Completely surrounded by Rome, it's the smallest country in the world by area.",
+              "response": "What is Vatican City?",
+              "daily_double": true
+            },
+            {
+              "clue": "Sweden's capital, this city is built across 14 islands connected by bridges.",
+              "response": "What is Stockholm?"
+            }
+          ]
+        },
+        {
+          "title": "TV Time",
+          "clues": [
+            {
+              "clue": "Homer, Marge, Bart, Lisa and Maggie have lived in Springfield on this cartoon since 1989.",
+              "response": "What is The Simpsons?"
+            },
+            {
+              "clue": "Ross, Rachel, Monica, Chandler, Joey and Phoebe hang out at Central Perk on this sitcom.",
+              "response": "What is Friends?"
+            },
+            {
+              "clue": "Michael Scott manages the Scranton branch of Dunder Mifflin on this mockumentary.",
+              "response": "What is The Office?"
+            },
+            {
+              "clue": "Chemistry teacher Walter White turns to cooking meth on this AMC drama.",
+              "response": "What is Breaking Bad?"
+            },
+            {
+              "clue": "Bob Odenkirk plays a scrappy lawyer in this Breaking Bad prequel.",
+              "response": "What is Better Call Saul?"
+            }
+          ]
+        },
+        {
+          "title": "The Human Body",
+          "clues": [
+            {
+              "clue": "This muscular organ pumps blood through your body.",
+              "response": "What is the heart?"
+            },
+            {
+              "clue": "By area and weight, it's the largest organ of the human body.",
+              "response": "What is the skin?"
+            },
+            {
+              "clue": "The femur, the longest bone in the body, is found in this part of the leg.",
+              "response": "What is the thigh?"
+            },
+            {
+              "clue": "Counting wisdom teeth, an adult usually has this many teeth.",
+              "response": "What is 32?"
+            },
+            {
+              "clue": "Found in the middle ear, this stirrup-shaped bone is the smallest in the body.",
+              "response": "What is the stapes?"
+            }
+          ]
+        },
+        {
+          "title": "Holiday Cheer",
+          "clues": [
+            {
+              "clue": "Carving jack-o'-lanterns is a classic tradition of this October holiday.",
+              "response": "What is Halloween?"
+            },
+            {
+              "clue": "This eight-night Jewish holiday is known as the Festival of Lights.",
+              "response": "What is Hanukkah?"
+            },
+            {
+              "clue": "In the U.S., this holiday falls on the fourth Thursday in November.",
+              "response": "What is Thanksgiving?"
+            },
+            {
+              "clue": "In the 1823 poem \"A Visit from St. Nicholas,\" this reindeer is named first.",
+              "response": "Who is Dasher?"
+            },
+            {
+              "clue": "The African American cultural celebration of Kwanzaa lasts this many days.",
+              "response": "What is seven?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Famous Artists",
+          "clues": [
+            {
+              "clue": "This Dutch painter created \"The Starry Night\" in 1889.",
+              "response": "Who is Vincent van Gogh?"
+            },
+            {
+              "clue": "Leonardo da Vinci's portrait with a famous smile, it hangs in the Louvre.",
+              "response": "What is the Mona Lisa?"
+            },
+            {
+              "clue": "He spent about four years painting the ceiling of the Sistine Chapel.",
+              "response": "Who is Michelangelo?"
+            },
+            {
+              "clue": "This Spanish artist co-founded Cubism and painted \"Guernica.\"",
+              "response": "Who is Pablo Picasso?"
+            },
+            {
+              "clue": "Married to muralist Diego Rivera, this Mexican painter is famous for her self-portraits.",
+              "response": "Who is Frida Kahlo?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Elementary",
+          "clues": [
+            {
+              "clue": "The element with the symbol O, we breathe it to stay alive.",
+              "response": "What is oxygen?"
+            },
+            {
+              "clue": "Number 1 on the periodic table, it's the lightest element.",
+              "response": "What is hydrogen?"
+            },
+            {
+              "clue": "Its chemical symbol, Au, comes from the Latin word aurum.",
+              "response": "What is gold?"
+            },
+            {
+              "clue": "Its symbol, Fe, comes from the Latin ferrum; it's the main ingredient in steel.",
+              "response": "What is iron?"
+            },
+            {
+              "clue": "Bananas are known for this element, whose symbol is K.",
+              "response": "What is potassium?"
+            }
+          ]
+        },
+        {
+          "title": "Mr. President",
+          "clues": [
+            {
+              "clue": "He was the first President of the United States.",
+              "response": "Who is George Washington?"
+            },
+            {
+              "clue": "He delivered the Gettysburg Address in 1863.",
+              "response": "Who is Abraham Lincoln?"
+            },
+            {
+              "clue": "He is the only president elected to four terms.",
+              "response": "Who is Franklin D. Roosevelt?"
+            },
+            {
+              "clue": "Elected at age 43, he was the youngest person ever elected president.",
+              "response": "Who is John F. Kennedy?",
+              "daily_double": true
+            },
+            {
+              "clue": "Before 2025, he was the only president to serve two non-consecutive terms.",
+              "response": "Who is Grover Cleveland?"
+            }
+          ]
+        },
+        {
+          "title": "Rhyme Time",
+          "clues": [
+            {
+              "clue": "A chubby kitty.",
+              "response": "What is a fat cat?"
+            },
+            {
+              "clue": "A crimson place to sleep.",
+              "response": "What is a red bed?"
+            },
+            {
+              "clue": "A timid buzzing insect.",
+              "response": "What is a shy fly?"
+            },
+            {
+              "clue": "An angry father.",
+              "response": "What is a mad dad?"
+            },
+            {
+              "clue": "A more slender evening meal.",
+              "response": "What is a thinner dinner?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "U.S. States",
+      "clue": "It's the only U.S. state whose name has just one syllable.",
+      "response": "What is Maine?"
+    }
+  }
+}
