@@ -148,3 +148,13 @@ def test_matrix_and_player_report(players, record):
     report = services.player_report(p["Elise"])
     assert report["stats"].games == 1 and report["opponents"][0]["record"].losses == 1
     assert services.player_report(p["Sam"])["stats"].games == 0
+
+
+def test_score_records_find_best_and_worst_single_game(players, record):
+    assert services.score_records() == {"high": None, "low": None}
+    first = record({"Andrew": (1200, 1, True), "Elise": (800, 2, False)}, players)
+    record({"Jeff": (1200, 1, True), "Sam": (-700, 2, False)}, players)  # ties the high, sets a new low
+    records = services.score_records()
+    assert records["high"].player.display_name == "Andrew" and records["high"].session == first
+    assert (records["low"].player.display_name, records["low"].final_score) == ("Sam", -700)
+

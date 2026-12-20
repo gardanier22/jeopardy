@@ -79,4 +79,6 @@ def test_correction_needs_note(host_client, finished):
 
 def test_dashboard_shows_top_players(host_client, finished):
     html = host_client.get(reverse("core:dashboard")).content.decode()
-    assert "Full standings" in html and "2 W" in html
+    assert "Full standings" in html and "Let's take a look at our categories today" in html
+    assert "Highest score of all time" in html and "Lowest score of all time" in html
+    assert "$500" in html and "🏆" in html

@@ -10,7 +10,7 @@ from .models import SoundClip
 from apps.games.models import GameTemplate, GameVersion
 from apps.play.models import GameSession
 from apps.players.models import Player
-from apps.stats.services import leaderboard
+from apps.stats.services import leaderboard, score_records
 
 
 def dashboard(request):
@@ -19,8 +19,11 @@ def dashboard(request):
         "resume_sessions": sessions.filter(
             status__in=[GameSession.Status.ACTIVE, GameSession.Status.PAUSED]
         )[:3],
-        "recent_sessions": sessions.filter(status=GameSession.Status.COMPLETED)
-        .prefetch_related("seats__player")[:5],
+        "recent_sessions": list(
+            sessions.filter(status=GameSession.Status.COMPLETED)
+            .order_by("-ended_at")
+            .prefetch_related("seats__player")[:6]
+        ),
         "player_count": Player.objects.filter(is_archived=False).count(),
         "playable_game_count": GameTemplate.objects.filter(
             is_archived=False, versions__status=GameVersion.Status.PUBLISHED
@@ -28,8 +31,13 @@ def dashboard(request):
         .distinct()
         .count(),
         "completed_count": sessions.filter(status=GameSession.Status.COMPLETED).count(),
-        "top_players": leaderboard()[:3],
+        "top_players": leaderboard()[:5],
+        "records": score_records(),
     }
+    for game in context["recent_sessions"]:
+        seats = list(game.seats.all())
+        game.winners = [seat for seat in seats if seat.is_winner]
+        game.player_total = len(seats)
     return render(request, "core/dashboard.html", context)
 
 

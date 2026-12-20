@@ -101,6 +101,21 @@ def leaderboard(sort: str = DEFAULT_SORT, include_archived: bool = False) -> lis
     return rows
 
 
+def score_records(include_archived: bool = False) -> dict:
+    """The best and worst single-game final scores ever (first to set a record keeps it on a tie)."""
+    high = low = None
+    for row in completed_results().filter(final_score__isnull=False):
+        if row.player.is_archived and not include_archived:
+            continue
+        if high is None or row.final_score > high.final_score:
+            high = row
+        if low is None or row.final_score < low.final_score:
+            low = row
+    if low is not None and low.pk == high.pk:
+        low = None  # only one result so far – nothing to compare against
+    return {"high": high, "low": low}
+
+
 def all_time_leaders(rows: list[PlayerStats]) -> list[PlayerStats]:
     """Player(s) with the most wins overall (ties share the title)."""
     top = max((s.wins for s in rows), default=0)

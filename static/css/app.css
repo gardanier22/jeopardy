@@ -552,3 +552,46 @@ button.hs-name:hover { color: var(--gold); }
 .intro-list.compact li { padding: .5rem .8rem; align-items: center; }
 .intro-list.compact li.is-current { background: rgba(245,197,24,.12); box-shadow: inset 0 0 0 1px var(--gold); }
 .intro-list.compact p { margin: .15rem 0 0; }
+
+/* --- Home dashboard ------------------------------------------------------ */
+.hero-dash { padding-bottom: 1.5rem; }
+.dash-counts { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.dash-counts a { display: inline-flex; align-items: baseline; gap: .45rem; padding: .45rem 1rem; border-radius: 999px; background: var(--navy-800); border: 1px solid rgba(255,255,255,.1); color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; font-weight: 700; }
+.dash-counts a:hover { border-color: var(--gold); color: var(--text); }
+.dash-counts strong { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--gold); letter-spacing: 0; }
+
+.records { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+.record { --ring: var(--gold); display: grid; justify-items: center; text-align: center; gap: .35rem; padding: 1.5rem 1rem 1.25rem; border-radius: var(--radius); text-decoration: none; color: var(--text);
+  background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ring) 22%, transparent), transparent 65%), var(--navy-800);
+  border: 2px solid rgba(0,0,0,.35); border-top: 4px solid var(--ring); box-shadow: var(--shadow); transition: transform .15s; }
+a.record:hover { transform: translateY(-3px); }
+.record p { margin: 0; }
+.record-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 800; margin-bottom: .6rem !important; }
+.record .avatar-xl { width: 120px; height: 120px; font-size: 2.6rem; box-shadow: 0 0 0 5px var(--ring), 0 0 28px color-mix(in srgb, var(--ring) 45%, transparent); }
+.record-name { font-family: var(--font-display); font-size: 1.9rem; color: var(--gold); margin-top: .6rem !important; line-height: 1.1; }
+.record-score { font-family: var(--font-display); font-size: 2.6rem; color: var(--white); text-shadow: 0 3px 0 rgba(0,0,0,.5); line-height: 1.1; }
+.record-score.is-negative { color: var(--danger); }
+.record-meta { color: var(--muted); font-size: .85rem; }
+.record-empty { place-content: center; min-height: 220px; }
+
+.dash-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem; align-items: start; }
+.dash-board { width: 100%; border-collapse: separate; border-spacing: 0 .4rem; margin-bottom: .5rem; }
+.dash-board th { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; text-align: right; padding: 0 .6rem; }
+.dash-board th:nth-child(2) { text-align: left; }
+.dash-board td { background: rgba(0,0,0,.2); padding: .45rem .6rem; text-align: right; font-variant-numeric: tabular-nums; }
+.dash-board td:first-child { border-left: 4px solid var(--ring); border-radius: 8px 0 0 8px; text-align: center; }
+.dash-board td:last-child { border-radius: 0 8px 8px 0; font-weight: 800; }
+.dash-board td:nth-child(2) { text-align: left; width: 100%; }
+.dash-player { display: inline-flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--text); text-decoration: none; }
+.dash-player:hover span { color: var(--gold); }
+
+.dash-games { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .4rem; }
+.dash-games li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; padding: .55rem .7rem; border-radius: 8px; background: rgba(0,0,0,.2); }
+.dash-game { display: grid; text-decoration: none; min-width: 0; flex: 1 1 11rem; }
+.dash-game-title { font-weight: 800; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.dash-winners { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; text-align: left; line-height: 1.2; }
+.dash-winner { display: inline-flex; align-items: center; gap: .45rem; }
+
+@media (max-width: 900px) {
+  .records, .dash-grid { grid-template-columns: 1fr; }
+}

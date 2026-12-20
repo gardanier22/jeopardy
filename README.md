@@ -36,6 +36,8 @@ permanent all-time leaderboard.
 - **Final Jeopardy!:** players at $0 or below sit out; private pass-the-laptop wagers and
   responses; show-style reveals – each player's answer first, then their wager when judged (or both at once). If nobody is above $0 after Double Jeopardy!, the
   highest score wins
+- **Home dashboard:** top-5 leaderboard (wins, games, win %, points), recent games with winners,
+  and spotlights on the highest and lowest single-game scores of all time
 - **All-time leaderboard:** ranked by wins with games played and win % alongside; sort by
   win %, total points, average, best game or longest streak; all-time champion banner
 - **Head-to-head:** every pair's win–loss–tie record in games they both played
@@ -55,7 +57,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 177 automated tests; GitHub Actions CI on PostgreSQL
+- 178 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

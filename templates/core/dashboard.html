@@ -2,13 +2,18 @@
 {% load jeopardy %}
 {% block title %}Home · Family Jeopardy!{% endblock %}
 {% block content %}
-<section class="hero">
+<section class="hero hero-dash">
   <h1 class="hero-title">This is… <span>Family Jeopardy!</span></h1>
-  <p class="hero-sub">Pick a game, pick your players, and let the trash talk begin.</p>
+  <p class="hero-sub">Let's take a look at our categories today…</p>
   <div class="hero-actions">
     <a class="btn btn-gold btn-lg" href="{% url 'play:setup' %}">▶ Start a game</a>
     <a class="btn btn-outline btn-lg" href="{% url 'games:create' %}">＋ Create a game</a>
   </div>
+  <ul class="dash-counts">
+    <li><a href="{% url 'players:list' %}"><strong>{{ player_count }}</strong> Players</a></li>
+    <li><a href="{% url 'games:library' %}"><strong>{{ playable_game_count }}</strong> Ready-to-play games</a></li>
+    <li><a href="{% url 'stats:history' %}"><strong>{{ completed_count }}</strong> Games completed</a></li>
+  </ul>
 </section>
 
 {% if resume_sessions %}
@@ -22,26 +27,53 @@
 </section>
 {% endif %}
 
-<section class="stat-row">
-  <div class="stat"><span class="stat-num">{{ player_count }}</span><span class="stat-label">Players</span></div>
-  <div class="stat"><span class="stat-num">{{ playable_game_count }}</span><span class="stat-label">Ready-to-play games</span></div>
-  <div class="stat"><span class="stat-num">{{ completed_count }}</span><span class="stat-label">Games completed</span></div>
+{% if records.high %}
+<section class="records">
+  {% with r=records.high %}
+  <a class="record record-high" href="{% url 'stats:player' r.player.pk %}" style="--ring: {{ r.player.color }}">
+    <p class="record-kicker">👑 Highest score of all time</p>
+    {% include "players/_avatar.html" with player=r.player size="xl" %}
+    <p class="record-name">{{ r.player }}</p>
+    <p class="record-score">{{ r.final_score|money }}</p>
+    <p class="record-meta">{{ r.session.title }} · {{ r.session.ended_at|date:"M j, Y" }}</p>
+  </a>
+  {% endwith %}
+  {% if records.low %}{% with r=records.low %}
+  <a class="record record-low" href="{% url 'stats:player' r.player.pk %}" style="--ring: {{ r.player.color }}">
+    <p class="record-kicker">🥶 Lowest score of all time</p>
+    {% include "players/_avatar.html" with player=r.player size="xl" %}
+    <p class="record-name">{{ r.player }}</p>
+    <p class="record-score{% if r.final_score < 0 %} is-negative{% endif %}">{{ r.final_score|money }}</p>
+    <p class="record-meta">{{ r.session.title }} · {{ r.session.ended_at|date:"M j, Y" }}</p>
+  </a>
+  {% endwith %}{% else %}
+  <div class="record record-empty">
+    <p class="record-kicker">🥶 Lowest score of all time</p>
+    <p class="muted">Play another game to crown (or shame) someone here.</p>
+  </div>
+  {% endif %}
 </section>
+{% endif %}
 
-<div class="grid-2">
+<div class="dash-grid">
   <section class="panel">
     <h2>Leaderboard</h2>
     {% if top_players %}
-      <ol class="mini-board">
+      <table class="dash-board">
+        <thead><tr><th></th><th>Player</th><th>W</th><th>GP</th><th>Win %</th><th>Points</th></tr></thead>
+        <tbody>
         {% for s in top_players %}
-          <li style="--ring: {{ s.player.color }}">
-            <span class="mini-rank">{{ s.rank }}</span>
-            {% include "players/_avatar.html" with player=s.player size="sm" %}
-            <a href="{% url 'stats:player' s.player.pk %}" class="mini-name">{{ s.player }}</a>
-            <span class="muted small">{{ s.wins }} W · {{ s.games }} GP · {{ s.win_pct|pct }}</span>
-          </li>
+          <tr style="--ring: {{ s.player.color }}">
+            <td class="mini-rank">{{ s.rank }}</td>
+            <td><a href="{% url 'stats:player' s.player.pk %}" class="dash-player">{% include "players/_avatar.html" with player=s.player size="sm" %}<span>{{ s.player }}</span>{% if s.rank == 1 %} 👑{% endif %}</a></td>
+            <td>{{ s.wins }}</td>
+            <td>{{ s.games }}</td>
+            <td>{{ s.win_pct|pct }}</td>
+            <td class="{% if s.points < 0 %}neg{% endif %}">{{ s.points|money }}</td>
+          </tr>
         {% endfor %}
-      </ol>
+        </tbody>
+      </table>
       <p><a href="{% url 'stats:leaderboard' %}">Full standings →</a></p>
     {% else %}
       <p class="muted">Standings appear after your first completed game.</p>
@@ -51,16 +83,23 @@
   <section class="panel">
     <h2>Recent games</h2>
     {% if recent_sessions %}
-      <ul class="list">
-        {% for s in recent_sessions %}
+      <ul class="dash-games">
+        {% for g in recent_sessions %}
           <li>
-            <a href="{% url 'play:results' s.pk %}"><strong>{{ s.title }}</strong></a> · {{ s.ended_at|date:"M j, Y" }}
-            <span class="muted">–
-              {% for seat in s.seats.all %}{% if seat.is_winner %}🏆 {{ seat.player }} {% endif %}{% endfor %}
+            <a href="{% url 'play:results' g.pk %}" class="dash-game">
+              <span class="dash-game-title">{{ g.title }}</span>
+              <span class="muted small">{{ g.ended_at|date:"M j, Y" }} · {{ g.player_total }} player{{ g.player_total|pluralize }}</span>
+            </a>
+            <span class="dash-winners">
+              {% for seat in g.winners %}
+                <span class="dash-winner">{% include "players/_avatar.html" with player=seat.player size="sm" %}
+                <span><strong>{{ seat.player }}</strong><br><span class="small gold">🏆 {{ seat.final_score|money }}</span></span></span>
+              {% empty %}<span class="muted small">No winner</span>{% endfor %}
             </span>
           </li>
         {% endfor %}
       </ul>
+      <p><a href="{% url 'stats:history' %}">All games →</a></p>
     {% else %}
       <p class="muted">No completed games yet.</p>
     {% endif %}
