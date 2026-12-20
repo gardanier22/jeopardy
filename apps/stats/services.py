@@ -15,7 +15,7 @@ Definitions (see docs/ARCHITECTURE.md §7):
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from apps.play.models import GameSession, SessionPlayer
+from apps.play.models import FinalEntry, GameSession, ScoreEvent, SessionPlayer
 from apps.players.models import Player
 
 
@@ -172,6 +172,57 @@ def head_to_head_matrix(players: list[Player], records=None) -> list[dict]:
     ]
 
 
+@dataclass
+class AnswerRecord:
+    correct: int = 0
+    wrong: int = 0
+
+    @property
+    def total(self) -> int:
+        return self.correct + self.wrong
+
+    @property
+    def pct(self) -> float:
+        return self.correct / self.total if self.total else 0.0
+
+
+def answer_record(player: Player) -> AnswerRecord:
+    """Right and wrong answers across completed games: clues, Daily Doubles and Final Jeopardy.
+
+    Built from the score ledger, so it covers every game ever played. Undone answers are skipped
+    (both the original and its reversal), as are manual adjustments and post-game corrections.
+    """
+    record = AnswerRecord()
+    Kind = ScoreEvent.Kind
+    events = ScoreEvent.objects.filter(
+        seat__player=player,
+        session__status=GameSession.Status.COMPLETED,
+        kind__in=[Kind.CORRECT, Kind.INCORRECT, Kind.DAILY_DOUBLE],
+        reverses__isnull=True,
+        reversed_by__isnull=True,
+    )
+    for event in events:
+        if event.kind == Kind.CORRECT:
+            record.correct += 1
+        elif event.kind == Kind.INCORRECT:
+            record.wrong += 1
+        else:  # Daily Double: the sign of the wager tells us (a $0 wager can't, so it's skipped)
+            change = event.requested_delta if event.requested_delta is not None else event.delta
+            if change > 0:
+                record.correct += 1
+            elif change < 0:
+                record.wrong += 1
+    finals = FinalEntry.objects.filter(
+        seat__player=player, seat__session__status=GameSession.Status.COMPLETED, is_correct__isnull=False
+    )
+    for entry in finals:
+        if entry.is_correct:
+            record.correct += 1
+        else:
+            record.wrong += 1
+    return record
+
+
 def player_report(player: Player) -> dict:
     """Everything for one player's stats page."""
     mine = next((s for s in compute_player_stats(include_archived=True) if s.player.pk == player.pk), None)
@@ -184,5 +235,6 @@ def player_report(player: Player) -> dict:
     return {
         "stats": mine or PlayerStats(player=player),
         "opponents": opponents,
+        "answers": answer_record(player),
         "recent": list(reversed(mine.results))[:15] if mine else [],
     }

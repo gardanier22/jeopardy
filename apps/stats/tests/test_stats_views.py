@@ -57,6 +57,7 @@ def test_player_stats_page(host_client, finished):
     players, _ = finished
     html = host_client.get(reverse("stats:player", args=[players[0].pk])).content.decode()
     assert "Longest win streak" in html and "100%" in html and "$1,000" in html
+    assert "Correct answers" in html and "Wrong answers" in html and "Answer accuracy" in html
 
 
 def test_correction_from_results_page_updates_leaderboard(host_client, finished):

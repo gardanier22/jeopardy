@@ -595,3 +595,7 @@ a.record:hover { transform: translateY(-3px); }
 @media (max-width: 900px) {
   .records, .dash-grid { grid-template-columns: 1fr; }
 }
+
+/* Player page: answer record tiles */
+.stat-good .stat-num { color: var(--success); }
+.stat-bad .stat-num { color: var(--danger); }

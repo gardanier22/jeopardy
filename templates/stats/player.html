@@ -23,6 +23,12 @@
   <div class="stat"><span class="stat-num">{{ stats.current_streak }}</span><span class="stat-label">Current streak</span></div>
 </section>
 
+<section class="stat-row">
+  <div class="stat stat-good"><span class="stat-num">{{ answers.correct }}</span><span class="stat-label">✓ Correct answers</span></div>
+  <div class="stat stat-bad"><span class="stat-num">{{ answers.wrong }}</span><span class="stat-label">✗ Wrong answers</span></div>
+  <div class="stat"><span class="stat-num">{% if answers.total %}{{ answers.pct|pct }}{% else %}–{% endif %}</span><span class="stat-label">Answer accuracy</span></div>
+</section>
+
 <div class="grid-2">
   <section class="panel">
     <h2>Head-to-head</h2>

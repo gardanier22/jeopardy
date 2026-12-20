@@ -413,3 +413,37 @@ def test_undo_final_judgement_keeps_answer_on_tv(game):
     engine.undo_last(s)
     final = refresh(s).live_state["final"]
     assert a.pk in final["shown"] and a.pk not in final["revealed"]
+
+
+def test_answer_record_counts_clues_daily_doubles_and_final_but_not_undos(game):
+    from apps.stats.services import answer_record
+
+    s, (a, b, c) = game()
+    play(s, "J-1-0", a)                  # ✓
+    play(s, "J-1-1", a, correct=False)   # ✗
+    play(s, "J-2-0", a)                  # ✓ …
+    engine.undo_last(s)                  # … then undone: doesn't count
+    engine.close_clue(s)
+    engine.open_clue(s, "J-0-2")         # Daily Double, answered wrong
+    engine.set_daily_double_wager(s, a.pk, 100)
+    engine.judge(s, a.pk, False)
+    engine.adjust_score(s, a.pk, 1000)   # manual adjustments aren't answers
+    play(s, "J-2-1", b)                  # someone else's answer
+    assert answer_record(a.player).total == 0  # game not finished yet
+
+    engine.next_round(s)
+    engine.next_round(s)                 # Final: a and b are above $0
+    for seat in (a, b):
+        engine.submit_final_wager(s, seat.pk, 0)
+    engine.show_final_clue(s)
+    engine.collect_final_responses(s)
+    for seat in (a, b):
+        engine.submit_final_response(s, seat.pk, "Who knows?")
+    engine.start_final_judging(s)
+    engine.judge_final(s, a.pk, True)    # a $0 wager still counts – judged by the host
+    engine.judge_final(s, b.pk, False)
+    engine.finish_final(s)
+
+    rec = answer_record(a.player)
+    assert (rec.correct, rec.wrong) == (2, 2) and rec.pct == 0.5
+    assert (answer_record(b.player).correct, answer_record(b.player).wrong) == (1, 1)

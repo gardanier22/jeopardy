@@ -43,7 +43,7 @@ permanent all-time leaderboard.
   win %, total points, average, best game or longest streak; all-time champion banner
 - **Head-to-head:** every pair's win–loss–tie record in games they both played
 - **Player pages:** wins, games, win %, points, average, best game, longest and current streak,
-  recent games
+  correct and wrong answers with answer accuracy (clues, Daily Doubles and Final Jeopardy!), recent games
 - **Game history:** every finished game with final standings, searchable and filterable by player
 - **Post-game corrections:** fix a score after the game with a note; standings and stats recalculate
 - **Delete practice games:** remove a finished or abandoned game (after an “Are you sure?” check)
@@ -58,7 +58,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 179 automated tests; GitHub Actions CI on PostgreSQL
+- 180 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.
