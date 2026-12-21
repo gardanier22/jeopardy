@@ -1,0 +1,248 @@
+{
+  "title": "LeBron James Jeopardy!",
+  "description": "All things King James: Akron, the 2003 draft, brands, teams, titles, records, Team USA and his inner circle. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports",
+    "NBA"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Akron Beginnings",
+          "clues": [
+            {
+              "clue": "LeBron was born and raised in this Ohio city.",
+              "response": "What is Akron?"
+            },
+            {
+              "clue": "He starred at this Akron Catholic high school, known as \"St. V.\"",
+              "response": "What is St. Vincent–St. Mary?"
+            },
+            {
+              "clue": "As a high school junior in 2002, he appeared on the cover of Sports Illustrated as this.",
+              "response": "What is \"The Chosen One\"?"
+            },
+            {
+              "clue": "She's LeBron's mother, who raised him on her own.",
+              "response": "Who is Gloria James?"
+            },
+            {
+              "clue": "LeBron's foundation opened this public school for at-risk Akron kids in 2018.",
+              "response": "What is the I Promise School?"
+            }
+          ]
+        },
+        {
+          "title": "The 2003 Draft",
+          "clues": [
+            {
+              "clue": "LeBron was drafted first overall by this team.",
+              "response": "Who are the Cleveland Cavaliers?"
+            },
+            {
+              "clue": "He won this award after the 2003–04 season.",
+              "response": "What is Rookie of the Year?"
+            },
+            {
+              "clue": "This Syracuse star went third, two picks after LeBron.",
+              "response": "Who is Carmelo Anthony?"
+            },
+            {
+              "clue": "Detroit took this Serbian big man second, between LeBron and Carmelo.",
+              "response": "Who is Darko Miličić?"
+            },
+            {
+              "clue": "Picked fourth and fifth, these two later joined LeBron in Miami.",
+              "response": "Who are Chris Bosh and Dwyane Wade?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Brand LeBron",
+          "clues": [
+            {
+              "clue": "LeBron's most famous nickname.",
+              "response": "What is King James?"
+            },
+            {
+              "clue": "In 2015, he signed a lifetime deal with this sneaker company.",
+              "response": "What is Nike?"
+            },
+            {
+              "clue": "He starred in this 2021 sequel to a Michael Jordan movie.",
+              "response": "What is Space Jam: A New Legacy?"
+            },
+            {
+              "clue": "He played himself in the 2015 comedy Trainwreck, opposite this star and writer.",
+              "response": "Who is Amy Schumer?"
+            },
+            {
+              "clue": "His media company with Maverick Carter is named for the Akron apartment complex where he grew up.",
+              "response": "What is SpringHill?"
+            }
+          ]
+        },
+        {
+          "title": "On the Move",
+          "clues": [
+            {
+              "clue": "In 2010, he took his talents to this city.",
+              "response": "What is Miami (South Beach)?"
+            },
+            {
+              "clue": "That 2010 announcement was a live ESPN special with this name.",
+              "response": "What is The Decision?"
+            },
+            {
+              "clue": "In 2014, he announced his return to Cleveland in an essay in this magazine.",
+              "response": "What is Sports Illustrated?"
+            },
+            {
+              "clue": "He joined this team in 2018.",
+              "response": "Who are the Los Angeles Lakers?"
+            },
+            {
+              "clue": "In 2024, he and this son became the first father-son teammates in NBA history.",
+              "response": "Who is Bronny James?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Ring Season",
+          "clues": [
+            {
+              "clue": "LeBron's first championship came in 2012 with this team.",
+              "response": "Who are the Miami Heat?"
+            },
+            {
+              "clue": "In the 2016 Finals, the Cavs came back from this series deficit.",
+              "response": "What is 3–1?"
+            },
+            {
+              "clue": "That 2016 comeback came against this team, fresh off a record 73-win season.",
+              "response": "Who are the Golden State Warriors?"
+            },
+            {
+              "clue": "His famous chase-down block in Game 7 of the 2016 Finals was on this Warriors player.",
+              "response": "Who is Andre Iguodala?"
+            },
+            {
+              "clue": "His 2020 title with the Lakers was won in the NBA \"bubble\" at this Florida resort.",
+              "response": "What is Walt Disney World?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Records & Milestones",
+          "clues": [
+            {
+              "clue": "In 2023, LeBron passed this Laker to become the NBA's all-time leading scorer.",
+              "response": "Who is Kareem Abdul-Jabbar?"
+            },
+            {
+              "clue": "In 2024, he became the first player to reach this many career points.",
+              "response": "What is 40,000?"
+            },
+            {
+              "clue": "He's the only player with 40,000 points, 10,000 rebounds and 10,000 of these.",
+              "response": "What are assists?"
+            },
+            {
+              "clue": "LeBron is the only player to win Finals MVP with this many different franchises.",
+              "response": "What is three?",
+              "daily_double": true
+            },
+            {
+              "clue": "He won his first regular-season MVP in 2009 with this team.",
+              "response": "Who are the Cleveland Cavaliers?"
+            }
+          ]
+        },
+        {
+          "title": "Team USA",
+          "clues": [
+            {
+              "clue": "The 2008 U.S. Olympic team's nickname.",
+              "response": "What is the Redeem Team?"
+            },
+            {
+              "clue": "He won gold and was named tournament MVP at the 2024 Olympics in this city.",
+              "response": "What is Paris?"
+            },
+            {
+              "clue": "At his first Olympics, in Athens in 2004, Team USA took home this medal.",
+              "response": "What is bronze?"
+            },
+            {
+              "clue": "He won his first Olympic gold in 2008 in this city.",
+              "response": "What is Beijing?"
+            },
+            {
+              "clue": "The U.S. beat this country in the gold medal game in both 2008 and 2012.",
+              "response": "What is Spain?"
+            }
+          ]
+        },
+        {
+          "title": "LeBron's Circle",
+          "clues": [
+            {
+              "clue": "His high school sweetheart, they married in 2013.",
+              "response": "Who is Savannah James?"
+            },
+            {
+              "clue": "LeBron, Dwyane Wade, Carmelo Anthony and this point guard are the \"Banana Boat\" crew.",
+              "response": "Who is Chris Paul?"
+            },
+            {
+              "clue": "This point guard hit the go-ahead three in Game 7 of the 2016 Finals.",
+              "response": "Who is Kyrie Irving?"
+            },
+            {
+              "clue": "Nicknamed \"The Brow,\" he won the 2020 title alongside LeBron.",
+              "response": "Who is Anthony Davis?"
+            },
+            {
+              "clue": "LeBron's youngest son, he's also a basketball player.",
+              "response": "Who is Bryce James?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Name Game",
+      "clue": "It's LeBron's middle name, which he shares with his son Bronny.",
+      "response": "What is Raymone?"
+    }
+  }
+}

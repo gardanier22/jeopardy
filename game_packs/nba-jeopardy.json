@@ -1,0 +1,248 @@
+{
+  "title": "NBA Jeopardy!",
+  "description": "The '80s, the '90s, All-Star Weekend, underrated greats, expansion and relocation, lottery picks, champions and nicknames – almost no number answers. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports",
+    "NBA"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "The '80s",
+          "clues": [
+            {
+              "clue": "Magic Johnson's rivalry with this Celtics forward defined the decade.",
+              "response": "Who is Larry Bird?"
+            },
+            {
+              "clue": "The Lakers' fast-break style of the '80s was nicknamed this.",
+              "response": "What is Showtime?"
+            },
+            {
+              "clue": "Detroit's rough-and-tumble late-'80s teams were known by this nickname.",
+              "response": "What are the Bad Boys?"
+            },
+            {
+              "clue": "This slick-haired Lakers coach guaranteed a repeat title, and delivered in 1988.",
+              "response": "Who is Pat Riley?"
+            },
+            {
+              "clue": "He predicted \"fo, fo, fo\" sweeps and led the 76ers to the 1983 title.",
+              "response": "Who is Moses Malone?"
+            }
+          ]
+        },
+        {
+          "title": "The '90s",
+          "clues": [
+            {
+              "clue": "The 1992 U.S. Olympic team was nicknamed this.",
+              "response": "What is the Dream Team?"
+            },
+            {
+              "clue": "Houston won the 1994 title while Michael Jordan was off playing this sport.",
+              "response": "What is baseball?"
+            },
+            {
+              "clue": "Nicknamed \"The Worm,\" this rebounding machine dyed his hair every color.",
+              "response": "Who is Dennis Rodman?"
+            },
+            {
+              "clue": "\"The Glove\" teamed with Shawn Kemp to take Seattle to the 1996 Finals.",
+              "response": "Who is Gary Payton?",
+              "daily_double": true
+            },
+            {
+              "clue": "\"The Mailman\" delivered for Utah alongside John Stockton.",
+              "response": "Who is Karl Malone?"
+            }
+          ]
+        },
+        {
+          "title": "All-Star Weekend",
+          "clues": [
+            {
+              "clue": "In the 1988 Slam Dunk Contest, Michael Jordan took off from this line.",
+              "response": "What is the free-throw line?"
+            },
+            {
+              "clue": "In this contest, players shoot from five racks of balls around the arc.",
+              "response": "What is the Three-Point Contest?"
+            },
+            {
+              "clue": "This Raptor's between-the-legs jam helped him win the 2000 dunk contest.",
+              "response": "Who is Vince Carter?"
+            },
+            {
+              "clue": "When captains first picked teams in 2018, LeBron's opposing captain was this player.",
+              "response": "Who is Stephen Curry?"
+            },
+            {
+              "clue": "Since 2020, the All-Star Game MVP trophy has been named for this Laker.",
+              "response": "Who is Kobe Bryant?"
+            }
+          ]
+        },
+        {
+          "title": "Underrated Greats",
+          "clues": [
+            {
+              "clue": "This Spurs legend was nicknamed \"The Big Fundamental.\"",
+              "response": "Who is Tim Duncan?"
+            },
+            {
+              "clue": "Michael Jordan's Hall of Fame wingman on all six Bulls titles.",
+              "response": "Who is Scottie Pippen?"
+            },
+            {
+              "clue": "\"Zeke\" led the Bad Boys Pistons from point guard.",
+              "response": "Who is Isiah Thomas?"
+            },
+            {
+              "clue": "This Nuggets forward scored more points than anyone else in the 1980s.",
+              "response": "Who is Alex English?"
+            },
+            {
+              "clue": "Tim Hardaway, Mitch Richmond and this lefty made up the Warriors' \"Run TMC.\"",
+              "response": "Who is Chris Mullin?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "On the Move",
+          "clues": [
+            {
+              "clue": "The Seattle SuperSonics moved in 2008 and became this team.",
+              "response": "Who is the Oklahoma City Thunder?"
+            },
+            {
+              "clue": "Before Memphis, the Grizzlies played in this Canadian city.",
+              "response": "What is Vancouver?"
+            },
+            {
+              "clue": "The Raptors and Grizzlies joined the league in 1995 as expansion teams from this country.",
+              "response": "What is Canada?"
+            },
+            {
+              "clue": "Before moving to Brooklyn in 2012, the Nets played in this state.",
+              "response": "What is New Jersey?"
+            },
+            {
+              "clue": "The Utah Jazz got their name in this city, their original home.",
+              "response": "What is New Orleans?"
+            }
+          ]
+        },
+        {
+          "title": "Lottery Luck",
+          "clues": [
+            {
+              "clue": "In 1984, Portland took Sam Bowie one pick before this future legend.",
+              "response": "Who is Michael Jordan?"
+            },
+            {
+              "clue": "This French center went No. 1 overall to the Spurs in 2023.",
+              "response": "Who is Victor Wembanyama?"
+            },
+            {
+              "clue": "The Knicks won the very first Draft Lottery in 1985 and took this Georgetown center.",
+              "response": "Who is Patrick Ewing?"
+            },
+            {
+              "clue": "Kobe Bryant was drafted by this team, which traded him to the Lakers.",
+              "response": "Who are the Charlotte Hornets?",
+              "daily_double": true
+            },
+            {
+              "clue": "Taken 41st in 2014, his pick was famously announced during a Taco Bell ad.",
+              "response": "Who is Nikola Jokić?"
+            }
+          ]
+        },
+        {
+          "title": "Champions",
+          "clues": [
+            {
+              "clue": "In 2019, this team won Canada's first NBA title.",
+              "response": "Who are the Toronto Raptors?"
+            },
+            {
+              "clue": "Dirk Nowitzki led this team past the Heat for the 2011 title.",
+              "response": "Who are the Dallas Mavericks?"
+            },
+            {
+              "clue": "Kawhi Leonard won his first title and Finals MVP with this team in 2014.",
+              "response": "Who are the San Antonio Spurs?"
+            },
+            {
+              "clue": "Nikola Jokić led this franchise to its first NBA title in 2023.",
+              "response": "Who are the Denver Nuggets?"
+            },
+            {
+              "clue": "With no superstar, this team toppled the Shaq-and-Kobe Lakers in the 2004 Finals.",
+              "response": "Who are the Detroit Pistons?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Nickname Game",
+          "clues": [
+            {
+              "clue": "\"The Greek Freak.\"",
+              "response": "Who is Giannis Antetokounmpo?"
+            },
+            {
+              "clue": "\"The Answer.\"",
+              "response": "Who is Allen Iverson?"
+            },
+            {
+              "clue": "\"Chocolate Thunder,\" famous for shattering backboards.",
+              "response": "Who is Darryl Dawkins?"
+            },
+            {
+              "clue": "\"Pistol Pete,\" the floppy-socked scoring wizard.",
+              "response": "Who is Pete Maravich?"
+            },
+            {
+              "clue": "\"Big Shot Rob,\" who won seven rings.",
+              "response": "Who is Robert Horry?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "NBA Pioneers",
+      "clue": "In 1950, the Boston Celtics made him the first Black player ever drafted by an NBA team.",
+      "response": "Who is Chuck Cooper?"
+    }
+  }
+}

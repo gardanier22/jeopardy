@@ -233,6 +233,8 @@ a new version). Use `--draft` to import it unpublished, or `--title "New name"` 
 | `pop-culture-jeopardy.json` | 4 × 5, both rounds | Streaming, viral moments, celebrity couples, superheroes, music, awards, games, animation |
 | `arizona-sports-jeopardy.json` | 4 × 5, both rounds | D-backs, Cardinals, Suns, Sun Devils, Hall of Famers, records, Valley sports |
 | `dune-expert-edition.json` | 4 × 5, both rounds | Deliberately hard; Dune: Part One and Part Two only |
+| `lebron-james-jeopardy.json` | 4 × 5, both rounds | All LeBron: Akron, the 2003 draft, brands, teams, titles, records, Team USA |
+| `nba-jeopardy.json` | 4 × 5, both rounds | '80s, '90s, All-Star Weekend, underrated greats, relocation, lottery picks, champions, nicknames |
 | `general-knowledge-vol-3.json` | 4 × 5, both rounds | Movies, weather, oceans, board games, mythology, famous firsts, Before & After, produce |
 
 ### Demo data with history
