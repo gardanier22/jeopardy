@@ -1,0 +1,248 @@
+{
+  "title": "Dune: Expert Edition",
+  "description": "Deliberately hard trivia from Dune: Part One (2021) and Dune: Part Two (2024) only – no book-only details. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Dune",
+    "Movies"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Who Played Them?",
+          "clues": [
+            {
+              "clue": "He played Feyd-Rautha Harkonnen in Part Two.",
+              "response": "Who is Austin Butler?"
+            },
+            {
+              "clue": "She played Princess Irulan.",
+              "response": "Who is Florence Pugh?"
+            },
+            {
+              "clue": "He played Emperor Shaddam IV.",
+              "response": "Who is Christopher Walken?"
+            },
+            {
+              "clue": "She played the imperial ecologist Dr. Liet-Kynes.",
+              "response": "Who is Sharon Duncan-Brewster?"
+            },
+            {
+              "clue": "He played the Atreides Mentat Thufir Hawat.",
+              "response": "Who is Stephen McKinley Henderson?"
+            }
+          ]
+        },
+        {
+          "title": "Part Two Plot Points",
+          "clues": [
+            {
+              "clue": "Paul's unborn sister, who speaks to Jessica from the womb.",
+              "response": "Who is Alia?"
+            },
+            {
+              "clue": "Part Two reveals that Lady Jessica is the daughter of this man.",
+              "response": "Who is Baron Vladimir Harkonnen?"
+            },
+            {
+              "clue": "Jessica becomes a Reverend Mother by drinking this deadly liquid.",
+              "response": "What is the Water of Life?"
+            },
+            {
+              "clue": "The Water of Life is made from the bile of this creature, drowned.",
+              "response": "What is a (baby) sandworm?"
+            },
+            {
+              "clue": "The most fervent believers in the prophecy come from this region of Arrakis.",
+              "response": "What is the south?"
+            }
+          ]
+        },
+        {
+          "title": "House Harkonnen",
+          "clues": [
+            {
+              "clue": "Feyd-Rautha's gladiator fight is held to celebrate this occasion.",
+              "response": "What is his birthday?"
+            },
+            {
+              "clue": "Giedi Prime is lit by this unusual kind of sun, rendering the world in black and white.",
+              "response": "What is a black sun?"
+            },
+            {
+              "clue": "The Baron's Mentat, he dies from the gas meant for the Baron.",
+              "response": "Who is Piter de Vries?"
+            },
+            {
+              "clue": "In Part Two, Gurney Halleck finally kills this Harkonnen.",
+              "response": "Who is Glossu Rabban (the Beast)?",
+              "daily_double": true
+            },
+            {
+              "clue": "Feyd-Rautha's arena opponents are three drugged prisoners from this house.",
+              "response": "What is House Atreides?"
+            }
+          ]
+        },
+        {
+          "title": "The Arrival",
+          "clues": [
+            {
+              "clue": "Musicians play this instrument as the Atreides arrive on Arrakis.",
+              "response": "What are bagpipes?"
+            },
+            {
+              "clue": "Leto's father was killed by this animal, whose head hangs in the ducal residence.",
+              "response": "What is a bull?"
+            },
+            {
+              "clue": "The imperial ceremony transferring Arrakis to House Atreides is overseen by this official.",
+              "response": "Who is the Herald of the Change?"
+            },
+            {
+              "clue": "Leto tells Paul they need more than air and sea power; they need this.",
+              "response": "What is desert power?"
+            },
+            {
+              "clue": "The Sardaukar perform a blood ritual on this harsh prison planet.",
+              "response": "What is Salusa Secundus?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Fremen Vocabulary",
+          "clues": [
+            {
+              "clue": "The Fremen prophecy calls the messiah this, \"the Voice from the Outer World.\"",
+              "response": "What is Lisan al Gaib?"
+            },
+            {
+              "clue": "Paul's sietch name, it means \"the strength of the base of the pillar.\"",
+              "response": "What is Usul?"
+            },
+            {
+              "clue": "Staked in the sand, this device pounds a rhythm to summon a worm.",
+              "response": "What is a thumper?"
+            },
+            {
+              "clue": "Fremen use these to grip a sandworm's segments and ride it.",
+              "response": "What are maker hooks?"
+            },
+            {
+              "clue": "Played by Souheila Yacoub, this Fremen fighter is Chani's friend.",
+              "response": "Who is Shishakli?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Bene Gesserit Schemes",
+          "clues": [
+            {
+              "clue": "Lady Margot Fenring seduces this man to secure his bloodline for the Sisterhood.",
+              "response": "Who is Feyd-Rautha?"
+            },
+            {
+              "clue": "Jessica succeeds this dying Fremen Reverend Mother.",
+              "response": "Who is Reverend Mother Ramallo?"
+            },
+            {
+              "clue": "Gaius Helen Mohiam serves the Emperor in this role, detecting lies.",
+              "response": "What is Truthsayer?"
+            },
+            {
+              "clue": "She played Lady Margot Fenring.",
+              "response": "Who is Léa Seydoux?"
+            },
+            {
+              "clue": "She played Reverend Mother Mohiam.",
+              "response": "Who is Charlotte Rampling?"
+            }
+          ]
+        },
+        {
+          "title": "Behind the Camera",
+          "clues": [
+            {
+              "clue": "He shot both films and won the Oscar for Part One's cinematography.",
+              "response": "Who is Greig Fraser?"
+            },
+            {
+              "clue": "Delayed from late 2023, Part Two opened in this month of 2024.",
+              "response": "What is March?"
+            },
+            {
+              "clue": "Part Two won Oscars for Best Visual Effects and this other category.",
+              "response": "What is Best Sound?"
+            },
+            {
+              "clue": "Caladan's misty coastline scenes were filmed in this Scandinavian country.",
+              "response": "What is Norway?",
+              "daily_double": true
+            },
+            {
+              "clue": "Besides Jordan, desert scenes were shot in the Liwa desert of this country.",
+              "response": "What is the United Arab Emirates (Abu Dhabi)?"
+            }
+          ]
+        },
+        {
+          "title": "Endgame",
+          "clues": [
+            {
+              "clue": "Paul demands this woman's hand in marriage to claim the throne.",
+              "response": "Who is Princess Irulan?"
+            },
+            {
+              "clue": "Chani wakes Paul from the Water of Life's coma with this.",
+              "response": "What is a tear?"
+            },
+            {
+              "clue": "Refusing to bow, Chani leaves at the end by summoning this.",
+              "response": "What is a sandworm?"
+            },
+            {
+              "clue": "When the Great Houses reject his claim, Paul tells Stilgar to do this.",
+              "response": "What is \"lead them to paradise\"?"
+            },
+            {
+              "clue": "To blast through the Shield Wall, Paul's forces use these hidden Atreides weapons.",
+              "response": "What are the family atomics?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Opening Lines",
+      "clue": "Dune: Part One opens with this on-screen quote: \"Dreams are messages from the ___.\"",
+      "response": "What is the deep?"
+    }
+  }
+}

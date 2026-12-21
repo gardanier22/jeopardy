@@ -1,0 +1,248 @@
+{
+  "title": "Girls' Night Trivia",
+  "description": "Fashion, beauty, royals, the kitchen, Taylor Swift, reality TV, Broadway and book club. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Girls' Night",
+    "Pop Culture"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Fashion Houses",
+          "clues": [
+            {
+              "clue": "This Italian brand's logo is two interlocking G's.",
+              "response": "What is Gucci?"
+            },
+            {
+              "clue": "Coco founded this French fashion house, famous for the little black dress.",
+              "response": "What is Chanel?"
+            },
+            {
+              "clue": "Red-lacquered soles are the signature of this shoe designer.",
+              "response": "Who is Christian Louboutin?"
+            },
+            {
+              "clue": "This Belgian-born designer introduced her famous wrap dress in 1974.",
+              "response": "Who is Diane von Furstenberg?"
+            },
+            {
+              "clue": "The Birkin and Kelly bags come from this French luxury house.",
+              "response": "What is Hermès?"
+            }
+          ]
+        },
+        {
+          "title": "Beauty Counter",
+          "clues": [
+            {
+              "clue": "\"Maybe she's born with it\" was this makeup brand's famous slogan.",
+              "response": "What is Maybelline?"
+            },
+            {
+              "clue": "On a sunscreen bottle, SPF stands for this.",
+              "response": "What is sun protection factor?"
+            },
+            {
+              "clue": "Rihanna launched this beauty brand in 2017 with 40 foundation shades.",
+              "response": "What is Fenty Beauty?"
+            },
+            {
+              "clue": "Retinol, a skincare favorite, is a form of this vitamin.",
+              "response": "What is vitamin A?"
+            },
+            {
+              "clue": "This beauty brand's Fifth Avenue salon is famous for its Red Door.",
+              "response": "What is Elizabeth Arden?"
+            }
+          ]
+        },
+        {
+          "title": "Royally Yours",
+          "clues": [
+            {
+              "clue": "Prince William's wife, she's now the Princess of Wales.",
+              "response": "Who is Kate Middleton (Catherine)?"
+            },
+            {
+              "clue": "Before marrying Prince Harry, she starred on the TV show Suits.",
+              "response": "Who is Meghan Markle?"
+            },
+            {
+              "clue": "Called \"the People's Princess,\" she died in 1997.",
+              "response": "Who is Princess Diana?"
+            },
+            {
+              "clue": "Queen Elizabeth II reigned for this many years, the longest in British history.",
+              "response": "What is 70?",
+              "daily_double": true
+            },
+            {
+              "clue": "King Charles III was crowned at this London church in May 2023.",
+              "response": "What is Westminster Abbey?"
+            }
+          ]
+        },
+        {
+          "title": "In the Kitchen",
+          "clues": [
+            {
+              "clue": "Ina Garten's long-running Food Network show is called this.",
+              "response": "What is Barefoot Contessa?"
+            },
+            {
+              "clue": "Three teaspoons equal one of these.",
+              "response": "What is a tablespoon?"
+            },
+            {
+              "clue": "This Italian coffee-and-mascarpone dessert's name means \"pick me up.\"",
+              "response": "What is tiramisu?"
+            },
+            {
+              "clue": "On The Great British Bake Off, a coveted gesture from Paul Hollywood is called this.",
+              "response": "What is the Hollywood handshake?"
+            },
+            {
+              "clue": "This cooking method, French for \"under vacuum,\" seals food in a bag in a water bath.",
+              "response": "What is sous vide?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Swiftie Status",
+          "clues": [
+            {
+              "clue": "Taylor Swift named her 2014 album after her birth year.",
+              "response": "What is 1989?"
+            },
+            {
+              "clue": "Written during lockdown, this 2020 surprise album was followed months later by Evermore.",
+              "response": "What is Folklore?"
+            },
+            {
+              "clue": "\"Love Story\" and \"You Belong with Me\" are on this 2008 album.",
+              "response": "What is Fearless?"
+            },
+            {
+              "clue": "Her 2024 album is The Tortured ___ Department.",
+              "response": "What is Poets?"
+            },
+            {
+              "clue": "Running 2023–2024, it became the first concert tour to gross over $2 billion.",
+              "response": "What is the Eras Tour?"
+            }
+          ]
+        },
+        {
+          "title": "Reality Check",
+          "clues": [
+            {
+              "clue": "On The Bachelor, contestants who are staying receive one of these.",
+              "response": "What is a rose?"
+            },
+            {
+              "clue": "Andy Cohen's franchise has editions in Beverly Hills, New Jersey and Atlanta.",
+              "response": "What is The Real Housewives?"
+            },
+            {
+              "clue": "Kim, Khloé and Kourtney starred in this E! show starting in 2007.",
+              "response": "What is Keeping Up with the Kardashians?"
+            },
+            {
+              "clue": "On this Netflix show, singles get engaged before ever seeing each other, talking through \"pods.\"",
+              "response": "What is Love Is Blind?",
+              "daily_double": true
+            },
+            {
+              "clue": "Dancing with the Stars winners take home this sparkly trophy.",
+              "response": "What is the Mirrorball Trophy?"
+            }
+          ]
+        },
+        {
+          "title": "Broadway Babies",
+          "clues": [
+            {
+              "clue": "Lin-Manuel Miranda's musical about a Founding Father.",
+              "response": "What is Hamilton?"
+            },
+            {
+              "clue": "Elphaba and Glinda are the witches at the heart of this musical.",
+              "response": "What is Wicked?"
+            },
+            {
+              "clue": "This musical follows Elle Woods to Harvard Law School.",
+              "response": "What is Legally Blonde?"
+            },
+            {
+              "clue": "ABBA's songs power this musical set on a Greek island.",
+              "response": "What is Mamma Mia!?"
+            },
+            {
+              "clue": "It's the longest-running show in Broadway history.",
+              "response": "What is The Phantom of the Opera?"
+            }
+          ]
+        },
+        {
+          "title": "Book Club",
+          "clues": [
+            {
+              "clue": "Jo, Meg, Beth and Amy March are the sisters in this novel.",
+              "response": "What is Little Women?"
+            },
+            {
+              "clue": "Elizabeth Bennet spars with Mr. Darcy in this Jane Austen novel.",
+              "response": "What is Pride and Prejudice?"
+            },
+            {
+              "clue": "Katniss Everdeen volunteers as tribute in this trilogy's first book.",
+              "response": "What is The Hunger Games?"
+            },
+            {
+              "clue": "Jane Austen called her heroine of this novel \"handsome, clever, and rich.\"",
+              "response": "What is Emma?"
+            },
+            {
+              "clue": "Scarlett O'Hara is the heroine of Margaret Mitchell's only novel.",
+              "response": "What is Gone with the Wind?",
+              "daily_double": true
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Women in History",
+      "clue": "In 1955, she refused to give up her seat on a bus in Montgomery, Alabama.",
+      "response": "Who is Rosa Parks?"
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "title": "Pop Culture Jeopardy!",
+  "description": "Streaming hits, viral moments, celebrity couples, superheroes, music, award shows, video games and animated favorites. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Pop Culture"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Streaming Hits",
+          "clues": [
+            {
+              "clue": "Players compete in deadly children's games on this Korean Netflix drama.",
+              "response": "What is Squid Game?"
+            },
+            {
+              "clue": "The Addams Family's daughter gets her own Netflix series, named for her.",
+              "response": "What is Wednesday?"
+            },
+            {
+              "clue": "Shonda Rhimes produced this Regency-era Netflix romance.",
+              "response": "What is Bridgerton?"
+            },
+            {
+              "clue": "Grogu, nicknamed \"Baby Yoda,\" debuted on this Disney+ Star Wars series.",
+              "response": "What is The Mandalorian?",
+              "daily_double": true
+            },
+            {
+              "clue": "Carmy returns home to run his family's Chicago sandwich shop on this series.",
+              "response": "What is The Bear?"
+            }
+          ]
+        },
+        {
+          "title": "Viral Moments",
+          "clues": [
+            {
+              "clue": "In 2014, people dumped ice water on their heads for ALS in this challenge.",
+              "response": "What is the Ice Bucket Challenge?"
+            },
+            {
+              "clue": "In 2015, the internet argued: was this blue and black, or white and gold?",
+              "response": "What is the dress?"
+            },
+            {
+              "clue": "In 2016, this augmented-reality game sent people into the streets to catch Pikachu.",
+              "response": "What is Pokémon Go?"
+            },
+            {
+              "clue": "The New York Times bought this five-letter daily word game in 2022.",
+              "response": "What is Wordle?"
+            },
+            {
+              "clue": "\"Barbenheimer\" paired Barbie with this film on the same July 2023 weekend.",
+              "response": "What is Oppenheimer?"
+            }
+          ]
+        },
+        {
+          "title": "Celebrity Couples",
+          "clues": [
+            {
+              "clue": "\"Bennifer\" is Ben Affleck and this singer and actress.",
+              "response": "Who is Jennifer Lopez?"
+            },
+            {
+              "clue": "\"Brangelina\" was Angelina Jolie and this actor.",
+              "response": "Who is Brad Pitt?"
+            },
+            {
+              "clue": "Taylor Swift began dating this Kansas City Chiefs tight end in 2023.",
+              "response": "Who is Travis Kelce?"
+            },
+            {
+              "clue": "Kim Kardashian married this rapper in 2014.",
+              "response": "Who is Kanye West (Ye)?"
+            },
+            {
+              "clue": "Blake Lively met this future husband on the set of Green Lantern.",
+              "response": "Who is Ryan Reynolds?"
+            }
+          ]
+        },
+        {
+          "title": "Super Friends",
+          "clues": [
+            {
+              "clue": "Peter Parker's alter ego.",
+              "response": "Who is Spider-Man?"
+            },
+            {
+              "clue": "Robert Downey Jr. played Tony Stark, better known as this hero.",
+              "response": "Who is Iron Man?"
+            },
+            {
+              "clue": "Wakanda is the home of this hero.",
+              "response": "Who is Black Panther?"
+            },
+            {
+              "clue": "Thor's mischievous adopted brother is this god.",
+              "response": "Who is Loki?"
+            },
+            {
+              "clue": "In 2019, this Marvel film passed Avatar to become the highest-grossing movie ever (for a while).",
+              "response": "What is Avengers: Endgame?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Music Superstars",
+          "clues": [
+            {
+              "clue": "Her devoted fans are known as the BeyHive.",
+              "response": "Who is Beyoncé?"
+            },
+            {
+              "clue": "Lady Gaga calls her fans this.",
+              "response": "What are Little Monsters?"
+            },
+            {
+              "clue": "Superstar Bad Bunny is from this U.S. territory.",
+              "response": "What is Puerto Rico?"
+            },
+            {
+              "clue": "This K-pop group's fans are known as the ARMY.",
+              "response": "What is BTS?",
+              "daily_double": true
+            },
+            {
+              "clue": "Harry Styles rose to fame in this boy band formed on The X Factor.",
+              "response": "What is One Direction?"
+            }
+          ]
+        },
+        {
+          "title": "And the Award Goes To…",
+          "clues": [
+            {
+              "clue": "Music's biggest awards are shaped like golden gramophones.",
+              "response": "What are the Grammys?"
+            },
+            {
+              "clue": "The Academy Award statuette is nicknamed this.",
+              "response": "What is Oscar?"
+            },
+            {
+              "clue": "These are television's top honors.",
+              "response": "What are the Emmys?"
+            },
+            {
+              "clue": "Winning an Emmy, Grammy, Oscar and Tony is called this.",
+              "response": "What is an EGOT?"
+            },
+            {
+              "clue": "At the 2017 Oscars, La La Land was announced as Best Picture by mistake; this film actually won.",
+              "response": "What is Moonlight?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Game On",
+          "clues": [
+            {
+              "clue": "Nintendo's mustachioed plumber.",
+              "response": "Who is Mario?"
+            },
+            {
+              "clue": "This block-building game is the best-selling video game of all time.",
+              "response": "What is Minecraft?"
+            },
+            {
+              "clue": "Players drop from a Battle Bus in this battle royale game.",
+              "response": "What is Fortnite?"
+            },
+            {
+              "clue": "Despite the title, the hero of The Legend of Zelda is named this.",
+              "response": "Who is Link?"
+            },
+            {
+              "clue": "Soviet engineer Alexey Pajitnov created this falling-blocks game in 1984.",
+              "response": "What is Tetris?"
+            }
+          ]
+        },
+        {
+          "title": "Animated Favorites",
+          "clues": [
+            {
+              "clue": "Elsa and Anna are the sisters in this 2013 Disney hit.",
+              "response": "What is Frozen?"
+            },
+            {
+              "clue": "Joy, Sadness, Anger, Fear and Disgust live in Riley's head in this Pixar film.",
+              "response": "What is Inside Out?"
+            },
+            {
+              "clue": "This comedian voiced Donkey, Shrek's chatty sidekick.",
+              "response": "Who is Eddie Murphy?"
+            },
+            {
+              "clue": "\"We Don't Talk About Bruno\" is from this 2021 Disney film about the Madrigal family.",
+              "response": "What is Encanto?"
+            },
+            {
+              "clue": "Studio Ghibli's 2001 Oscar winner follows a girl named Chihiro.",
+              "response": "What is Spirited Away?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "TV Finales",
+      "clue": "This sitcom ended in 1998 after nine seasons, with its four main characters sent to jail.",
+      "response": "What is Seinfeld?"
+    }
+  }
+}

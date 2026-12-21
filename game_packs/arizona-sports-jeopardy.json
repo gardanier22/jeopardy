@@ -1,0 +1,248 @@
+{
+  "title": "Arizona Sports Jeopardy!",
+  "description": "Diamondbacks, Cardinals, Suns, Sun Devils, Hall of Famers, records and more from the Valley. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports",
+    "Arizona"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Diamondbacks",
+          "clues": [
+            {
+              "clue": "The D-backs play home games at this downtown Phoenix ballpark.",
+              "response": "What is Chase Field?"
+            },
+            {
+              "clue": "The Diamondbacks won their World Series title in this year.",
+              "response": "What is 2001?"
+            },
+            {
+              "clue": "Arizona beat this team in that World Series.",
+              "response": "Who are the New York Yankees?"
+            },
+            {
+              "clue": "Nicknamed \"Gonzo,\" he hit the walk-off single that won Game 7.",
+              "response": "Who is Luis Gonzalez?"
+            },
+            {
+              "clue": "In 2023, the D-backs returned to the World Series but lost to this team.",
+              "response": "Who are the Texas Rangers?"
+            }
+          ]
+        },
+        {
+          "title": "Cardinals",
+          "clues": [
+            {
+              "clue": "The Cardinals' home stadium is in this West Valley city.",
+              "response": "What is Glendale?"
+            },
+            {
+              "clue": "Before St. Louis and Arizona, the Cardinals franchise began in this city.",
+              "response": "What is Chicago?"
+            },
+            {
+              "clue": "The Cardinals' first Super Bowl, Super Bowl XLIII, was a loss to this team.",
+              "response": "Who are the Pittsburgh Steelers?"
+            },
+            {
+              "clue": "Wearing No. 11, this receiver retired second in NFL history in receiving yards.",
+              "response": "Who is Larry Fitzgerald?",
+              "daily_double": true
+            },
+            {
+              "clue": "He was the Cardinals' head coach for that Super Bowl XLIII season.",
+              "response": "Who is Ken Whisenhunt?"
+            }
+          ]
+        },
+        {
+          "title": "Suns",
+          "clues": [
+            {
+              "clue": "The Suns' famous mascot is this animal.",
+              "response": "What is a gorilla?"
+            },
+            {
+              "clue": "This Canadian point guard won back-to-back MVPs with the Suns in 2005 and 2006.",
+              "response": "Who is Steve Nash?"
+            },
+            {
+              "clue": "The Suns reached the 1993 Finals but lost to Michael Jordan and this team.",
+              "response": "Who are the Chicago Bulls?"
+            },
+            {
+              "clue": "The Suns' 2021 Finals run ended with a loss to this team.",
+              "response": "Who are the Milwaukee Bucks?"
+            },
+            {
+              "clue": "In 1969, the Suns lost a coin flip with the Bucks for the right to draft this UCLA star.",
+              "response": "Who is Lew Alcindor (Kareem Abdul-Jabbar)?"
+            }
+          ]
+        },
+        {
+          "title": "Sun Devils",
+          "clues": [
+            {
+              "clue": "ASU's pitchfork-carrying mascot goes by this name.",
+              "response": "Who is Sparky?"
+            },
+            {
+              "clue": "Sun Devil Stadium sits between two buttes in this city.",
+              "response": "What is Tempe?"
+            },
+            {
+              "clue": "ASU and Arizona play each year for this trophy.",
+              "response": "What is the Territorial Cup?"
+            },
+            {
+              "clue": "Before setting MLB's career home run record, he starred at ASU.",
+              "response": "Who is Barry Bonds?"
+            },
+            {
+              "clue": "ASU beat Michigan on January 1, 1987 to win this bowl game.",
+              "response": "What is the Rose Bowl?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Hall of Famers",
+          "clues": [
+            {
+              "clue": "Nicknamed \"Sir Charles,\" this Suns MVP was inducted into the Basketball Hall of Fame in 2006.",
+              "response": "Who is Charles Barkley?"
+            },
+            {
+              "clue": "Nicknamed \"The Big Unit,\" this D-backs ace entered Cooperstown in 2015.",
+              "response": "Who is Randy Johnson?"
+            },
+            {
+              "clue": "This quarterback, who led the Cardinals to Super Bowl XLIII, was inducted in 2017.",
+              "response": "Who is Kurt Warner?"
+            },
+            {
+              "clue": "This shutdown cornerback played 10 seasons for the Cardinals and was inducted in 2014.",
+              "response": "Who is Aeneas Williams?"
+            },
+            {
+              "clue": "Nicknamed \"The Hawk,\" this early Suns star was enshrined in Springfield in 1992.",
+              "response": "Who is Connie Hawkins?"
+            }
+          ]
+        },
+        {
+          "title": "Arizona Records",
+          "clues": [
+            {
+              "clue": "The Diamondbacks played their first season in this year.",
+              "response": "What is 1998?"
+            },
+            {
+              "clue": "This Suns guard scored a franchise-record 70 points against the Celtics in 2017.",
+              "response": "Who is Devin Booker?"
+            },
+            {
+              "clue": "Luis Gonzalez set the D-backs' single-season record with this many home runs in 2001.",
+              "response": "What is 57?"
+            },
+            {
+              "clue": "ASU baseball has won this many College World Series titles.",
+              "response": "What is five?",
+              "daily_double": true
+            },
+            {
+              "clue": "This 1979 Rookie of the Year is the Cardinals' all-time leading rusher.",
+              "response": "Who is Ottis Anderson?"
+            }
+          ]
+        },
+        {
+          "title": "Valley of the Sun",
+          "clues": [
+            {
+              "clue": "This is Phoenix's WNBA team.",
+              "response": "What is the Phoenix Mercury?"
+            },
+            {
+              "clue": "Mercury legend Diana Taurasi retired as the WNBA's all-time leader in this.",
+              "response": "What is points (scoring)?"
+            },
+            {
+              "clue": "Golf's \"Greatest Show on Grass,\" with its rowdy 16th hole, is this Scottsdale tournament.",
+              "response": "What is the (WM) Phoenix Open?"
+            },
+            {
+              "clue": "Played in Glendale, this bowl's name is Spanish for \"party.\"",
+              "response": "What is the Fiesta Bowl?"
+            },
+            {
+              "clue": "In 2024, the Arizona Coyotes' NHL team moved to this state.",
+              "response": "What is Utah?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Desert Grab Bag",
+          "clues": [
+            {
+              "clue": "Arizona's MLB spring training league is called this.",
+              "response": "What is the Cactus League?"
+            },
+            {
+              "clue": "The Cubs' spring training home, Sloan Park, is in this East Valley city.",
+              "response": "What is Mesa?"
+            },
+            {
+              "clue": "ASU's school colors are maroon and this.",
+              "response": "What is gold?"
+            },
+            {
+              "clue": "This lefty golfer won three NCAA individual titles at ASU before 6 majors.",
+              "response": "Who is Phil Mickelson?"
+            },
+            {
+              "clue": "\"The Snake\" led ASU to the 1997 Rose Bowl, then quarterbacked this NFL team.",
+              "response": "Who are the Arizona Cardinals (Jake Plummer)?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Arizona Legends",
+      "clue": "An ASU linebacker turned Cardinals safety, he turned down an NFL contract in 2002 to enlist in the Army.",
+      "response": "Who is Pat Tillman?"
+    }
+  }
+}
