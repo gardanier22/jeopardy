@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.core.exceptions import ValidationError
-from django.db.models import Max, Q
+from django.db.models import F, Max, Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -24,14 +24,21 @@ def _playable_games():
     games = []
     templates = (
         GameTemplate.objects.filter(is_archived=False)
-        .annotate(latest=Max("versions__number", filter=Q(versions__status="published")))
+        .annotate(
+            latest=Max("versions__number", filter=Q(versions__status="published")),
+            last_played=Max("versions__sessions__ended_at", filter=Q(versions__sessions__status="completed")),
+        )
         .filter(latest__isnull=False)
         .prefetch_related("tags")
-        .order_by("-updated_at")
+        # Games nobody has played yet come first; played ones after, most recent first.
+        .order_by(F("last_played").desc(nulls_first=True), "-updated_at")
     )
     for t in templates:
         version = t.versions.get(number=t.latest)
-        games.append({"template": t, "version": version, "rules": version.default_play_rules().to_dict()})
+        games.append({
+            "template": t, "version": version, "rules": version.default_play_rules().to_dict(),
+            "last_played": t.last_played,
+        })
     return games
 
 

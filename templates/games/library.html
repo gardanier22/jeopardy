@@ -6,19 +6,26 @@
   {% if not DEMO_MODE %}<a class="btn btn-gold" href="{% url 'games:create' %}">＋ Create a game</a>{% endif %}
 </div>
 
+<nav class="lib-tabs" aria-label="Filter games">
+  {% for key, label, count in views %}
+    <a class="lib-tab {% if view == key %}is-active{% endif %}" href="?view={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if active_tag %}&tag={{ active_tag }}{% endif %}{% if show_archived %}&archived=1{% endif %}"{% if view == key %} aria-current="page"{% endif %}>{{ label }} <span class="lib-count">{{ count }}</span></a>
+  {% endfor %}
+</nav>
+
 <form method="get" class="filter-bar">
+  <input type="hidden" name="view" value="{{ view }}">
   <input type="search" name="q" value="{{ q }}" placeholder="Search titles, descriptions, tags…" aria-label="Search games">
   {% if active_tag %}<input type="hidden" name="tag" value="{{ active_tag }}">{% endif %}
   {% if show_archived %}<input type="hidden" name="archived" value="1">{% endif %}
   <button class="btn btn-outline" type="submit">Search</button>
-  <a class="link-small" href="?{% if show_archived %}{% else %}archived=1{% endif %}">{% if show_archived %}Show active games{% else %}Show archived{% endif %}</a>
+  <a class="link-small" href="?view={{ view }}{% if not show_archived %}&archived=1{% endif %}">{% if show_archived %}← Back to library{% else %}Hidden games{% endif %}</a>
 </form>
 
 {% if tags %}
 <div class="chips">
-  <a class="chip {% if not active_tag %}is-active{% endif %}" href="?{% if q %}q={{ q|urlencode }}{% endif %}">All</a>
+  <a class="chip {% if not active_tag %}is-active{% endif %}" href="?view={{ view }}{% if q %}&q={{ q|urlencode }}{% endif %}">All topics</a>
   {% for t in tags %}
-    <a class="chip {% if active_tag == t.slug %}is-active{% endif %}" href="?tag={{ t.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ t.name }}</a>
+    <a class="chip {% if active_tag == t.slug %}is-active{% endif %}" href="?view={{ view }}&tag={{ t.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ t.name }}</a>
   {% endfor %}
 </div>
 {% endif %}
@@ -26,7 +33,7 @@
 {% if templates %}
 <div class="game-grid">
   {% for g in templates %}
-  <article class="game-card">
+  <article class="game-card{% if g.times_played %} is-played{% endif %}">
     <a class="game-card-link" href="{% url 'games:detail' g.pk %}">
       <h2 class="game-title">{{ g.title }}</h2>
       {% if g.description %}<p class="game-desc">{{ g.description|truncatechars:110 }}</p>{% endif %}
@@ -37,7 +44,7 @@
         {% if g.latest_number %}<span class="badge badge-ok">Ready · v{{ g.latest_number }}</span>{% endif %}
         {% if g.has_draft %}<span class="badge badge-draft">Draft</span>{% endif %}
       </dd></div>
-      <div><dt>Played</dt><dd>{{ g.times_played }}×</dd></div>
+      <div><dt>Played</dt><dd>{% if g.times_played %}{{ g.times_played }}× · {{ g.last_played|date:"M j" }}{% else %}<span class="badge badge-new">Never</span>{% endif %}</dd></div>
       <div><dt>Updated</dt><dd>{{ g.updated_at|date:"M j, Y" }}</dd></div>
     </dl>
   </article>
@@ -45,7 +52,7 @@
 </div>
 {% else %}
   <p class="panel muted center">
-    {% if q or active_tag %}No games match that search.{% elif show_archived %}No archived games.{% else %}No games yet. <a href="{% url 'games:create' %}">Create your first one.</a>{% endif %}
+    {% if q or active_tag %}No games match that search.{% elif show_archived %}No hidden games.{% elif view == "new" and views.2.2 %}You've played every game. Create a new one, or check <a href="?view=played">Played</a>.{% elif view == "played" %}No games played yet.{% else %}No games yet. <a href="{% url 'games:create' %}">Create your first one.</a>{% endif %}
   </p>
 {% endif %}
 {% endblock %}

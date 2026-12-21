@@ -20,7 +20,8 @@ permanent all-time leaderboard.
   the board appears with the round splash. Tap any name on the host scoreboard for their bio anytime
 - **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
   live checklist of what's left before publishing
-- **Game library:** search, tags, duplicate, archive, version history, read-only board preview
+- **Game library:** Not played / Played / All tabs (opens on games you haven't played yet), search, tags,
+  duplicate, hide, version history, read-only board preview; game setup lists unplayed games first
 - **Reuse content:** copy any category from a published game into a new one
 - **Sound menu:** upload your own clips (e.g. intro and outro songs); the speaker button in the
   top-right opens a menu to play any of them – one at a time, keeps playing while you host
@@ -58,7 +59,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 180 automated tests; GitHub Actions CI on PostgreSQL
+- 181 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

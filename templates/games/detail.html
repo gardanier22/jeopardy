@@ -25,7 +25,7 @@
   {% endif %}
 </div>
 
-{% if template.is_archived %}<p class="panel panel-alert">This game is archived. It's hidden from the library and game setup.</p>{% endif %}
+{% if template.is_archived %}<p class="panel panel-alert">This game is hidden from the library and game setup.</p>{% endif %}
 
 <div class="grid-2">
   <section class="panel">
@@ -62,7 +62,7 @@
     </form>
     <hr class="divider">
     <form method="post" action="{% url 'games:archive' template.pk %}">{% csrf_token %}
-      <button class="btn btn-ghost" type="submit">{% if template.is_archived %}Restore game{% else %}Archive game{% endif %}</button>
+      <button class="btn btn-ghost" type="submit">{% if template.is_archived %}Unhide game{% else %}Hide game{% endif %}</button>
     </form>
   </section>
   {% endif %}

@@ -75,6 +75,7 @@
         <button type="button" class="pick-card" :class="{ 'is-selected': version === '{{ g.version.pk }}' }" @click="pick({{ g.version.pk }})">
           <strong class="pick-title">{{ g.template.title }}</strong>
           <span class="muted small">v{{ g.version.number }}{% for t in g.template.tags.all %} · {{ t.name }}{% endfor %}</span>
+          <span class="small {% if g.last_played %}muted{% else %}pick-new{% endif %}">{% if g.last_played %}Played {{ g.last_played|date:"M j" }}{% else %}Not played yet{% endif %}</span>
         </button>
         {% endfor %}
       </div>

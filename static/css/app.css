@@ -599,3 +599,15 @@ a.record:hover { transform: translateY(-3px); }
 /* Player page: answer record tiles */
 .stat-good .stat-num { color: var(--success); }
 .stat-bad .stat-num { color: var(--danger); }
+
+/* Library: Not played / Played / All tabs */
+.lib-tabs { display: flex; gap: .25rem; margin: 0 0 1rem; border-bottom: 2px solid rgba(255,255,255,.1); }
+.lib-tab { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.1rem; margin-bottom: -2px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 800; text-decoration: none; }
+.lib-tab:hover { color: var(--text); }
+.lib-tab.is-active { color: var(--gold); border-bottom-color: var(--gold); }
+.lib-count { min-width: 1.6rem; padding: .05rem .45rem; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--text); font-size: .78rem; text-align: center; }
+.lib-tab.is-active .lib-count { background: var(--gold); color: var(--navy-900); }
+.game-card.is-played { opacity: .8; }
+.game-card.is-played:hover { opacity: 1; }
+.badge-new { background: color-mix(in srgb, var(--success) 22%, transparent); color: var(--success); }
+.pick-new { color: var(--success); font-weight: 700; }

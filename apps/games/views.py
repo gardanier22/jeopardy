@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.db.models import Count, Exists, Max, OuterRef, Prefetch, Q
+from django.db.models import Count, Exists, F, Max, OuterRef, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
@@ -14,10 +14,16 @@ from .rules import WagerRule
 # --- Library ----------------------------------------------------------------
 
 
+LIBRARY_VIEWS = {"new": "Not played", "played": "Played", "all": "All"}
+
+
 def library(request):
     q = request.GET.get("q", "").strip()
     tag = request.GET.get("tag", "")
     show_archived = request.GET.get("archived") == "1"
+    view = request.GET.get("view", "new")
+    if view not in LIBRARY_VIEWS:
+        view = "new"
 
     templates = (
         GameTemplate.objects.filter(is_archived=show_archived)
@@ -28,6 +34,7 @@ def library(request):
             times_played=Count(
                 "versions__sessions", filter=Q(versions__sessions__status="completed"), distinct=True
             ),
+            last_played=Max("versions__sessions__ended_at", filter=Q(versions__sessions__status="completed")),
             has_draft=Exists(GameVersion.objects.filter(template=OuterRef("pk"), status="draft")),
         )
     )
@@ -38,6 +45,19 @@ def library(request):
     if tag:
         templates = templates.filter(tags__slug=tag)
 
+    # Not played / Played / All tabs. "Played" = at least one completed game, any version.
+    counts = {
+        "new": templates.filter(times_played=0).count(),
+        "played": templates.filter(times_played__gt=0).count(),
+        "all": templates.count(),
+    }
+    if view == "new":
+        templates = templates.filter(times_played=0).order_by("-updated_at")
+    elif view == "played":
+        templates = templates.filter(times_played__gt=0).order_by("-last_played")
+    else:
+        templates = templates.order_by(F("last_played").desc(nulls_first=True), "-updated_at")
+
     return render(
         request,
         "games/library.html",
@@ -47,6 +67,8 @@ def library(request):
             "q": q,
             "active_tag": tag,
             "show_archived": show_archived,
+            "view": view,
+            "views": [(key, label, counts[key]) for key, label in LIBRARY_VIEWS.items()],
         },
     )
 
@@ -129,7 +151,7 @@ def archive(request, pk):
     template = get_object_or_404(GameTemplate, pk=pk)
     template.is_archived = not template.is_archived
     template.save(update_fields=["is_archived"])
-    messages.success(request, f"{'Archived' if template.is_archived else 'Restored'} “{template.title}”.")
+    messages.success(request, f"{'Hid' if template.is_archived else 'Restored'} “{template.title}”.")
     return redirect("games:library")
 
 

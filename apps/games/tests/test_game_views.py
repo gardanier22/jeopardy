@@ -237,6 +237,32 @@ def test_archive_hides_from_library(host_client, published_version):
     assert card in host_client.get(reverse("games:library") + "?archived=1").content.decode()
 
 
+def test_library_tabs_split_played_and_not_played(host_client, published_version, make_players):
+    from apps.play import engine
+    from apps.play.services import create_session, start_session
+
+    create_template("Sports Night")
+    url = reverse("games:library")
+    winter, sports = 'class="game-title">Demo: Quick Winter Game<', 'class="game-title">Sports Night<'
+
+    html = host_client.get(url).content.decode()  # opens on "Not played"
+    assert winter in html and sports in html and "Not played" in html
+
+    session = start_session(create_session(published_version, make_players(2), {}))
+    engine.end_early(session)  # a completed game counts as played
+
+    html = host_client.get(url).content.decode()
+    assert sports in html and winter not in html
+    html = host_client.get(url, {"view": "played"}).content.decode()
+    assert winter in html and sports not in html
+    html = host_client.get(url, {"view": "all"}).content.decode()
+    assert winter in html and sports in html
+    assert html.index(sports) < html.index(winter)  # unplayed first
+
+    setup = host_client.get(reverse("play:setup")).content.decode()
+    assert "Played " in setup
+
+
 def test_discard_only_draft_removes_game(host_client):
     version = create_template("Throwaway").versions.get()
     host_client.post(reverse("games:discard", args=[version.pk]))
