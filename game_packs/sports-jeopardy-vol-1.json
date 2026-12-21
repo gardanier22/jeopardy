@@ -1,0 +1,247 @@
+{
+  "title": "Sports Jeopardy! Vol. 1",
+  "description": "Sports trivia: NFL, college football, college hoops, NBA, MLB, Heisman winners, record holders and the Olympics. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Gridiron Greats",
+          "clues": [
+            {
+              "clue": "Cheeseheads cheer on this NFL team at Lambeau Field.",
+              "response": "Who are the Green Bay Packers?"
+            },
+            {
+              "clue": "The Super Bowl trophy is named for this legendary Packers coach.",
+              "response": "Who is Vince Lombardi?"
+            },
+            {
+              "clue": "This quarterback won seven Super Bowls, more than any other player.",
+              "response": "Who is Tom Brady?"
+            },
+            {
+              "clue": "In 1972, this team finished the only perfect season in NFL history, Super Bowl included.",
+              "response": "Who are the Miami Dolphins?"
+            },
+            {
+              "clue": "Nicknamed \"Sweetness,\" this Bears running back retired in 1987 as the NFL's all-time rushing leader.",
+              "response": "Who is Walter Payton?"
+            }
+          ]
+        },
+        {
+          "title": "Hoop Dreams",
+          "clues": [
+            {
+              "clue": "Michael Jordan won all six of his NBA titles with this team.",
+              "response": "Who are the Chicago Bulls?"
+            },
+            {
+              "clue": "In 1962, Wilt Chamberlain scored this many points in a single game.",
+              "response": "What is 100?"
+            },
+            {
+              "clue": "Bill Russell won 11 championships with this franchise.",
+              "response": "Who are the Boston Celtics?"
+            },
+            {
+              "clue": "In 2023, he passed Kareem Abdul-Jabbar to become the NBA's all-time leading scorer.",
+              "response": "Who is LeBron James?"
+            },
+            {
+              "clue": "Nicknamed \"The Admiral,\" this Spurs center went to the U.S. Naval Academy.",
+              "response": "Who is David Robinson?"
+            }
+          ]
+        },
+        {
+          "title": "Diamond Facts",
+          "clues": [
+            {
+              "clue": "It takes this many strikes to make an out.",
+              "response": "What is three?"
+            },
+            {
+              "clue": "The \"Curse of the Bambino\" ended when this team won the 2004 World Series.",
+              "response": "Who are the Boston Red Sox?"
+            },
+            {
+              "clue": "He broke baseball's color barrier with the Brooklyn Dodgers in 1947.",
+              "response": "Who is Jackie Robinson?"
+            },
+            {
+              "clue": "Barry Bonds holds MLB's career home run record with this many.",
+              "response": "What is 762?",
+              "daily_double": true
+            },
+            {
+              "clue": "Known as \"The Iron Horse,\" this Yankee played in 2,130 consecutive games.",
+              "response": "Who is Lou Gehrig?"
+            }
+          ]
+        },
+        {
+          "title": "Olympic Gold",
+          "clues": [
+            {
+              "clue": "The Olympic flag shows this many interlocking rings.",
+              "response": "What is five?"
+            },
+            {
+              "clue": "The Summer Olympics are held every this many years.",
+              "response": "What is four?"
+            },
+            {
+              "clue": "This American swimmer won a record 23 Olympic gold medals.",
+              "response": "Who is Michael Phelps?"
+            },
+            {
+              "clue": "Nicknamed \"Lightning Bolt,\" this Jamaican sprinter set world records in the 100 and 200 meters.",
+              "response": "Who is Usain Bolt?"
+            },
+            {
+              "clue": "The first modern Olympic Games were held in this city in 1896.",
+              "response": "What is Athens?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Heisman Heroes",
+          "clues": [
+            {
+              "clue": "The Heisman Trophy goes to the most outstanding player in this college sport.",
+              "response": "What is football?"
+            },
+            {
+              "clue": "This Ohio State running back is the only player to win the Heisman twice.",
+              "response": "Who is Archie Griffin?"
+            },
+            {
+              "clue": "In 2007, this Florida Gators quarterback became the first sophomore to win the Heisman.",
+              "response": "Who is Tim Tebow?"
+            },
+            {
+              "clue": "This LSU quarterback won the 2019 Heisman, then went No. 1 overall to the Bengals.",
+              "response": "Who is Joe Burrow?",
+              "daily_double": true
+            },
+            {
+              "clue": "In 1997, this Michigan cornerback became the first primarily defensive player to win the Heisman.",
+              "response": "Who is Charles Woodson?"
+            }
+          ]
+        },
+        {
+          "title": "College Hoops",
+          "clues": [
+            {
+              "clue": "The NCAA men's basketball tournament is nicknamed this.",
+              "response": "What is March Madness?"
+            },
+            {
+              "clue": "The last four teams standing in the tournament are known as this.",
+              "response": "What is the Final Four?"
+            },
+            {
+              "clue": "Coach John Wooden won 10 national titles at this school.",
+              "response": "What is UCLA?"
+            },
+            {
+              "clue": "The winningest coach in men's Division I history, he led Duke for 42 seasons.",
+              "response": "Who is Mike Krzyzewski (Coach K)?"
+            },
+            {
+              "clue": "In 2018, this school became the first No. 16 seed to beat a No. 1 seed, knocking off Virginia.",
+              "response": "What is UMBC?"
+            }
+          ]
+        },
+        {
+          "title": "Record Breakers",
+          "clues": [
+            {
+              "clue": "Nicknamed \"The Great One,\" he's the NHL's all-time leader in points.",
+              "response": "Who is Wayne Gretzky?"
+            },
+            {
+              "clue": "This Panamanian Yankees closer is MLB's all-time saves leader.",
+              "response": "Who is Mariano Rivera?"
+            },
+            {
+              "clue": "Nicknamed \"Charlie Hustle,\" he holds MLB's career record for hits.",
+              "response": "Who is Pete Rose?"
+            },
+            {
+              "clue": "This 49ers wide receiver holds NFL career records for receptions, receiving yards and receiving touchdowns.",
+              "response": "Who is Jerry Rice?"
+            },
+            {
+              "clue": "Cal Ripken Jr. broke Lou Gehrig's record by playing in this many consecutive games.",
+              "response": "What is 2,632?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Around the Sports World",
+          "clues": [
+            {
+              "clue": "The winner of golf's Masters Tournament gets a jacket of this color.",
+              "response": "What is green?"
+            },
+            {
+              "clue": "Wimbledon is played on this surface.",
+              "response": "What is grass?"
+            },
+            {
+              "clue": "Known by just one name, this Brazilian soccer legend won three World Cups.",
+              "response": "Who is Pelé?"
+            },
+            {
+              "clue": "He's tied with Sam Snead for the most PGA Tour wins, with 82.",
+              "response": "Who is Tiger Woods?"
+            },
+            {
+              "clue": "Horse racing's Triple Crown is the Kentucky Derby, the Preakness, and this New York race.",
+              "response": "What is the Belmont Stakes?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Home Run Kings",
+      "clue": "On April 8, 1974, Hank Aaron hit his 715th home run, breaking this player's career record.",
+      "response": "Who is Babe Ruth?"
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "title": "Sports Jeopardy! Vol. 2",
+  "description": "Sports trivia: NFL, college football, college hoops, NBA, MLB, Heisman winners, record holders and the Olympics. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "NFL Nicknames",
+          "clues": [
+            {
+              "clue": "This team is known as \"America's Team.\"",
+              "response": "Who are the Dallas Cowboys?"
+            },
+            {
+              "clue": "Fans in the \"Dawg Pound\" cheer for this team.",
+              "response": "Who are the Cleveland Browns?"
+            },
+            {
+              "clue": "\"The Steel Curtain\" was the famous defense of this 1970s dynasty.",
+              "response": "Who are the Pittsburgh Steelers?"
+            },
+            {
+              "clue": "This cornerback was nicknamed \"Prime Time.\"",
+              "response": "Who is Deion Sanders?",
+              "daily_double": true
+            },
+            {
+              "clue": "Nicknamed \"The Refrigerator,\" this Bears defensive lineman scored a touchdown in Super Bowl XX.",
+              "response": "Who is William Perry?"
+            }
+          ]
+        },
+        {
+          "title": "NBA Courtside",
+          "clues": [
+            {
+              "clue": "In 2015, Stephen Curry led this Bay Area team to its first NBA title in 40 years.",
+              "response": "Who are the Golden State Warriors?"
+            },
+            {
+              "clue": "A shot made from beyond the arc is worth this many points.",
+              "response": "What is three?"
+            },
+            {
+              "clue": "The NBA logo is said to be modeled on this Lakers legend.",
+              "response": "Who is Jerry West?"
+            },
+            {
+              "clue": "This Lakers point guard's first name was Earvin, but everyone called him this.",
+              "response": "What is Magic (Magic Johnson)?"
+            },
+            {
+              "clue": "Nicknamed \"The Dream,\" this Nigerian-born center led the Houston Rockets to two titles.",
+              "response": "Who is Hakeem Olajuwon?"
+            }
+          ]
+        },
+        {
+          "title": "Take Me Out to the Ballgame",
+          "clues": [
+            {
+              "clue": "A hit that clears the outfield fence is called this.",
+              "response": "What is a home run?"
+            },
+            {
+              "clue": "The \"Green Monster\" is the left-field wall at this ballpark.",
+              "response": "What is Fenway Park?"
+            },
+            {
+              "clue": "In 2016, this team won the World Series, ending a 108-year drought.",
+              "response": "Who are the Chicago Cubs?"
+            },
+            {
+              "clue": "Baseball's top pitching award is named for this man, who won 511 games.",
+              "response": "Who is Cy Young?"
+            },
+            {
+              "clue": "He pitched the only perfect game in World Series history, for the Yankees in 1956.",
+              "response": "Who is Don Larsen?"
+            }
+          ]
+        },
+        {
+          "title": "Going for Gold",
+          "clues": [
+            {
+              "clue": "First place gets gold, second gets silver, and third gets this.",
+              "response": "What is bronze?"
+            },
+            {
+              "clue": "This U.S. city will host the 2028 Summer Olympics.",
+              "response": "What is Los Angeles?"
+            },
+            {
+              "clue": "In the 1980 \"Miracle on Ice,\" the U.S. hockey team upset this country.",
+              "response": "What is the Soviet Union (USSR)?"
+            },
+            {
+              "clue": "With more Olympic and World Championship medals than anyone, she's the most decorated gymnast ever.",
+              "response": "Who is Simone Biles?"
+            },
+            {
+              "clue": "The 26.2-mile marathon is named after a town in this country.",
+              "response": "What is Greece?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "College Football Saturday",
+          "clues": [
+            {
+              "clue": "Played in Pasadena, this bowl is called \"The Granddaddy of Them All.\"",
+              "response": "What is the Rose Bowl?"
+            },
+            {
+              "clue": "Nick Saban won six national championships at this school.",
+              "response": "What is Alabama?"
+            },
+            {
+              "clue": "The yearly Michigan vs. Ohio State showdown is known simply as this.",
+              "response": "What is \"The Game\"?"
+            },
+            {
+              "clue": "Knute Rockne coached this school's famous \"Four Horsemen.\"",
+              "response": "What is Notre Dame?"
+            },
+            {
+              "clue": "The \"Iron Bowl\" rivalry is played between Alabama and this school.",
+              "response": "What is Auburn?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Heisman House",
+          "clues": [
+            {
+              "clue": "The Heisman Trophy shows a player making this classic move with his arm out.",
+              "response": "What is the stiff-arm?"
+            },
+            {
+              "clue": "This Oklahoma quarterback won the 2017 Heisman, the same season he planted a flag at Ohio State.",
+              "response": "Who is Baker Mayfield?"
+            },
+            {
+              "clue": "This Auburn quarterback won the 2010 Heisman and the national title.",
+              "response": "Who is Cam Newton?"
+            },
+            {
+              "clue": "In 1988, this Oklahoma State running back set the single-season rushing record and won the Heisman.",
+              "response": "Who is Barry Sanders?"
+            },
+            {
+              "clue": "This New York club, where John Heisman was athletic director, first awarded the trophy in 1935.",
+              "response": "What is the Downtown Athletic Club?"
+            }
+          ]
+        },
+        {
+          "title": "March Madness",
+          "clues": [
+            {
+              "clue": "Before the Final Four, the last eight teams are known as this.",
+              "response": "What is the Elite Eight?"
+            },
+            {
+              "clue": "Christian Laettner's 1992 buzzer-beater against Kentucky sent this school to the Final Four.",
+              "response": "What is Duke?"
+            },
+            {
+              "clue": "\"Rock Chalk, Jayhawk\" is the famous chant at this school.",
+              "response": "What is Kansas?"
+            },
+            {
+              "clue": "As a freshman, Michael Jordan hit the game-winner in the 1982 title game for this school.",
+              "response": "What is North Carolina?"
+            },
+            {
+              "clue": "In 1985, this No. 8 seed shocked Georgetown to become the lowest seed ever to win the title.",
+              "response": "What is Villanova?"
+            }
+          ]
+        },
+        {
+          "title": "Record Holders",
+          "clues": [
+            {
+              "clue": "In 1961, this Yankee hit 61 home runs, breaking Babe Ruth's single-season record.",
+              "response": "Who is Roger Maris?"
+            },
+            {
+              "clue": "Peyton Manning set the NFL single-season record of 55 touchdown passes with this team in 2013.",
+              "response": "Who are the Denver Broncos?"
+            },
+            {
+              "clue": "This Utah Jazz point guard is the NBA's all-time leader in assists.",
+              "response": "Who is John Stockton?"
+            },
+            {
+              "clue": "Rickey Henderson holds MLB's career record in this category.",
+              "response": "What are stolen bases?",
+              "daily_double": true
+            },
+            {
+              "clue": "Nolan Ryan holds MLB's career strikeout record and threw this many no-hitters, also a record.",
+              "response": "What is seven?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Olympic Legends",
+      "clue": "At the 1936 Berlin Olympics, this American won four gold medals in track and field.",
+      "response": "Who is Jesse Owens?"
+    }
+  }
+}

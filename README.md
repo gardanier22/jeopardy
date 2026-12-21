@@ -226,6 +226,8 @@ a new version). Use `--draft` to import it unpublished, or `--title "New name"` 
 |---|---|---|
 | `dune-part-one.json` | 5 × 5, both rounds | Trivia from the 2021 film; 3 Daily Doubles, Final Jeopardy! |
 | `general-knowledge-vol-2.json` | 4 × 5, both rounds | Geography, TV, the human body, holidays, artists, elements, presidents, rhymes |
+| `sports-jeopardy-vol-1.json` | 4 × 5, both rounds | NFL, NBA, MLB, Olympics, Heisman winners, college hoops, record breakers |
+| `sports-jeopardy-vol-2.json` | 4 × 5, both rounds | NFL nicknames, NBA, MLB, Olympics, college football, Heisman, March Madness, record holders |
 | `general-knowledge-vol-3.json` | 4 × 5, both rounds | Movies, weather, oceans, board games, mythology, famous firsts, Before & After, produce |
 
 ### Demo data with history
