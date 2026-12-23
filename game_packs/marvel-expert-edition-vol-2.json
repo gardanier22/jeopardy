@@ -1,0 +1,198 @@
+{
+  "title": "Marvel Movies: Expert Edition Vol. 2",
+  "description": "More hard MCU film trivia, all in-universe – no actor-name answers. 3 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Marvel",
+    "Movies"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Gear & Gadgets",
+          "clues": [
+            {
+              "clue": "Captain America's vibranium shield was made by this man, Tony's father.",
+              "response": "Who is Howard Stark?"
+            },
+            {
+              "clue": "In the first Guardians film, Peter Quill flies this ship.",
+              "response": "What is the Milano?"
+            },
+            {
+              "clue": "Yondu controls his deadly Yaka Arrow by doing this.",
+              "response": "What is whistling?"
+            },
+            {
+              "clue": "Peter Quill's prized cassette from his mom is labeled this.",
+              "response": "What is Awesome Mix Vol. 1?"
+            },
+            {
+              "clue": "Ant-Man's suit shrinks and grows thanks to these, named for their inventor.",
+              "response": "What are Pym Particles?"
+            }
+          ]
+        },
+        {
+          "title": "Where in the MCU?",
+          "clues": [
+            {
+              "clue": "The Avengers' upstate New York headquarters is called the Avengers this.",
+              "response": "What is the Compound?"
+            },
+            {
+              "clue": "Thor becomes a gladiator on this junk planet ruled by the Grandmaster.",
+              "response": "What is Sakaar?"
+            },
+            {
+              "clue": "Ultron lifts a city from this fictional Eastern European country into the sky.",
+              "response": "What is Sokovia?"
+            },
+            {
+              "clue": "In Captain Marvel, Carol Danvers lives on this Kree homeworld.",
+              "response": "What is Hala?",
+              "daily_double": true
+            },
+            {
+              "clue": "Shang-Chi's mother came from this hidden village protected by a magical forest.",
+              "response": "What is Ta Lo?"
+            }
+          ]
+        },
+        {
+          "title": "Who Said It?",
+          "clues": [
+            {
+              "clue": "\"I can do this all day.\"",
+              "response": "Who is Captain America (Steve Rogers)?"
+            },
+            {
+              "clue": "\"We have a Hulk.\"",
+              "response": "Who is Tony Stark (Iron Man)?"
+            },
+            {
+              "clue": "\"Dread it. Run from it. Destiny arrives all the same.\"",
+              "response": "Who is Thanos?"
+            },
+            {
+              "clue": "\"Puny god.\"",
+              "response": "Who is the Hulk?"
+            },
+            {
+              "clue": "\"That's my secret, Cap. I'm always angry.\"",
+              "response": "Who is Bruce Banner?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Secret Organizations",
+          "clues": [
+            {
+              "clue": "Red Skull's science division broke away from the Nazis under this name.",
+              "response": "What is Hydra?"
+            },
+            {
+              "clue": "S.H.I.E.L.D. stands for Strategic Homeland Intervention, Enforcement and this.",
+              "response": "What is Logistics Division?"
+            },
+            {
+              "clue": "Natasha Romanoff was trained as an assassin in this Soviet program.",
+              "response": "What is the Red Room?"
+            },
+            {
+              "clue": "In The Winter Soldier, Hydra plans to use the helicarriers of this S.H.I.E.L.D. program.",
+              "response": "What is Project Insight?"
+            },
+            {
+              "clue": "The Kree are ruled by this artificial intelligence.",
+              "response": "What is the Supreme Intelligence?"
+            }
+          ]
+        },
+        {
+          "title": "Deep Plot Points",
+          "clues": [
+            {
+              "clue": "Thanos sacrifices this adopted daughter for the Soul Stone.",
+              "response": "Who is Gamora?"
+            },
+            {
+              "clue": "The Avengers split in Civil War over this international agreement.",
+              "response": "What are the Sokovia Accords?"
+            },
+            {
+              "clue": "During the Time Heist, Thor and Rocket go to this realm to pull the Reality Stone from Jane Foster.",
+              "response": "What is Asgard?"
+            },
+            {
+              "clue": "The Winter Soldier's trigger words are written in a book of this color.",
+              "response": "What is red?"
+            },
+            {
+              "clue": "Killed by his brother King T'Chaka, he's Killmonger's father.",
+              "response": "Who is N'Jobu?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Easter Eggs & Details",
+          "clues": [
+            {
+              "clue": "Howard the Duck appears in this film's post-credits scene.",
+              "response": "What is Guardians of the Galaxy?"
+            },
+            {
+              "clue": "Peter Parker attends this Queens high school in the Tom Holland films.",
+              "response": "What is Midtown School of Science and Technology?"
+            },
+            {
+              "clue": "Peter names the A.I. in the suit Tony gave him this.",
+              "response": "Who is Karen?"
+            },
+            {
+              "clue": "This relic chooses Stephen Strange during his first battle at the New York Sanctum.",
+              "response": "What is the Cloak of Levitation?",
+              "daily_double": true
+            },
+            {
+              "clue": "Goose, Captain Marvel's \"cat,\" is actually this tentacled alien species.",
+              "response": "What is a Flerken?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "MCU Slang",
+      "clue": "In Spider-Man: Far From Home, characters use this name for the vanishing and return of half of all life.",
+      "response": "What is the Blip?"
+    }
+  }
+}
