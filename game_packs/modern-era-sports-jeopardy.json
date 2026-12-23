@@ -1,0 +1,249 @@
+{
+  "title": "Modern Era Sports Jeopardy!",
+  "description": "NBA and NFL from 2010 to today, with a little college sports. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports",
+    "NBA",
+    "NFL"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Super Bowl Sunday",
+          "clues": [
+            {
+              "clue": "Tom Brady's Patriots rallied from 28–3 down to beat this team in Super Bowl LI.",
+              "response": "Who are the Atlanta Falcons?"
+            },
+            {
+              "clue": "Peyton Manning won his final game, Super Bowl 50, with this team.",
+              "response": "Who are the Denver Broncos?"
+            },
+            {
+              "clue": "In 2021, this team became the first to win a Super Bowl in its home stadium.",
+              "response": "Who are the Tampa Bay Buccaneers?"
+            },
+            {
+              "clue": "Malcolm Butler's goal-line interception in Super Bowl XLIX beat this team.",
+              "response": "Who are the Seattle Seahawks?"
+            },
+            {
+              "clue": "Joe Flacco was MVP of Super Bowl XLVII, famous for a stadium blackout, for this team.",
+              "response": "Who are the Baltimore Ravens?"
+            }
+          ]
+        },
+        {
+          "title": "The Mahomes Era",
+          "clues": [
+            {
+              "clue": "Patrick Mahomes plays quarterback for this team.",
+              "response": "Who are the Kansas City Chiefs?"
+            },
+            {
+              "clue": "Mahomes played college football at this Big 12 school.",
+              "response": "What is Texas Tech?"
+            },
+            {
+              "clue": "He's been Mahomes' head coach since Mahomes was drafted in 2017.",
+              "response": "Who is Andy Reid?"
+            },
+            {
+              "clue": "In Super Bowl LVII, Mahomes beat this team, led by Jalen Hurts.",
+              "response": "Who are the Philadelphia Eagles?"
+            },
+            {
+              "clue": "Mahomes beat this team in two Super Bowls, including Super Bowl LVIII in overtime.",
+              "response": "Who are the San Francisco 49ers?"
+            }
+          ]
+        },
+        {
+          "title": "NBA Superteams",
+          "clues": [
+            {
+              "clue": "Kevin Durant left Oklahoma City in 2016 to join this team.",
+              "response": "Who are the Golden State Warriors?"
+            },
+            {
+              "clue": "Kawhi Leonard and Paul George teamed up on this Los Angeles team in 2019.",
+              "response": "Who are the LA Clippers?"
+            },
+            {
+              "clue": "Kevin Durant, Kyrie Irving and James Harden joined forces on this team in 2021.",
+              "response": "Who are the Brooklyn Nets?"
+            },
+            {
+              "clue": "In 2023, Portland traded Damian Lillard to this team to pair him with Giannis.",
+              "response": "Who are the Milwaukee Bucks?",
+              "daily_double": true
+            },
+            {
+              "clue": "In a shocking February 2025 trade, Dallas sent Luka Dončić to this team.",
+              "response": "Who are the Los Angeles Lakers?"
+            }
+          ]
+        },
+        {
+          "title": "College Crossover",
+          "clues": [
+            {
+              "clue": "This Iowa star became the NCAA's all-time leading scorer, then 2024 WNBA Rookie of the Year.",
+              "response": "Who is Caitlin Clark?"
+            },
+            {
+              "clue": "Zion Williamson played his one college season at this school.",
+              "response": "What is Duke?"
+            },
+            {
+              "clue": "Joe Burrow led this team to the 2019 national championship.",
+              "response": "What is LSU?"
+            },
+            {
+              "clue": "This team won the first 12-team College Football Playoff, after the 2024 season.",
+              "response": "What is Ohio State?"
+            },
+            {
+              "clue": "He coached UConn to back-to-back men's titles in 2023 and 2024.",
+              "response": "Who is Dan Hurley?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "NBA MVPs",
+          "clues": [
+            {
+              "clue": "In 2016, this Warrior became the first unanimous MVP in NBA history.",
+              "response": "Who is Stephen Curry?"
+            },
+            {
+              "clue": "In 2017, he won MVP after averaging a triple-double for the whole season.",
+              "response": "Who is Russell Westbrook?"
+            },
+            {
+              "clue": "This Bucks star won back-to-back MVPs in 2019 and 2020.",
+              "response": "Who is Giannis Antetokounmpo?"
+            },
+            {
+              "clue": "In 2011, this Bulls point guard became the youngest MVP ever, at 22.",
+              "response": "Who is Derrick Rose?"
+            },
+            {
+              "clue": "Between Nikola Jokić's MVPs, this 76ers center won the award in 2023.",
+              "response": "Who is Joel Embiid?"
+            }
+          ]
+        },
+        {
+          "title": "NFL Stars",
+          "clues": [
+            {
+              "clue": "This Ravens quarterback won the 2019 MVP unanimously.",
+              "response": "Who is Lamar Jackson?"
+            },
+            {
+              "clue": "This Packers QB won the 2011 MVP, a season after winning Super Bowl XLV.",
+              "response": "Who is Aaron Rodgers?"
+            },
+            {
+              "clue": "Adrian Peterson ran for 2,097 yards and won the 2012 MVP with this team.",
+              "response": "Who are the Minnesota Vikings?"
+            },
+            {
+              "clue": "Detroit receiver Calvin Johnson went by this Transformers nickname.",
+              "response": "What is Megatron?"
+            },
+            {
+              "clue": "J.J. Watt won three Defensive Player of the Year awards with this team.",
+              "response": "Who are the Houston Texans?"
+            }
+          ]
+        },
+        {
+          "title": "Draft Day",
+          "clues": [
+            {
+              "clue": "Andrew Luck went No. 1 overall in 2012 to this team.",
+              "response": "Who are the Indianapolis Colts?"
+            },
+            {
+              "clue": "Kyrie Irving went No. 1 overall in 2011 to this team.",
+              "response": "Who are the Cleveland Cavaliers?"
+            },
+            {
+              "clue": "Taken with the last pick of the 2022 draft, this \"Mr. Irrelevant\" became the 49ers' starting QB.",
+              "response": "Who is Brock Purdy?"
+            },
+            {
+              "clue": "The Cavs won the 2014 lottery and took this Kansas forward first overall.",
+              "response": "Who is Andrew Wiggins?",
+              "daily_double": true
+            },
+            {
+              "clue": "Zion Williamson went No. 1 overall in 2019 to this team.",
+              "response": "Who are the New Orleans Pelicans?"
+            }
+          ]
+        },
+        {
+          "title": "Iconic Moments",
+          "clues": [
+            {
+              "clue": "Kobe Bryant scored this many points in his final NBA game in 2016.",
+              "response": "What is 60?"
+            },
+            {
+              "clue": "This Vikings receiver caught the walk-off \"Minneapolis Miracle\" touchdown in the 2018 playoffs.",
+              "response": "Who is Stefon Diggs?"
+            },
+            {
+              "clue": "Kawhi Leonard's 2019 Game 7 buzzer-beater bounced four times before eliminating this team.",
+              "response": "Who are the Philadelphia 76ers?"
+            },
+            {
+              "clue": "In January 2023, this Bills safety collapsed on the field and later made an inspiring return.",
+              "response": "Who is Damar Hamlin?"
+            },
+            {
+              "clue": "Ray Allen's corner three in Game 6 of the 2013 Finals saved this team's season.",
+              "response": "Who are the Miami Heat?",
+              "daily_double": true
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Home Field Advantage",
+      "clue": "One year after Tampa Bay did it, this team won Super Bowl LVI in its own stadium.",
+      "response": "Who are the Los Angeles Rams?"
+    }
+  }
+}
