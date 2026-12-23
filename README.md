@@ -236,6 +236,8 @@ a new version). Use `--draft` to import it unpublished, or `--title "New name"` 
 | `lebron-james-jeopardy.json` | 4 × 5, both rounds | All LeBron: Akron, the 2003 draft, brands, teams, titles, records, Team USA |
 | `nba-jeopardy.json` | 4 × 5, both rounds | '80s, '90s, All-Star Weekend, underrated greats, relocation, lottery picks, champions, nicknames |
 | `modern-era-sports-jeopardy.json` | 4 × 5, both rounds | NBA and NFL 2010–today, plus some college: Super Bowls, Mahomes, superteams, MVPs, draft day |
+| `modern-sports-expert.json` | 3 × 5, both rounds | Very hard NBA/NFL (plus college) 2010–today; no number answers |
+| `marvel-expert-edition.json` | 5 × 5, both rounds | Very hard MCU film trivia |
 | `general-knowledge-vol-3.json` | 4 × 5, both rounds | Movies, weather, oceans, board games, mythology, famous firsts, Before & After, produce |
 
 ### Demo data with history

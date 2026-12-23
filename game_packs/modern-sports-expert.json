@@ -1,0 +1,199 @@
+{
+  "title": "Modern Sports: Expert Edition",
+  "description": "Very hard NBA and NFL (with some college) from 2010 to today. No number answers. 3 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Sports",
+    "NBA",
+    "NFL"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "NFL Deep Cuts",
+          "clues": [
+            {
+              "clue": "After the 2014 NFC title game, this Seahawks cornerback famously called himself \"the best corner in the game.\"",
+              "response": "Who is Richard Sherman?"
+            },
+            {
+              "clue": "On Thanksgiving 2012, this Jets QB ran face-first into his own lineman's backside in the \"Butt Fumble.\"",
+              "response": "Who is Mark Sanchez?"
+            },
+            {
+              "clue": "His 2011 playoff touchdown run set off a seismic reading nicknamed the \"Beast Quake.\"",
+              "response": "Who is Marshawn Lynch?"
+            },
+            {
+              "clue": "The \"Legion of Boom\" included Sherman, Earl Thomas and this hard-hitting strong safety.",
+              "response": "Who is Kam Chancellor?"
+            },
+            {
+              "clue": "The Saints' Bountygate scandal got this defensive coordinator suspended indefinitely in 2012.",
+              "response": "Who is Gregg Williams?"
+            }
+          ]
+        },
+        {
+          "title": "NBA Deep Cuts",
+          "clues": [
+            {
+              "clue": "In 2012, this undrafted Knicks guard set off \"Linsanity.\"",
+              "response": "Who is Jeremy Lin?"
+            },
+            {
+              "clue": "After David Stern vetoed his 2011 trade to the Lakers, Chris Paul landed with this team instead.",
+              "response": "Who are the LA Clippers?"
+            },
+            {
+              "clue": "In his tearful 2014 MVP speech, Kevin Durant called this person \"the real MVP.\"",
+              "response": "Who is his mother (Wanda Durant)?"
+            },
+            {
+              "clue": "This 76ers general manager is the architect of \"Trust the Process.\"",
+              "response": "Who is Sam Hinkie?",
+              "daily_double": true
+            },
+            {
+              "clue": "In 2019, this Rockets GM's tweet about Hong Kong protests sparked a crisis between the NBA and China.",
+              "response": "Who is Daryl Morey?"
+            }
+          ]
+        },
+        {
+          "title": "Campus Chaos",
+          "clues": [
+            {
+              "clue": "Kris Jenkins' buzzer-beater won Villanova the 2016 title over this team.",
+              "response": "What is North Carolina?"
+            },
+            {
+              "clue": "Benched at halftime, Jalen Hurts watched this freshman throw the walk-off TD to beat Georgia for the January 2018 title.",
+              "response": "Who is Tua Tagovailoa?"
+            },
+            {
+              "clue": "In Auburn's 2013 \"Kick Six,\" he returned Alabama's missed field goal the length of the field.",
+              "response": "Who is Chris Davis?"
+            },
+            {
+              "clue": "In 2023, Fairleigh Dickinson became just the second No. 16 seed to beat a No. 1, knocking off this team.",
+              "response": "What is Purdue?"
+            },
+            {
+              "clue": "In 2015, he scooped up Michigan's botched punt and scored as time expired for Michigan State.",
+              "response": "Who is Jalen Watts-Jackson?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Sideline & Front Office",
+          "clues": [
+            {
+              "clue": "He led the Warriors to the 2015 title in his first season as a head coach.",
+              "response": "Who is Steve Kerr?"
+            },
+            {
+              "clue": "The Rams hired him in 2017, making him the youngest head coach in modern NFL history.",
+              "response": "Who is Sean McVay?"
+            },
+            {
+              "clue": "He was the Bucks' head coach for their 2021 championship.",
+              "response": "Who is Mike Budenholzer?"
+            },
+            {
+              "clue": "Hired in 2021, this first-time head coach had the Eagles in the Super Bowl in his second season.",
+              "response": "Who is Nick Sirianni?"
+            },
+            {
+              "clue": "As Raptors team president, he gambled on trading for Kawhi Leonard and won the 2019 title.",
+              "response": "Who is Masai Ujiri?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Big Game MVPs",
+          "clues": [
+            {
+              "clue": "This Broncos pass rusher was MVP of Super Bowl 50.",
+              "response": "Who is Von Miller?"
+            },
+            {
+              "clue": "He won 2015 Finals MVP despite not starting a single regular-season game that year.",
+              "response": "Who is Andre Iguodala?"
+            },
+            {
+              "clue": "This Patriots receiver was MVP of Super Bowl LIII.",
+              "response": "Who is Julian Edelman?"
+            },
+            {
+              "clue": "This Rams receiver was MVP of Super Bowl LVI.",
+              "response": "Who is Cooper Kupp?"
+            },
+            {
+              "clue": "This Seahawks linebacker, with a pick-six, was the surprise MVP of Super Bowl XLVIII.",
+              "response": "Who is Malcolm Smith?"
+            }
+          ]
+        },
+        {
+          "title": "Blockbuster Trades",
+          "clues": [
+            {
+              "clue": "In 2012, Oklahoma City traded this future MVP to Houston.",
+              "response": "Who is James Harden?"
+            },
+            {
+              "clue": "Matthew Stafford's 2021 trade to the Rams sent this quarterback to Detroit.",
+              "response": "Who is Jared Goff?"
+            },
+            {
+              "clue": "In 2017, Cleveland traded Kyrie Irving to Boston, getting this All-Star guard in return.",
+              "response": "Who is Isaiah Thomas?"
+            },
+            {
+              "clue": "In 2020, Houston traded this All-Pro receiver to Arizona for a package built around David Johnson.",
+              "response": "Who is DeAndre Hopkins?",
+              "daily_double": true
+            },
+            {
+              "clue": "San Antonio got this player as the centerpiece of the 2018 Kawhi Leonard trade.",
+              "response": "Who is DeMar DeRozan?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Greatest Comebacks",
+      "clue": "In December 2022, this team erased a 33-point deficit against the Colts, the biggest comeback in NFL history.",
+      "response": "Who are the Minnesota Vikings?"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "title": "Marvel Movies: Expert Edition",
+  "description": "Very hard trivia from the Marvel Cinematic Universe films. 5 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Marvel",
+    "Movies"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Infinity Stones",
+          "clues": [
+            {
+              "clue": "This stone was hidden in Loki's scepter.",
+              "response": "What is the Mind Stone?"
+            },
+            {
+              "clue": "Doctor Strange guards this stone inside the Eye of Agamotto.",
+              "response": "What is the Time Stone?"
+            },
+            {
+              "clue": "The Aether in Thor: The Dark World is this Infinity Stone.",
+              "response": "What is the Reality Stone?"
+            },
+            {
+              "clue": "Thanos claims the Soul Stone on this desolate planet.",
+              "response": "What is Vormir?"
+            },
+            {
+              "clue": "The Collector's museum sits in this mining colony built inside a dead Celestial's head.",
+              "response": "What is Knowhere?"
+            }
+          ]
+        },
+        {
+          "title": "Real Names",
+          "clues": [
+            {
+              "clue": "Star-Lord's real name.",
+              "response": "Who is Peter Quill?"
+            },
+            {
+              "clue": "Black Widow's real name.",
+              "response": "Who is Natasha Romanoff?"
+            },
+            {
+              "clue": "The Falcon's real name.",
+              "response": "Who is Sam Wilson?"
+            },
+            {
+              "clue": "The Winter Soldier's full name.",
+              "response": "Who is James Buchanan \"Bucky\" Barnes?"
+            },
+            {
+              "clue": "The original Wasp, she's Hank Pym's wife.",
+              "response": "Who is Janet van Dyne?"
+            }
+          ]
+        },
+        {
+          "title": "After the Credits",
+          "clues": [
+            {
+              "clue": "Nick Fury makes his MCU debut in this film's post-credits scene.",
+              "response": "What is Iron Man (2008)?"
+            },
+            {
+              "clue": "After The Avengers' credits, the exhausted team silently eats this.",
+              "response": "What is shawarma?"
+            },
+            {
+              "clue": "Thor's post-credits scene shows Erik Selvig being shown this glowing cube.",
+              "response": "What is the Tesseract?"
+            },
+            {
+              "clue": "In Iron Man 2's post-credits scene, Coulson finds this in a New Mexico crater.",
+              "response": "What is Mjolnir (Thor's hammer)?"
+            },
+            {
+              "clue": "Nick Fury pages this hero just before he turns to dust after Infinity War's credits.",
+              "response": "Who is Captain Marvel?"
+            }
+          ]
+        },
+        {
+          "title": "Villains",
+          "clues": [
+            {
+              "clue": "Thor's long-lost sister, she's the Goddess of Death.",
+              "response": "Who is Hela?"
+            },
+            {
+              "clue": "Adrian Toomes becomes this winged villain in Spider-Man: Homecoming.",
+              "response": "Who is the Vulture?"
+            },
+            {
+              "clue": "Peter Quill's father, he's a Celestial with a planet for a body.",
+              "response": "Who is Ego?"
+            },
+            {
+              "clue": "This Sokovian colonel manipulates the Avengers into fighting in Captain America: Civil War.",
+              "response": "Who is Helmut Zemo?",
+              "daily_double": true
+            },
+            {
+              "clue": "Erik Killmonger's Wakandan birth name.",
+              "response": "What is N'Jadaka?"
+            }
+          ]
+        },
+        {
+          "title": "Behind the Scenes",
+          "clues": [
+            {
+              "clue": "As president of Marvel Studios, he's the architect of the MCU.",
+              "response": "Who is Kevin Feige?"
+            },
+            {
+              "clue": "These brothers directed Winter Soldier, Civil War, Infinity War and Endgame.",
+              "response": "Who are the Russo brothers (Anthony and Joe)?"
+            },
+            {
+              "clue": "He directed Iron Man and also plays Happy Hogan.",
+              "response": "Who is Jon Favreau?"
+            },
+            {
+              "clue": "Thor: Ragnarok director Taika Waititi also voices this soft-spoken rock warrior.",
+              "response": "Who is Korg?"
+            },
+            {
+              "clue": "Before Mark Ruffalo, this actor played Bruce Banner in 2008's The Incredible Hulk.",
+              "response": "Who is Edward Norton?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Iron Deep Cuts",
+          "clues": [
+            {
+              "clue": "Tony builds his first suit in a cave alongside this fellow captive, who dies helping him escape.",
+              "response": "Who is Ho Yinsen?"
+            },
+            {
+              "clue": "Obadiah Stane's massive suit goes by this name.",
+              "response": "What is the Iron Monger?"
+            },
+            {
+              "clue": "In Iron Man 2, Tony is being poisoned by this element in his arc reactor.",
+              "response": "What is palladium?"
+            },
+            {
+              "clue": "Tony summons dozens of remote suits with the \"House Party Protocol\" in this film.",
+              "response": "What is Iron Man 3?"
+            },
+            {
+              "clue": "After J.A.R.V.I.S. becomes Vision, this A.I. takes over as Tony's assistant.",
+              "response": "What is F.R.I.D.A.Y.?"
+            }
+          ]
+        },
+        {
+          "title": "Wakanda & Asgard",
+          "clues": [
+            {
+              "clue": "Wakanda's wealth and technology come from this metal.",
+              "response": "What is vibranium?"
+            },
+            {
+              "clue": "This all-seeing Asgardian guards the Bifrost.",
+              "response": "Who is Heimdall?"
+            },
+            {
+              "clue": "Black Panther's powers come from eating this glowing plant.",
+              "response": "What is the heart-shaped herb?"
+            },
+            {
+              "clue": "M'Baku leads this mountain tribe that rejects Wakanda's ruling council.",
+              "response": "Who are the Jabari?"
+            },
+            {
+              "clue": "Played by Peter Dinklage, this giant dwarf king forges Stormbreaker on Nidavellir.",
+              "response": "Who is Eitri?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Mystic Arts & the Multiverse",
+          "clues": [
+            {
+              "clue": "The Avengers travel through this subatomic dimension to pull off the Time Heist.",
+              "response": "What is the Quantum Realm?"
+            },
+            {
+              "clue": "Doctor Strange traps this Dark Dimension ruler in a time loop: \"I've come to bargain.\"",
+              "response": "Who is Dormammu?"
+            },
+            {
+              "clue": "In Spider-Man: No Way Home, the multiverse cracks open because of this botched spell.",
+              "response": "What is a spell to make everyone forget Peter Parker is Spider-Man?"
+            },
+            {
+              "clue": "By the end of Multiverse of Madness, Wong holds this title, not Strange.",
+              "response": "What is Sorcerer Supreme?"
+            },
+            {
+              "clue": "In Multiverse of Madness, Strange is put on trial by this secret council of Earth-838.",
+              "response": "What are the Illuminati?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Supporting Cast",
+          "clues": [
+            {
+              "clue": "Peter Parker's best friend and \"guy in the chair\" in the Tom Holland films.",
+              "response": "Who is Ned Leeds?"
+            },
+            {
+              "clue": "Steve Rogers owes this SSR agent a dance in Captain America: The First Avenger.",
+              "response": "Who is Peggy Carter?"
+            },
+            {
+              "clue": "Michael Peña plays this fast-talking friend of Scott Lang.",
+              "response": "Who is Luis?"
+            },
+            {
+              "clue": "Fandral, Hogun and Volstagg are collectively known as this.",
+              "response": "Who are the Warriors Three?"
+            },
+            {
+              "clue": "Carol Danvers' best friend and fellow Air Force pilot, she's Monica's mother.",
+              "response": "Who is Maria Rambeau?"
+            }
+          ]
+        },
+        {
+          "title": "Name the Film",
+          "clues": [
+            {
+              "clue": "Captain America finally lifts Mjolnir in this film.",
+              "response": "What is Avengers: Endgame?"
+            },
+            {
+              "clue": "Tony Stark and Bruce Banner create Ultron in this film.",
+              "response": "What is Avengers: Age of Ultron?"
+            },
+            {
+              "clue": "Spider-Man and Ant-Man join the airport battle in Leipzig in this film.",
+              "response": "What is Captain America: Civil War?"
+            },
+            {
+              "clue": "Tony Leung plays Wenwu, the true leader of the Ten Rings, in this film.",
+              "response": "What is Shang-Chi and the Legend of the Ten Rings?"
+            },
+            {
+              "clue": "The Celestial Tiamut begins emerging from Earth's core in this 2021 film.",
+              "response": "What is Eternals?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Villains Return",
+      "clue": "He reprised his Spider-Man 2 role as Doctor Octopus in Spider-Man: No Way Home, 17 years later.",
+      "response": "Who is Alfred Molina?"
+    }
+  }
+}
