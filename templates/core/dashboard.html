@@ -58,17 +58,18 @@
 <div class="dash-grid">
   <section class="panel">
     <h2>Leaderboard</h2>
+    <p class="muted small dash-note">Ranked by average points per game</p>
     {% if top_players %}
       <table class="dash-board">
-        <thead><tr><th></th><th>Player</th><th>W</th><th>GP</th><th>Win %</th><th>Points</th></tr></thead>
+        <thead><tr><th></th><th>Player</th><th>Avg</th><th>GP</th><th>W</th><th>Points</th></tr></thead>
         <tbody>
         {% for s in top_players %}
           <tr style="--ring: {{ s.player.color }}">
             <td class="mini-rank">{{ s.rank }}</td>
             <td><a href="{% url 'stats:player' s.player.pk %}" class="dash-player">{% include "players/_avatar.html" with player=s.player size="sm" %}<span>{{ s.player }}</span>{% if s.rank == 1 %} 👑{% endif %}</a></td>
-            <td>{{ s.wins }}</td>
+            <td class="dash-avg {% if s.average < 0 %}neg{% endif %}">{{ s.average|floatformat:0|money }}</td>
             <td>{{ s.games }}</td>
-            <td>{{ s.win_pct|pct }}</td>
+            <td>{{ s.wins }}</td>
             <td class="{% if s.points < 0 %}neg{% endif %}">{{ s.points|money }}</td>
           </tr>
         {% endfor %}

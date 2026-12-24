@@ -38,9 +38,9 @@ permanent all-time leaderboard.
   responses; show-style reveals from lowest score to the leader – each player's answer first, then their wager when
   judged (or both at once); the correct response hits the TV as soon as someone gets it right. If nobody is above $0 after Double Jeopardy!, the
   highest score wins
-- **Home dashboard:** top-5 leaderboard (wins, games, win %, points), recent games with winners,
+- **Home dashboard:** top-5 leaderboard ranked by average points per game, recent games with winners,
   and spotlights on the highest and lowest single-game scores of all time
-- **All-time leaderboard:** ranked by wins with games played and win % alongside; sort by
+- **All-time leaderboard:** ranked by average points per game (so playing more games doesn't inflate a lead), with wins, games and win % alongside; sort by
   win %, total points, average, best game or longest streak; all-time champion banner
 - **Head-to-head:** every pair's win–loss–tie record in games they both played
 - **Player pages:** wins, games, win %, points, average, best game, longest and current streak,
@@ -59,7 +59,7 @@ permanent all-time leaderboard.
 - Private host login; optional read-only public demo mode
 - Discreet top-right sound button for your own uploaded audio
 - Sample players and two sample games
-- 181 automated tests; GitHub Actions CI on PostgreSQL
+- 182 automated tests; GitHub Actions CI on PostgreSQL
 
 **Coming next**
 Production settings and an optional free public read-only demo.

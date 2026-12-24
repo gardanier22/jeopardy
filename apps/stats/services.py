@@ -47,15 +47,16 @@ class PlayerStats:
 
 SORTS = {
     # key: (label, function returning a sort tuple – bigger is better)
+    # Default: average points per game, so a player isn't ahead just for playing more games.
+    "average": ("Average score", lambda s: (round(s.average, 6), s.games, s.wins)),
     "wins": ("Wins", lambda s: (s.wins, s.win_pct, s.points)),
     "win_pct": ("Win %", lambda s: (round(s.win_pct, 6), s.games, s.wins)),
     "points": ("Total points", lambda s: (s.points, s.wins)),
     "games": ("Games played", lambda s: (s.games, s.wins)),
-    "average": ("Average score", lambda s: (round(s.average, 6), s.games)),
     "high": ("Best game", lambda s: (s.high if s.high is not None else -10**9, s.wins)),
     "streak": ("Longest streak", lambda s: (s.longest_streak, s.wins)),
 }
-DEFAULT_SORT = "wins"
+DEFAULT_SORT = "average"
 
 
 def completed_results():
@@ -117,9 +118,11 @@ def score_records(include_archived: bool = False) -> dict:
 
 
 def all_time_leaders(rows: list[PlayerStats]) -> list[PlayerStats]:
-    """Player(s) with the most wins overall (ties share the title)."""
-    top = max((s.wins for s in rows), default=0)
-    return [s for s in rows if top and s.wins == top]
+    """Player(s) with the best average score per game (ties share the title)."""
+    if not rows:
+        return []
+    top = max(round(s.average, 6) for s in rows)
+    return [s for s in rows if round(s.average, 6) == top]
 
 
 @dataclass

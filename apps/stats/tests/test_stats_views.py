@@ -37,9 +37,9 @@ def test_empty_pages(host_client):
 def test_leaderboard_shows_champion_and_h2h(host_client, finished):
     players, _ = finished
     html = host_client.get(reverse("stats:leaderboard")).content.decode()
-    assert "All-time champion" in html and "Player 1" in html
+    assert "All-time leader" in html and "best average per game" in html and "Player 1" in html
     assert "Head-to-head" in html and "2–0" in html
-    for sort in ("points", "win_pct", "games", "average", "high", "streak", "nonsense"):
+    for sort in ("wins", "points", "win_pct", "games", "average", "high", "streak", "nonsense"):
         assert host_client.get(reverse("stats:leaderboard"), {"sort": sort}).status_code == 200
 
 

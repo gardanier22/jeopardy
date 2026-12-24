@@ -92,11 +92,23 @@ def test_leaderboard_ranks_by_wins_then_win_pct(players, record):
     record({"Andrew": (0, 2, False), "Elise": (1, 1, True)}, p)
     record({"Jeff": (1, 1, True), "Sam": (0, 2, False)}, p)
     record({"Jeff": (1, 1, True), "Sam": (0, 2, False)}, p)
-    rows = services.leaderboard()
+    rows = services.leaderboard("wins")
     # Andrew 2/3 and Jeff 2/2 both have 2 wins; Jeff ranks first on win %, both share rank 1 by wins.
     assert [s.player.display_name for s in rows] == ["Jeff", "Andrew", "Elise", "Sam"]
     assert [s.rank for s in rows] == [1, 1, 3, 4]
-    assert [s.player.display_name for s in services.all_time_leaders(rows)] == ["Jeff", "Andrew"]
+
+
+def test_default_ranking_is_average_points_per_game(players, record):
+    p = players
+    # Andrew: 3 games, 3,000 total (1,000 avg). Jeff: 1 game, 1,500 (1,500 avg). Elise: 1,000 total over 4.
+    record({"Andrew": (1000, 1, True), "Elise": (400, 2, False)}, p)
+    record({"Andrew": (1000, 1, True), "Elise": (200, 2, False)}, p)
+    record({"Andrew": (1000, 2, False), "Elise": (1200, 1, True)}, p)
+    record({"Jeff": (1500, 1, True), "Elise": (-800, 2, False)}, p)
+    rows = services.leaderboard()
+    assert [s.player.display_name for s in rows] == ["Jeff", "Andrew", "Elise"]
+    assert [s.rank for s in rows] == [1, 2, 3]
+    assert [s.player.display_name for s in services.all_time_leaders(rows)] == ["Jeff"]
 
 
 def test_leaderboard_other_sorts(players, record):
@@ -108,7 +120,8 @@ def test_leaderboard_other_sorts(players, record):
     assert by_points == ["Andrew", "Elise", "Jeff"]
     by_games = [s.player.display_name for s in services.leaderboard("games")]
     assert by_games[0] == "Elise"
-    assert [s.player.display_name for s in services.leaderboard("bogus")] == ["Elise", "Andrew", "Jeff"]
+    # Unknown sort falls back to average: Andrew 2,000, Elise 633, Jeff 450.
+    assert [s.player.display_name for s in services.leaderboard("bogus")] == ["Andrew", "Elise", "Jeff"]
 
 
 def test_archived_players_hidden_unless_requested(players, record):

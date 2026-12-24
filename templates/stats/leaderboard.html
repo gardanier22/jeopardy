@@ -12,15 +12,15 @@
 
 {% if rows %}
   {% with champ=rows.0 %}
-  {% if sort == "wins" and champ.wins %}
+  {% if sort == "average" %}
   <section class="champion-banner">
-    <span class="champion-label">👑 All-time champion{% if leaders|length > 1 %}s{% endif %}</span>
+    <span class="champion-label">👑 All-time leader{% if leaders|length > 1 %}s{% endif %} · best average per game</span>
     <div class="champion-names">
       {% for s in rows %}{% if s.player.pk in leaders %}
         <a class="champion" href="{% url 'stats:player' s.player.pk %}" style="--ring: {{ s.player.color }}">
           {% include "players/_avatar.html" with player=s.player size="lg" %}
           <strong>{{ s.player }}</strong>
-          <span class="muted">{{ s.wins }} win{{ s.wins|pluralize }} in {{ s.games }} game{{ s.games|pluralize }}</span>
+          <span class="muted">{{ s.average|floatformat:0|money }} avg over {{ s.games }} game{{ s.games|pluralize }}</span>
         </a>
       {% endif %}{% endfor %}
     </div>
@@ -43,21 +43,21 @@
           <th class="num {% if sort == 'games' %}is-sorted{% endif %}">Games</th>
           <th class="num {% if sort == 'win_pct' %}is-sorted{% endif %}">Win %</th>
           <th class="num hide-sm {% if sort == 'points' %}is-sorted{% endif %}">Total pts</th>
-          <th class="num hide-sm {% if sort == 'average' %}is-sorted{% endif %}">Avg</th>
+          <th class="num {% if sort == 'average' %}is-sorted{% endif %}">Avg</th>
           <th class="num hide-sm {% if sort == 'high' %}is-sorted{% endif %}">Best</th>
           <th class="num hide-sm {% if sort == 'streak' %}is-sorted{% endif %}">Streak</th>
         </tr>
       </thead>
       <tbody>
       {% for s in rows %}
-        <tr class="{% if s.player.pk in leaders and sort == 'wins' %}is-leader{% endif %}{% if s.player.is_archived %} is-archived{% endif %}">
+        <tr class="{% if s.player.pk in leaders and sort == 'average' %}is-leader{% endif %}{% if s.player.is_archived %} is-archived{% endif %}">
           <td class="num rank">{{ s.rank }}</td>
           <td><a class="lb-player" href="{% url 'stats:player' s.player.pk %}">{% include "players/_avatar.html" with player=s.player size="sm" %} {{ s.player }}</a></td>
           <td class="num strong">{{ s.wins }}</td>
           <td class="num">{{ s.games }}</td>
           <td class="num">{{ s.win_pct|pct }}</td>
           <td class="num hide-sm {% if s.points < 0 %}neg{% endif %}">{{ s.points|money }}</td>
-          <td class="num hide-sm">{{ s.average|floatformat:0|money }}</td>
+          <td class="num">{{ s.average|floatformat:0|money }}</td>
           <td class="num hide-sm">{{ s.high|money }}</td>
           <td class="num hide-sm">{{ s.longest_streak }}</td>
         </tr>

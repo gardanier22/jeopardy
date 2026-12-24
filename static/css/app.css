@@ -611,3 +611,6 @@ a.record:hover { transform: translateY(-3px); }
 .game-card.is-played:hover { opacity: 1; }
 .badge-new { background: color-mix(in srgb, var(--success) 22%, transparent); color: var(--success); }
 .pick-new { color: var(--success); font-weight: 700; }
+.dash-note { margin: -.4rem 0 .4rem; }
+.dash-board td.dash-avg { font-weight: 800; color: var(--gold); }
+.dash-board td:last-child { font-weight: 400; }
