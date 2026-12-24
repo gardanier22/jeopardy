@@ -1,0 +1,248 @@
+{
+  "title": "Seinfeld Jeopardy!",
+  "description": "Hard Seinfeld trivia, all from the show itself: plots, characters, schemes and catchphrases. No actors, no years. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Seinfeld",
+    "TV"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Jerry's World",
+          "clues": [
+            {
+              "clue": "Jerry greets this mailman nemesis with a disgusted \"Hello, ___.\"",
+              "response": "Who is Newman?"
+            },
+            {
+              "clue": "Kramer's first name, finally revealed by his mother.",
+              "response": "What is Cosmo?"
+            },
+            {
+              "clue": "The gang's go-to diner.",
+              "response": "What is Monk's Café?"
+            },
+            {
+              "clue": "Jerry's uncle, he shouts \"Hello!\" and sees anti-Semitism everywhere.",
+              "response": "Who is Uncle Leo?"
+            },
+            {
+              "clue": "Jerry's parents live in this Florida retirement community, where Morty was impeached as condo president.",
+              "response": "What is Del Boca Vista?"
+            }
+          ]
+        },
+        {
+          "title": "Costanza",
+          "clues": [
+            {
+              "clue": "George's dream job, which he often pretends to have.",
+              "response": "What is an architect?"
+            },
+            {
+              "clue": "George's fictional import/export company, named for Art.",
+              "response": "What is Vandelay Industries?"
+            },
+            {
+              "clue": "George works in the front office of this baseball team.",
+              "response": "Who are the New York Yankees?"
+            },
+            {
+              "clue": "George's fiancée dies after licking toxic wedding invitation envelopes.",
+              "response": "Who is Susan (Ross)?",
+              "daily_double": true
+            },
+            {
+              "clue": "Frank Costanza invented this December holiday \"for the rest of us.\"",
+              "response": "What is Festivus?"
+            }
+          ]
+        },
+        {
+          "title": "Benes",
+          "clues": [
+            {
+              "clue": "Elaine's infamous dance move at the office party.",
+              "response": "What are the little kicks?"
+            },
+            {
+              "clue": "Elaine's eccentric catalog-company boss, a world traveler.",
+              "response": "Who is J. Peterman?"
+            },
+            {
+              "clue": "Elaine's on-and-off boyfriend, a mechanic who paints his face for the Devils.",
+              "response": "Who is David Puddy?"
+            },
+            {
+              "clue": "When this contraceptive is discontinued, Elaine judges men as \"sponge-worthy.\"",
+              "response": "What is the Today sponge?"
+            },
+            {
+              "clue": "Elaine's boss at Pendant Publishing.",
+              "response": "Who is Mr. Lippman?"
+            }
+          ]
+        },
+        {
+          "title": "Kramer's Schemes",
+          "clues": [
+            {
+              "clue": "Kramer and Newman load a mail truck to return bottles in this state for the higher deposit.",
+              "response": "What is Michigan?"
+            },
+            {
+              "clue": "Kramer publishes a coffee table book about this.",
+              "response": "What are coffee tables?"
+            },
+            {
+              "clue": "Kramer's beach-scented cologne idea is later released by this designer's company.",
+              "response": "Who is Calvin Klein?"
+            },
+            {
+              "clue": "He's the hapless college intern at Kramerica Industries.",
+              "response": "Who is Darin?"
+            },
+            {
+              "clue": "Kramer's outrageous lawyer, who calls things \"outrageous, egregious, preposterous.\"",
+              "response": "Who is Jackie Chiles?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Classic Plots",
+          "clues": [
+            {
+              "clue": "\"No soup for you!\" is the motto of this chef.",
+              "response": "Who is the Soup Nazi?"
+            },
+            {
+              "clue": "The entire episode is the gang waiting for a table at this kind of restaurant.",
+              "response": "What is a Chinese restaurant?"
+            },
+            {
+              "clue": "In \"The Contest,\" the bet is about who can stay this longest.",
+              "response": "What is master of their domain?"
+            },
+            {
+              "clue": "Jerry can't remember his girlfriend's name, guessing \"Mulva\" before realizing it's this.",
+              "response": "What is Dolores?"
+            },
+            {
+              "clue": "Lost in a mall parking garage, Jerry and George get arrested for doing this.",
+              "response": "What is urinating in public?"
+            }
+          ]
+        },
+        {
+          "title": "Minor Characters",
+          "clues": [
+            {
+              "clue": "Thanks to a \"low talker,\" Jerry agrees to wear this on TV.",
+              "response": "What is the puffy shirt?"
+            },
+            {
+              "clue": "George's boss, the Yankees owner, is only ever shown from behind.",
+              "response": "Who is George Steinbrenner?"
+            },
+            {
+              "clue": "Jerry and George pitch \"a show about nothing\" to this network.",
+              "response": "What is NBC?"
+            },
+            {
+              "clue": "This hack comedian's catchphrase is \"That's gold, Jerry! Gold!\"",
+              "response": "Who is Kenny Bania?"
+            },
+            {
+              "clue": "Elaine befriends polite opposite versions of Jerry, George and Kramer in this episode.",
+              "response": "What is \"The Bizarro Jerry\"?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Food Fights",
+          "clues": [
+            {
+              "clue": "When the chocolate is gone, Jerry and Elaine settle for this \"lesser\" babka.",
+              "response": "What is cinnamon babka?"
+            },
+            {
+              "clue": "George gets busted for double-dipping this at a funeral reception.",
+              "response": "What is a chip?"
+            },
+            {
+              "clue": "Jerry gets Elaine laughing at a piano recital by putting this on her leg.",
+              "response": "What is a (Tweety Bird) Pez dispenser?"
+            },
+            {
+              "clue": "The giant red neon sign of this chicken restaurant drives Kramer mad.",
+              "response": "What is Kenny Rogers Roasters?",
+              "daily_double": true
+            },
+            {
+              "clue": "Jerry wrestles an old woman for this loaf of bread.",
+              "response": "What is a marble rye?"
+            }
+          ]
+        },
+        {
+          "title": "Catchphrases & Coinages",
+          "clues": [
+            {
+              "clue": "This phrase skips over the boring (or juicy) details.",
+              "response": "What is \"yada, yada, yada\"?"
+            },
+            {
+              "clue": "Frank Costanza yells this to calm himself down.",
+              "response": "What is \"Serenity now!\"?"
+            },
+            {
+              "clue": "Jerry accuses dentist Tim Whatley of being one of these after receiving a label maker.",
+              "response": "What is a regifter?"
+            },
+            {
+              "clue": "Jerry's girlfriend looks great or terrible depending on the lighting, making her this.",
+              "response": "What is a two-face?"
+            },
+            {
+              "clue": "Jerry dates a beautiful woman with this unfortunate feature.",
+              "response": "What are man hands?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "The Finale",
+      "clue": "The gang is convicted under this kind of law in Latham, Massachusetts, after mocking a carjacking victim.",
+      "response": "What is a Good Samaritan law?"
+    }
+  }
+}
