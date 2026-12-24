@@ -614,3 +614,8 @@ a.record:hover { transform: translateY(-3px); }
 .dash-note { margin: -.4rem 0 .4rem; }
 .dash-board td.dash-avg { font-weight: 800; color: var(--gold); }
 .dash-board td:last-child { font-weight: 400; }
+/* Play setup: game filter tabs reuse the Library tab styles */
+button.lib-tab { background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 800; cursor: pointer; }
+button.lib-tab.is-active { border-bottom-color: var(--gold); }
+.pick-card.is-played { opacity: .8; }
+.pick-card.is-played:hover, .pick-card.is-played.is-selected { opacity: 1; }

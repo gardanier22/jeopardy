@@ -21,7 +21,7 @@ permanent all-time leaderboard.
 - **Game builder:** custom board size and point values, Daily Double markers, Final Jeopardy!,
   live checklist of what's left before publishing
 - **Game library:** Not played / Played / All tabs (opens on games you haven't played yet), search, tags,
-  duplicate, hide, version history, read-only board preview; game setup lists unplayed games first
+  duplicate, hide, version history, read-only board preview; the Play page has the same tabs and opens on unplayed games
 - **Reuse content:** copy any category from a published game into a new one
 - **Sound menu:** upload your own clips (e.g. intro and outro songs); the speaker button in the
   top-right opens a menu to play any of them – one at a time, keeps playing while you host

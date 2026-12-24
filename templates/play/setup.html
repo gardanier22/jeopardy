@@ -70,14 +70,27 @@
     <section class="setup-step">
       <h2><span class="step-num">1</span> Choose a game</h2>
       {% if games %}
+      <div x-data="{ gameView: 'new' }"
+           x-init="const chosen = version && $el.querySelector(`[data-version='${version}']`);
+                   if ((chosen && chosen.dataset.played === '1') || {{ game_counts.new }} === 0) gameView = 'all'">
+      <nav class="lib-tabs" aria-label="Filter games">
+        <button type="button" class="lib-tab" :class="{ 'is-active': gameView === 'new' }" @click="gameView = 'new'">Not played <span class="lib-count">{{ game_counts.new }}</span></button>
+        <button type="button" class="lib-tab" :class="{ 'is-active': gameView === 'played' }" @click="gameView = 'played'">Played <span class="lib-count">{{ game_counts.played }}</span></button>
+        <button type="button" class="lib-tab" :class="{ 'is-active': gameView === 'all' }" @click="gameView = 'all'">All <span class="lib-count">{{ game_counts.all }}</span></button>
+      </nav>
+      <p class="muted" x-show="gameView === 'new' && {{ game_counts.new }} === 0" x-cloak>You've played every game. Check <a href="#" @click.prevent="gameView = 'played'">Played</a> or <a href="{% url 'games:create' %}">create a new one</a>.</p>
+      <p class="muted" x-show="gameView === 'played' && {{ game_counts.played }} === 0" x-cloak>No games played yet.</p>
       <div class="game-pick">
         {% for g in games %}
-        <button type="button" class="pick-card" :class="{ 'is-selected': version === '{{ g.version.pk }}' }" @click="pick({{ g.version.pk }})">
+        <button type="button" class="pick-card{% if g.last_played %} is-played{% endif %}" data-version="{{ g.version.pk }}" data-played="{% if g.last_played %}1{% else %}0{% endif %}"
+                x-show="gameView === 'all' || gameView === '{% if g.last_played %}played{% else %}new{% endif %}'"
+                :class="{ 'is-selected': version === '{{ g.version.pk }}' }" @click="pick({{ g.version.pk }})">
           <strong class="pick-title">{{ g.template.title }}</strong>
           <span class="muted small">v{{ g.version.number }}{% for t in g.template.tags.all %} · {{ t.name }}{% endfor %}</span>
           <span class="small {% if g.last_played %}muted{% else %}pick-new{% endif %}">{% if g.last_played %}Played {{ g.last_played|date:"M j" }}{% else %}Not played yet{% endif %}</span>
         </button>
         {% endfor %}
+      </div>
       </div>
       {% else %}
         <p class="muted">No published games yet. <a href="{% url 'games:create' %}">Create one</a> and publish it first.</p>

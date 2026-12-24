@@ -261,6 +261,7 @@ def test_library_tabs_split_played_and_not_played(host_client, published_version
 
     setup = host_client.get(reverse("play:setup")).content.decode()
     assert "Played " in setup
+    assert 'data-played="1"' in setup and "Not played <span" in setup  # filter tabs on the Play page
 
 
 def test_discard_only_draft_removes_game(host_client):

@@ -83,6 +83,11 @@ def setup(request):
         {
             "games": games,
             "game_rules": {str(g["version"].pk): g["rules"] for g in games},
+            "game_counts": {
+                "new": sum(1 for g in games if not g["last_played"]),
+                "played": sum(1 for g in games if g["last_played"]),
+                "all": len(games),
+            },
             "players": players,
             "in_progress": in_progress,
             "quick_form": QuickPlayerForm(),
