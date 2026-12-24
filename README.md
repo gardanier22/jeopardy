@@ -240,6 +240,7 @@ a new version). Use `--draft` to import it unpublished, or `--title "New name"` 
 | `marvel-expert-edition.json` | 5 × 5, both rounds | Very hard MCU film trivia |
 | `marvel-expert-edition-vol-2.json` | 3 × 5, both rounds | More hard MCU film trivia; no actor-name answers |
 | `seinfeld-jeopardy.json` | 4 × 5, both rounds | Hard Seinfeld: plots, characters, schemes, catchphrases; no actors or years |
+| `henry-danger-jeopardy.json` | 4 × 5, both rounds | Pretty hard Henry Danger: Swellview, the Man Cave crew, villains, powers, finale |
 | `general-knowledge-vol-3.json` | 4 × 5, both rounds | Movies, weather, oceans, board games, mythology, famous firsts, Before & After, produce |
 
 ### Demo data with history

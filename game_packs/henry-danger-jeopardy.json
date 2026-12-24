@@ -1,0 +1,248 @@
+{
+  "title": "Henry Danger Jeopardy!",
+  "description": "Pretty hard Henry Danger trivia, all from the show: Swellview, the Man Cave crew, villains, powers and plots. No actors. 4 categories × 5 clues per round, 1 Daily Double in Jeopardy, 2 in Double Jeopardy.",
+  "tags": [
+    "Henry Danger",
+    "TV"
+  ],
+  "rules": {
+    "allow_negative_scores": true,
+    "allow_skip": true,
+    "timer_seconds": null,
+    "daily_double_wager_rule": "traditional"
+  },
+  "rounds": {
+    "J": {
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "daily_double_count": 1,
+      "categories": [
+        {
+          "title": "Welcome to Swellview",
+          "clues": [
+            {
+              "clue": "The junk shop that hides Captain Man's secret lair.",
+              "response": "What is Junk-N-Stuff?"
+            },
+            {
+              "clue": "The shop's cashier, he owns a carnivorous plant named Omar.",
+              "response": "Who is Gooch?"
+            },
+            {
+              "clue": "Heroes shout this to ride the tube out of the Man Cave.",
+              "response": "What is \"Up the tube!\"?"
+            },
+            {
+              "clue": "Ray and Henry skip an emergency to grab food at this burger joint in \"Up the Stairs!\"",
+              "response": "What is Inside-Out Burger?"
+            },
+            {
+              "clue": "Trent Overunder and Mary Gaperman report the news on this Swellview TV station.",
+              "response": "What is KLVY?"
+            }
+          ]
+        },
+        {
+          "title": "Ray Manchester",
+          "clues": [
+            {
+              "clue": "Ray's superhero name.",
+              "response": "What is Captain Man?"
+            },
+            {
+              "clue": "Ray's main superpower.",
+              "response": "What is indestructibility?"
+            },
+            {
+              "clue": "Ray got his powers by crashing this into his dad's machine.",
+              "response": "What is a skateboard?"
+            },
+            {
+              "clue": "The name of that machine.",
+              "response": "What is the Trans-Molecular Densitizer?"
+            },
+            {
+              "clue": "Ray's scientist father's first name.",
+              "response": "What is Carl?"
+            }
+          ]
+        },
+        {
+          "title": "Henry & Friends",
+          "clues": [
+            {
+              "clue": "Henry's best friend since preschool, he has an unhealthy love of buckets.",
+              "response": "Who is Jasper (Dunlop)?"
+            },
+            {
+              "clue": "Henry's sarcastic friend, nicknamed the \"sass master.\"",
+              "response": "Who is Charlotte (Page)?"
+            },
+            {
+              "clue": "Henry's fearless little sister and Captain Man superfan.",
+              "response": "Who is Piper (Hart)?"
+            },
+            {
+              "clue": "Henry keeps a backup supply of this, which he needs to transform into Kid Danger.",
+              "response": "What is gum (gumballs)?"
+            },
+            {
+              "clue": "Piper learns the secret after falling into the Man Cave in this two-part episode.",
+              "response": "What is \"Sister Twister\"?"
+            }
+          ]
+        },
+        {
+          "title": "Schwoz",
+          "clues": [
+            {
+              "clue": "Schwoz's last name.",
+              "response": "What is Schwartz?"
+            },
+            {
+              "clue": "Ray and Schwoz fell out after Schwoz stole this from Ray.",
+              "response": "What is his girlfriend?"
+            },
+            {
+              "clue": "Schwoz's \"girlfriend\" is a shape-shifting one of these.",
+              "response": "What is an android?"
+            },
+            {
+              "clue": "In \"Love Bytes,\" Schwoz installs this overprotective A.I., who falls for him and tries to kill Ray.",
+              "response": "Who is Halley?",
+              "daily_double": true
+            },
+            {
+              "clue": "By the episode \"Secret Room,\" five of the ten of these that Schwoz built had been blown up.",
+              "response": "What are Man Caves?"
+            }
+          ]
+        }
+      ]
+    },
+    "DJ": {
+      "values": [
+        200,
+        400,
+        600,
+        800,
+        1000
+      ],
+      "daily_double_count": 2,
+      "categories": [
+        {
+          "title": "Rogues' Gallery",
+          "clues": [
+            {
+              "clue": "This baby-themed villain was defeated in a ball pit.",
+              "response": "Who is the Toddler?"
+            },
+            {
+              "clue": "Captain Man's original sidekick, he turned villain after being confined to the Man Cave.",
+              "response": "Who is Drex?"
+            },
+            {
+              "clue": "This internet star plans to unmask the heroes once his livestream hits 10 million viewers.",
+              "response": "Who is Frankini?"
+            },
+            {
+              "clue": "This mad scientist's first name is revealed to be Horatio.",
+              "response": "Who is Dr. Minyak?"
+            },
+            {
+              "clue": "Drex's last name.",
+              "response": "What is Stinklebaum?",
+              "daily_double": true
+            }
+          ]
+        },
+        {
+          "title": "Powers & Weaknesses",
+          "clues": [
+            {
+              "clue": "Henry's super-fast reflexes power is called this.",
+              "response": "What is hypermotility?"
+            },
+            {
+              "clue": "Perfume made with the tears of this insect makes Captain Man vulnerable.",
+              "response": "What is the jolly beetle?"
+            },
+            {
+              "clue": "In \"Hour of Power,\" Drex traps Captain Man in an unbreakable one of these.",
+              "response": "What is a box?"
+            },
+            {
+              "clue": "In the finale, Henry gains this new power.",
+              "response": "What is a force field?"
+            },
+            {
+              "clue": "Jasper gains this oddly specific fighting skill in the finale.",
+              "response": "What is Esperanto Sleep Fighting?"
+            }
+          ]
+        },
+        {
+          "title": "Episode Guide",
+          "clues": [
+            {
+              "clue": "In \"Grand Theft Otto,\" Piper's parrot keeps squawking this secret.",
+              "response": "What is \"Henry is Kid Danger\"?"
+            },
+            {
+              "clue": "This member of a superhero family joins the fight in the \"Danger & Thunder\" crossover.",
+              "response": "Who is Phoebe Thunderman?"
+            },
+            {
+              "clue": "In \"Live & Dangerous,\" Piper tries to steal Frankini's viewers by popping this on Jasper.",
+              "response": "What is a pimple?"
+            },
+            {
+              "clue": "Frankini's henchman, he originally came from the show Sam & Cat.",
+              "response": "Who is Goomer?",
+              "daily_double": true
+            },
+            {
+              "clue": "In \"Captain Jerk,\" Captain Man goes viral for smashing this to kill a spider.",
+              "response": "What is a lemonade stand?"
+            }
+          ]
+        },
+        {
+          "title": "How It All Ends",
+          "clues": [
+            {
+              "clue": "Henry, Charlotte and Jasper leave Swellview to fight crime in this city.",
+              "response": "What is Dystopia?"
+            },
+            {
+              "clue": "This spin-off follows Chapa, Miles, Mika and Bose as heroes-in-training.",
+              "response": "What is Danger Force?"
+            },
+            {
+              "clue": "Ray and Schwoz open this school for young heroes, known by a four-letter acronym.",
+              "response": "What is S.W.A.G. (Swellview Academy for the Gifted)?"
+            },
+            {
+              "clue": "In the finale, Charlotte is revealed to be this.",
+              "response": "What is a cyborg?"
+            },
+            {
+              "clue": "To stop Drex's memory-wiping blimp, Kid Danger steers it into this landmark.",
+              "response": "What is Mt. Swellview?"
+            }
+          ]
+        }
+      ]
+    },
+    "FJ": {
+      "category": "Swellview Geography",
+      "clue": "In \"Danger & Thunder,\" the villains plot from an underwater base beneath this body of water.",
+      "response": "What is Lake Swellview?"
+    }
+  }
+}
